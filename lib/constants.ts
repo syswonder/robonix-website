@@ -1219,6 +1219,7 @@ export const VENDORS = {
     { name: 'JAKA', logo: '/images/Jaka.png', url: 'https://www.jaka.com/zh' },
     { name: 'ModelBest', logo: '/images/ModelBest.svg', url: 'https://modelbest.cn' },
     { name: 'Dobot', logo: '/images/dobot.svg', url: 'https://www.dobot.cn/' },
+    { name: '红山开源', logo: '/images/osredm.png', url: 'https://www.osredm.com/' },
   ],
 };
 
