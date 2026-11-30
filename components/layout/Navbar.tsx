@@ -171,6 +171,24 @@ export default function Navbar() {
             </svg>
           </motion.a>
 
+          {/* osredm (红山开源) link */}
+          <motion.a
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.72 }}
+            href="https://www.osredm.com/syswonder"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="红山开源"
+            className={`rounded-lg p-2.5 transition-colors ${
+              scrolled
+                ? 'text-slate-500 hover:bg-[#e8ecf3] hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
+                : 'text-slate-600 hover:bg-[#fafbfc]/70 hover:text-sky-700 dark:text-white/75 dark:hover:bg-[#fafbfc]/10 dark:hover:text-white'
+            }`}
+          >
+            <img src="/images/osreadm_.svg" alt="红山开源" className="h-5 w-auto" />
+          </motion.a>
+
           {/* Get Started CTA */}
           <motion.a
             initial={{ opacity: 0 }}
