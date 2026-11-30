@@ -36,13 +36,6 @@ export default function Navbar() {
         {/* Logo */}
         <div className="flex items-center gap-3">
           <Logo size="sm" />
-          <motion.span
-            initial={{ opacity: 0, width: 0 }}
-            animate={scrolled ? { opacity: 1, width: 'auto' } : { opacity: 0, width: 0 }}
-            className="overflow-hidden whitespace-nowrap rounded-full border border-amber-400/50 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400"
-          >
-            🚧 Under Heavy Construction
-          </motion.span>
         </div>
 
         {/* Desktop links + Resources dropdown */}
