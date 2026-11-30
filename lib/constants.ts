@@ -1167,8 +1167,8 @@ export const TEAM = {
     zh: '团队与社区',
   },
   subtitle: {
-    en: 'Backed by the CCF Ubiquitous Operating System Open Community, developed by the Syswonder open-source community, and powered by researchers and engineers from leading institutions.',
-    zh: '依托CCF泛在操作系统开放社区，矽望开源社区组织研发，汇聚来自顶尖机构的研究者。',
+    en: 'Backed by the CCF Ubiquitous Operating System Open Community and OSRedM, developed by the Syswonder open-source community, and powered by researchers and engineers from leading institutions.',
+    zh: '依托CCF泛在操作系统开放社区和红山开源社区，矽望开源社区组织研发，汇聚来自顶尖机构的研究者。',
   },
   members: [
     { name: 'Syswonder', logo: '/images/Syswonder.svg', url: 'https://syswonder.org' },
