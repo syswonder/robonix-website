@@ -1271,7 +1271,20 @@ export const DOCS = {
 // Papers & Reports
 // ───────────────────────────────────────────
 
-export const PAPERS = {
+type LocalizedText = { en: string; zh: string };
+
+export type PaperEntry = {
+  icon: string;
+  category: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText;
+  authors: LocalizedText;
+  date: string;
+  href: string;
+  accessCode?: string;
+};
+
+export const PAPERS: { title: LocalizedText; subtitle: LocalizedText; papers: PaperEntry[] } = {
   title: {
     en: 'Papers & Reports',
     zh: '论文与报告',
@@ -1295,6 +1308,104 @@ export const PAPERS = {
       authors: { en: 'Robonix Team', zh: 'Robonix 团队' },
       date: '2026',
       href: 'http://syswonder-cdn.oscommunity.cn/Syswonder_EAIOS_whitepaper-v0.1.pdf',
+    },
+    {
+      icon: '📰',
+      category: { en: 'Paper', zh: '论文' },
+      title: {
+        en: 'Robonix: an agentic operating system for embodied artificial intelligence',
+        zh: 'Robonix: an agentic operating system for embodied artificial intelligence',
+      },
+      description: {
+        en: 'SCIENCE CHINA Information Sciences, 2026, 69(12): 227101 (News & Views). Introduces the design of Robonix, an agentic operating system for embodied AI.',
+        zh: 'SCIENCE CHINA Information Sciences, 2026, 69(12): 227101（News & Views）。介绍智能体式具身智能操作系统 Robonix 的设计。',
+      },
+      authors: {
+        en: 'Yulong Han, Zhaobo Zhang, Kang Chen, Donggang Cao, Hong Mei',
+        zh: 'Yulong Han, Zhaobo Zhang, Kang Chen, Donggang Cao, Hong Mei',
+      },
+      date: '2026-11',
+      href: 'https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4',
+    },
+    {
+      icon: '🎤',
+      category: { en: 'Talk', zh: '报告' },
+      title: {
+        en: 'Robonix Embodied AI Operating System v1.1',
+        zh: 'Robonix 具身智能操作系统 v1.1',
+      },
+      description: {
+        en: '2026 CCF China Software Conference. Release of Robonix v1.1.',
+        zh: '2026 CCF 中国软件大会，Robonix v1.1 发布报告。',
+      },
+      authors: { en: 'Donggang Cao', zh: '曹东刚' },
+      date: '2026-11-07',
+      href: 'https://disk.pku.edu.cn/link/AAFD2203855A4F4993B08C3A15B67C7276',
+      accessCode: 'rE0H',
+    },
+    {
+      icon: '🎤',
+      category: { en: 'Talk', zh: '报告' },
+      title: {
+        en: 'Robonix: An Agentic Operating System for Embodied AI',
+        zh: 'Robonix：一种智能体式具身智能操作系统',
+      },
+      description: {
+        en: '2026 CCF China Software Conference. Design of Robonix and the new features in v1.1.',
+        zh: '2026 CCF 中国软件大会，介绍 Robonix 的设计与 v1.1 新特性。',
+      },
+      authors: { en: 'Yulong Han', zh: '韩喻泷' },
+      date: '2026-11-07',
+      href: 'https://disk.pku.edu.cn/link/AAEA63014EA1E24D02BA192C83CD112DCB',
+      accessCode: 'h6L4',
+    },
+    {
+      icon: '🎤',
+      category: { en: 'Talk', zh: '报告' },
+      title: {
+        en: 'Exploring the System Software Stack for Embodied AI and Its Open-Source Practice',
+        zh: '具身智能系统软件体系的探索和开源实践',
+      },
+      description: {
+        en: '2026 CCF China Software Conference.',
+        zh: '2026 CCF 中国软件大会。',
+      },
+      authors: { en: 'Kang Chen', zh: '陈康' },
+      date: '2026-11-06',
+      href: 'https://disk.pku.edu.cn/link/AA0E633530AED84801981C049F16358D19',
+      accessCode: 'XZoM',
+    },
+    {
+      icon: '📘',
+      category: { en: 'Technical Report', zh: '技术报告' },
+      title: {
+        en: 'Robonix Technical Report: Design Principles, RTDL Execution and Source Code',
+        zh: 'Robonix 技术报告：设计原理、RTDL 执行与源码实践',
+      },
+      description: {
+        en: 'Design principles of Robonix, how RTDL programs are executed, and a walk through the source code.',
+        zh: '介绍 Robonix 的设计原理、RTDL 程序的执行方式，并结合源码讲解实现。',
+      },
+      authors: { en: 'Kang Chen', zh: '陈康' },
+      date: '2026-11-04',
+      href: 'https://disk.pku.edu.cn/link/AA00AC0419CA53403FB9CB20DBD877632F',
+      accessCode: 'az7p',
+    },
+    {
+      icon: '🎤',
+      category: { en: 'Talk', zh: '报告' },
+      title: {
+        en: 'Robonix Embodied AI Operating System: Principles and Architecture',
+        zh: '具身智能操作系统 Robonix 原理与架构',
+      },
+      description: {
+        en: '2026 CCF China Open Source Conference, Robonix forum. Robonix v1.0 open-source release.',
+        zh: '2026 CCF 中国开源大会 Robonix 分论坛，Robonix v1.0 开源发布。',
+      },
+      authors: { en: 'Kang Chen', zh: '陈康' },
+      date: '2026-08-15',
+      href: 'https://disk.pku.edu.cn/link/AAA30353A9EEE94026B8D646898EFF3E8A',
+      accessCode: 'NEpB',
     },
   ],
 };

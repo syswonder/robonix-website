@@ -53,9 +53,21 @@ export default function PapersSection() {
                 {t(paper.description, locale)}
               </p>
 
+              {paper.accessCode && (
+                <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
+                  {locale === 'en' ? 'Access code' : '提取码'}:{' '}
+                  <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">
+                    {paper.accessCode}
+                  </span>
+                </p>
+              )}
+
               {/* Download link */}
               <span className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 transition-all group-hover:gap-2 dark:text-blue-400">
-                {locale === 'en' ? 'View Paper' : '查看原文'} →
+                {paper.accessCode
+                  ? locale === 'en' ? 'Download' : '下载'
+                  : locale === 'en' ? 'View Paper' : '查看原文'}{' '}
+                →
               </span>
             </motion.a>
           ))}
