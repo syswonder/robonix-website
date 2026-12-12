@@ -57,8 +57,8 @@ export const HERO = {
     zh: '⭐ 点亮 GitHub',
   },
   badges: [
-    { label: { en: 'Robot Vendors', zh: '本体厂商' }, value: '10+' },
-    { label: { en: 'Robot Form Factors', zh: '本体形态' }, value: '10+' },
+    { label: { en: 'Robot Vendors', zh: '本体厂商' }, value: '30+' },
+    { label: { en: 'Robot Form Factors', zh: '本体形态' }, value: '30+' },
     { label: { en: 'Simulation Engines', zh: '仿真引擎' }, value: '3' },
     { label: { en: 'Robonix Hub', zh: '具身智能共创平台' }, value: '' },
   ],
