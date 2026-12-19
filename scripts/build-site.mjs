@@ -1,0 +1,47 @@
+import {cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const source = join(root,'website');
+const site = join(root,'site');
+const {NEXT_PUBLIC_ICP: icp, NEXT_PUBLIC_POLICE: police, NEXT_PUBLIC_DEFAULT_LOCALE: locale} = process.env;
+const mainland = locale === 'zh' && !!icp;
+if (mainland && !police?.match(/\d+/)) throw Error('Missing police filing');
+if (!existsSync(join(source,'index.html'))) throw Error('Missing homepage');
+rmSync(site,{recursive:true,force:true});
+cpSync(source,site,{recursive:true});
+cpSync(join(root,'public/images'),join(site,'images'),{recursive:true});
+writeFileSync(join(site,'CNAME'), mainland ? 'robonix.cn' : 'robonix.ai');
+writeFileSync(join(site,'.nojekyll'),'');
+
+for (const name of readdirSync(source)) {
+  if (!/\.(html|js|css)$/.test(name)) continue;
+  const path = join(site,name);
+  let text = readFileSync(path,'utf8');
+  if (/incentive\.html|incentive-2026|class="(?:inc|topbar)"/.test(text)) {
+    throw Error('Campaign entry pending launch: '+name);
+  }
+  if (!mainland) continue;
+  text = text.replace(/(?<![\w.-])((?:(?:packages|hub|book|ci-reports)\.)?robonix)\.ai(?![\w.-])/g,'$1.cn');
+  if (name === 'site.css') text = text.replace(/^@import url\('https:\/\/fonts.googleapis.com.*$/m,'');
+  if (name === 'common.js') {
+    text = text.replace(/^let LANG = .*$/m, "let LANG = localStorage.getItem('lang') || 'zh';");
+  }
+  if (name.endsWith('.html')) {
+    const code = police.match(/\d+/)[0];
+    const filing = `<div class="wrap"><div class="filing">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${icp}</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=${code}" target="_blank" rel="noopener"><img src="images/police-filing.png" alt="">${police}</a>
+    </div></div>`;
+    text = text.replace('<div id="bottom"></div>', '<div id="bottom"></div>'+filing);
+    if (!text.includes(icp) || !text.includes(police)) throw Error('Missing filing: '+name);
+  }
+  writeFileSync(path,text);
+}
+
+// Existing bookmarks use the previous directory-based routes.
+for (const [route,target] of Object.entries({papers:'papers.html',resources:'papers.html','coming-soon':'',news:'news.html'})) {
+  mkdirSync(join(site,route),{recursive:true});
+  writeFileSync(join(site,route,'index.html'),`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/${target}"><a href="/${target}">Robonix</a>`);
+}

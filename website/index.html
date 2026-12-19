@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="theme.js?v=20261219-9"></script>
+<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261219-9">
+<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"></head>
+<body class="home">
+<div id="top"></div>
+
+<section class="hero" id="hero">
+  <canvas id="bg"></canvas><canvas id="hands"></canvas><div class="bgfade"></div>
+  <div class="wrap hgrid">
+    <div class="hl">
+      <div class="eyebrow" data-zh="模型-物理解耦 · 任务中心运行时" data-en="Model-Physical Decoupling · Task-Centered Runtime"></div>
+      <h1>Robonix</h1>
+      <p class="sub" data-zh="一个操作系统，让智能跨越万千本体。" data-en="One OS, Intelligence Across Embodiments."></p>
+      <p class="desc" data-zh="Robonix 是开放、智能体原生的具身智能操作系统，将模型、技能、服务与硬件统一为智能体可理解、可组合、可调用的能力。能力一次定义，随处部署，告别厂商锁定与重复集成。" data-en="Robonix is the open, agentic operating system that turns models, skills, services, and hardware into composable capabilities. Define once, deploy anywhere, and without vendor lock-in or repeated integration."></p>
+      <div class="ctas">
+        <a class="btn dark" href="https://book.robonix.ai/"><span data-zh="快速开始" data-en="Get Started"></span><i data-lucide="arrow-right"></i></a>
+        <a class="btn line" href="https://github.com/syswonder/robonix"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <a class="btn line" href="https://www.gitlink.org.cn/syswonder/robonix"><img class="bi" src="logos/gitlink.png" alt="" width="18" height="18"><span data-zh="GitLink（镜像）" data-en="GitLink (mirror)">GitLink（镜像）</span></a>
+        <a class="btn line" href="https://www.osredm.com/syswonder/robonix"><img class="bi" src="logos/osreadm_.svg" alt="" width="18" height="18"><span data-zh="红山开源（镜像）" data-en="OSredM (mirror)">红山开源（镜像）</span></a>
+      </div>
+      <div class="stats">
+        <div><b>30+</b><span data-zh="本体厂商" data-en="Robot Vendors"></span></div>
+        <div><b>30+</b><span data-zh="本体形态" data-en="Robot Form Factors"></span></div>
+        <div><b>3</b><span data-zh="仿真引擎" data-en="Simulation Engines"></span></div>
+      </div>
+    </div>
+    <aside class="hr">
+      <div class="nwrap">
+        <h2 data-zh="最新动态" data-en="Latest news"></h2>
+        <div class="pages" id="npages"></div>
+        <div class="ctl" id="nctl"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="s" id="why"><div class="wrap">
+  <div class="why">
+    <div>
+      <div class="sh"><h2 data-zh="Robonix 解决什么问题" data-en="Problem Robonix Solves"></h2>
+      <p data-zh="Robonix 瞄准解决机器人模型和技能与特定本体强耦合、缺乏统一接口，导致重复开发、难以迁移复用和规模化应用的问题。" data-en="Robonix aims to address the tight coupling of robot models and skills with specific embodiments, which results in duplicated development, poor portability and reuse, and difficulties in scaling robotic applications."></p></div>
+    </div>
+    <div class="badiag"><figure class="ba before">
+      <figcaption data-zh="没有 Robonix：每个能力 × 每台机器人，逐一适配" data-en="Without Robonix: every capability is integrated with every robot"></figcaption>
+      <div class="row"><div class="chip"><i data-lucide="brain" class=""></i><span data-zh="VLM / LLM" data-en="VLM / LLM"></span></div><div class="chip"><i data-lucide="sparkles" class=""></i><span data-zh="VLA" data-en="VLA"></span></div><div class="chip"><i data-lucide="route" class=""></i><span data-zh="导航" data-en="Navigation"></span></div><div class="chip"><i data-lucide="hand" class=""></i><span data-zh="抓取" data-en="Grasping"></span></div></div>
+      <svg class="wires" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+
+
+      <div class="row"><div class="chip"><i data-lucide="car-front" class=""></i><span data-zh="轮式底盘" data-en="Mobile base"></span></div><div class="chip"><i data-lucide="dog" class=""></i><span data-zh="四足" data-en="Quadruped"></span></div><div class="chip"><i data-lucide="bot" class=""></i><span data-zh="机械臂" data-en="Arm"></span></div><div class="chip"><i data-lucide="person-standing" class=""></i><span data-zh="人形" data-en="Humanoid"></span></div></div>
+    </figure><figure class="ba after">
+      <figcaption data-zh="有 Robonix：能力和本体各自接入一次" data-en="With Robonix: capabilities and robots each connect once"></figcaption>
+      <div class="row"><div class="chip"><i data-lucide="brain" class=""></i><span data-zh="VLM / LLM" data-en="VLM / LLM"></span></div><div class="chip"><i data-lucide="sparkles" class=""></i><span data-zh="VLA" data-en="VLA"></span></div><div class="chip"><i data-lucide="route" class=""></i><span data-zh="导航" data-en="Navigation"></span></div><div class="chip"><i data-lucide="hand" class=""></i><span data-zh="抓取" data-en="Grasping"></span></div></div>
+      <svg class="wires" viewBox="0 0 400 40" preserveAspectRatio="none"></svg>
+      <div class="bus"><img src="img/robonix-mark.svg" alt=""><b>Robonix</b><span data-zh="统一的原语、服务、技能接口" data-en="One interface for primitives, services and skills"></span></div>
+      <svg class="wires2" viewBox="0 0 400 40" preserveAspectRatio="none"></svg>
+      <div class="row"><div class="chip"><i data-lucide="car-front" class=""></i><span data-zh="轮式底盘" data-en="Mobile base"></span></div><div class="chip"><i data-lucide="dog" class=""></i><span data-zh="四足" data-en="Quadruped"></span></div><div class="chip"><i data-lucide="bot" class=""></i><span data-zh="机械臂" data-en="Arm"></span></div><div class="chip"><i data-lucide="person-standing" class=""></i><span data-zh="人形" data-en="Humanoid"></span></div></div>
+    </figure></div>
+    <ol>
+      <li><span class="idx">01</span><div><div class="pain" data-zh="机器人硬件与智能模型紧耦合" data-en="Tightly coupled robot hardware and AI models"></div><h3 data-zh="系统层解耦硬件、模型与技能" data-en="System-layer hardware-model-skill decoupling"></h3></div>
+        <p data-zh="Robonix 向下统一抽象不同机器人本体及异构硬件能力，向上接入 LLM、VLM、VLA 和世界模型等智能模型，让模型、技能和硬件不再彼此硬绑定。" data-en="Robonix abstracts robot bodies and heterogeneous hardware capabilities downward, while connecting upward to LLMs, VLMs, VLAs, and world models through stable system contracts."></p></li>
+      <li><span class="idx">02</span><div><div class="pain" data-zh="厂商与设备接口不统一" data-en="Fragmented interfaces across vendors and devices"></div><h3 data-zh="统一原语、服务、技能与任务抽象" data-en="Unified primitives, services, skills, and tasks"></h3></div>
+        <p data-zh="机器人厂商可将关节、传感器、移动底盘、机械臂等能力封装为硬件原语；应用和技能开发者则通过统一接口调用感知、建图、导航、语音和运动控制等能力。" data-en="Robot vendors wrap joints, sensors, mobile bases, arms, and other capabilities as hardware primitives. Applications and skills call perception, mapping, navigation, speech, and motion through consistent interfaces."></p></li>
+      <li><span class="idx">03</span><div><div class="pain" data-zh="机器人软件复用与迁移成本高" data-en="High cost to reuse and migrate robot software"></div><h3 data-zh="技能可安装、可组合、可复用、可迁移" data-en="Install, compose, reuse, and migrate skills"></h3></div>
+        <p data-zh="Robonix 的目标是让机器人获得新能力像安装应用一样容易：技能可以开发、组合、复用并迁移到兼容的机器人本体上。" data-en="Robonix aims to make acquiring new robot capabilities as easy as installing applications: skills can be developed once, combined with services, and moved across compatible robot bodies."></p></li>
+      <li><span class="idx">04</span><div><div class="pain" data-zh="机器人需要“大脑系统”，而不是零散脚本" data-en="Robots need a brain system, not isolated scripts"></div><h3 data-zh="任务规划验证、技能编排执行、任务管理与安全守护" data-en="Task planning, validation, execution, management, and safety"></h3></div>
+        <p data-zh="Robonix 定位于机器人的“大脑系统”，将用户交互、任务规划、技能编排、服务调用、硬件原语、任务生命周期管理与安全守护连接为统一运行时。" data-en="Positioned as the robot brain system, Robonix connects user interaction, task planning, skill orchestration, service calls, hardware primitives, task lifecycle management, and safety guards into one runtime."></p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="s alt" id="architecture"><div class="wrap">
+  <div class="sh"><div><h2 data-zh="机器人大脑系统：智能体原生架构" data-en="Robot Brain System: Agentic Native Architecture"></h2>
+    <p data-zh="从用户意图到物理行动, Robonix 将交互、规划、执行、场景、本体、通信和能力发现拆成清晰的运行时角色。" data-en="From user intent to physical action, Robonix separates interaction, planning, execution, scene state, body state, transport, and capability discovery into clear runtime roles."></p></div></div>
+  <div id="arch"></div>
+</div></section>
+
+<section class="s" id="scenarios"><div class="wrap">
+  <div class="sh"><div><h2 data-zh="应用场景演示" data-en="Application Scenarios"></h2>
+    <p data-zh="同一套任务运行时覆盖仿真、真实机器人、自然语言交互、场景理解与 VLA 技能部署。" data-en="The same task runtime spans simulation, real robots, natural-language interaction, scene understanding, and VLA skill deployment."></p></div></div>
+  <div class="scen">
+    <div class="sc-case">
+      <div class="sc-visual sc-robots">
+        <figure>
+          <img src="img/s/sim-pal_robotics.tiago_webots.webp" decoding="async" alt="">
+          <figcaption>TIAGo · Webots</figcaption>
+        </figure>
+        <figure>
+          <img src="img/s/sim-unitree.go2_mujoco.webp" decoding="async" alt="">
+          <figcaption>Go2 · MuJoCo</figcaption>
+        </figure>
+        <figure>
+          <img src="img/s/sim-agilex.ranger_with_piper_mujoco.webp" decoding="async" alt="">
+          <figcaption>Ranger Mini v3 + Piper · MuJoCo</figcaption>
+        </figure>
+        <figure>
+          <img src="img/s/sim-agilex.piper_linkerhand_mujoco.webp" decoding="async" alt="">
+          <figcaption>Piper + LinkerHand O6 · MuJoCo</figcaption>
+        </figure>
+      </div>
+      <h3 data-zh="仿真验证" data-en="Simulation"></h3>
+      <p data-zh="同一套任务栈可以接 Webots、MuJoCo 等仿真器，也能接 Minecraft、GTA V 等游戏环境。轮式、四足、移动操作和灵巧手都有现成的仿真本体，实验可复现，也适合放进 CI。" data-en="The same task stack runs against simulators such as Webots and MuJoCo, and against game environments such as Minecraft and GTA V. Ready-made simulated bodies cover wheeled, quadruped, mobile-manipulation and dexterous-hand setups, so experiments are reproducible and fit in CI."></p>
+      <ul>
+        <li><i data-lucide="check"></i><span data-zh="Webots 室内世界" data-en="Webots indoor worlds"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="MuJoCo 四足与操作" data-en="MuJoCo legged and manipulation"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="游戏环境本体" data-en="Game-environment bodies"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="适合 CI 验证" data-en="CI-friendly bring-up"></span></li>
+      </ul>
+    </div>
+
+    <div class="sc-case">
+      <figure class="sc-visual sc-graph">
+        <svg class="sc-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M17 23L83 77M17 77L83 23" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="sc-object sc-table">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 11 10 5H29L22 11Z M3 11V25 M22 11V25 M29 5V19 M10 11V19"/>
+          </svg>
+          <b data-zh="桌子" data-en="table"></b>
+        </span>
+        <span class="sc-object sc-cup"><i data-lucide="cup-soda"></i><b data-zh="杯子" data-en="cup"></b></span>
+        <span class="sc-object sc-sofa"><i data-lucide="sofa"></i><b data-zh="沙发" data-en="sofa"></b></span>
+        <span class="sc-object sc-kitchen"><i data-lucide="cooking-pot"></i><b data-zh="厨房" data-en="kitchen"></b></span>
+        <span class="sc-object sc-robot"><i data-lucide="bot"></i><b data-zh="机器人" data-en="robot"></b></span>
+        <span class="sc-relation sc-on">on</span>
+        <span class="sc-relation sc-near">near</span>
+        <span class="sc-relation sc-in">in</span>
+        <span class="sc-relation sc-left">left of</span>
+      </figure>
+      <h3 data-zh="场景感知任务" data-en="Scene-Aware Tasks"></h3>
+      <p data-zh="Scene 维护实时对象、语义关系、占据栅格与接近目标。Pilot 可以查询当下场景，并据此生成任务方案。" data-en="Scene maintains live objects, semantic relations, occupancy grids, and approach goals. Pilot can ask what exists now and plan against the current environment."></p>
+      <ul>
+        <li><i data-lucide="check"></i><span data-zh="对象注册表" data-en="Object registry"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="语义关系" data-en="Semantic relations"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="2D/3D 查看器" data-en="2D/3D web viewer"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="接近目标规划" data-en="Goal-near planning"></span></li>
+      </ul>
+    </div>
+
+    <div class="sc-case">
+      <div class="sc-visual sc-robots">
+        <figure>
+          <img src="img/s/patrol.webp" decoding="async" alt="">
+          <figcaption data-zh="四足机器人巡检" data-en="Quadruped patrol">四足机器人巡检</figcaption>
+        </figure>
+        <figure>
+          <img src="img/s/guide.webp" decoding="async" alt="">
+          <figcaption data-zh="导览接待" data-en="Guided reception">导览接待</figcaption>
+        </figure>
+        <figure>
+          <img src="img/s/research.webp" decoding="async" alt="">
+          <figcaption data-zh="科研与 AI for Science" data-en="Research and AI for Science">科研与 AI for Science</figcaption>
+        </figure>
+        <figure>
+          <img src="img/s/teaching.webp" decoding="async" alt="">
+          <figcaption data-zh="具身智能教学实训" data-en="Embodied AI teaching">具身智能教学实训</figcaption>
+        </figure>
+      </div>
+      <h3 data-zh="真实机器人部署" data-en="Real Robot Deployment"></h3>
+      <p data-zh="Robonix 已在园区巡检、导览接待、科研实验和教学实训等场景中实地验证。换一台机器人，只需换一份清单，原语、服务和技能照常组合。" data-en="Robonix has been validated on site in campus patrol, guided reception, research labs and teaching. Moving to another robot means swapping one manifest; primitives, services and skills compose as before."></p>
+      <ul>
+        <li><i data-lucide="check"></i><span data-zh="轮式移动机器人" data-en="Mobile robot"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="四足机器人" data-en="Quadruped"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="RGB-D + 雷达" data-en="RGB-D + lidar"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="机器人目录" data-en="Robot catalog"></span></li>
+      </ul>
+    </div>
+
+    <div class="sc-case">
+      <figure class="sc-visual sc-skills">
+        <ol>
+          <li><i data-lucide="database"></i><b data-zh="数据采集" data-en="Collect data"></b></li>
+          <li><i data-lucide="arrow-down" class="sc-arrow"></i><i data-lucide="cpu"></i><b data-zh="OpenVLA-OFT 微调" data-en="Fine-tune OpenVLA-OFT"></b></li>
+          <li><i data-lucide="arrow-down" class="sc-arrow"></i><i data-lucide="upload"></i><b data-zh="部署到机械臂" data-en="Deploy to arm"></b></li>
+        </ol>
+        <img src="img/s/piper.webp" decoding="async" alt="PiPER">
+      </figure>
+      <h3 data-zh="技能安装与迁移" data-en="Skill Installation"></h3>
+      <p data-zh="技能封装可复用任务流或学习到的 VLA 策略。Robonix Skill Toolkit 支持数据采集、OpenVLA-OFT 微调和机械臂部署。" data-en="Skills wrap reusable task flows or learned VLA policies. The Robonix Skill Toolkit supports data collection, OpenVLA-OFT fine-tuning, and robot-arm deployment."></p>
+      <ul>
+        <li><i data-lucide="check"></i><span data-zh="面向任务的包" data-en="Task-facing packages"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="VLA 策略流程" data-en="VLA policy workflow"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="独立安装" data-en="Independent install"></span></li>
+        <li><i data-lucide="check"></i><span data-zh="服务可组合" data-en="Composable services"></span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="s alt" id="demo"><div class="wrap">
+  <div class="sh"><div><h2 data-zh="演示视频" data-en="Live Demo"></h2>
+    <p data-zh="观看 Robonix 的实际运行——从自然语言命令到真实机器人执行。" data-en="See Robonix in action — from natural language commands to real robot execution."></p></div></div>
+  <div class="demo"><div class="player"><video id="vid" controls muted playsinline preload="metadata"></video><div class="now"><span id="vnum"></span><b id="vtitle"></b></div></div><ul id="vlist"></ul></div>
+</div></section>
+
+<section class="s" id="hardware"><div class="wrap">
+  <div class="sh"><div><h2 data-zh="支持的硬件" data-en="Supported Hardware"></h2>
+    <p data-zh="已通过 Robonix 验证的真实机器人平台、单独设备与仿真目标。" data-en="Real robot platforms, standalone devices, and simulation targets validated with Robonix."></p></div></div>
+  <div id="hwx"></div>
+</div></section>
+
+<section class="s alt" id="vendors"><div class="wrap">
+  <div class="sh"><div><h2 data-zh="生态" data-en="Ecosystem"></h2>
+    <p data-zh="Robonix 生态中的机器人厂商、模型提供商、应用开发者等。" data-en="Robot vendors, model providers, and application developers in the Robonix ecosystem."></p></div></div>
+  <div class="logos" id="vendors-l"></div>
+</div></section>
+
+<section class="s" id="team"><div class="wrap">
+  <div class="sh"><div><h2 data-zh="团队与社区" data-en="Team &amp; Community"></h2>
+    <p data-zh="依托CCF泛在操作系统开放社区和红山开源社区，矽望开源社区组织研发，汇聚来自顶尖机构的研究者。" data-en="Backed by the CCF Ubiquitous Operating System Open Community and OSRedM, developed by the Syswonder open-source community, and powered by researchers and engineers from leading institutions."></p></div></div>
+  <div class="logos" id="team-l"></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div class="ctacard" id="ctacard">
+    <div class="spot"></div><div class="floor"></div><img class="mark" src="img/robonix-mark.svg" alt="">
+    <div class="in">
+      <span class="eb"><i data-lucide="sparkles"></i><span data-zh="开始使用 Robonix" data-en="Get started with Robonix"></span></span>
+      <h2 data-zh="准备好构建具身智能未来了吗？" data-en="Ready to build the future of embodied AI?"></h2>
+      <p data-zh="阅读文档或点亮仓库。下一项机器人能力，应该像软件一样安装。" data-en="Read the docs or star the repository. The next robot capability should install like software."></p>
+      <div class="ctas"><a class="btn pri" href="https://github.com/syswonder/robonix"><i data-lucide="star"></i><span data-zh="点亮 GitHub" data-en="Star on GitHub"></span></a><a class="btn line" href="https://book.robonix.ai/"><i data-lucide="book-open"></i><span data-zh="阅读文档" data-en="Read the Docs"></span></a><a class="btn line" href="https://hub.robonix.ai/"><i data-lucide="cloud"></i><span>Robonix Hub</span></a></div>
+    </div>
+  </div>
+</div></section>
+
+<div id="bottom"></div>
+<script src="vendor/lucide.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script src="common.js?v=20261219-9"></script>
+<script src="arch.js?v=20261219-7"></script>
+<script src="mobile.js?v=20261219-4"></script>
+<script src="hw.js?v=20261219-4"></script>
+<script type="module" src="hands3d.js?v=1797579382"></script>
+<script>
+const VIDEOS=[
+ {t:{zh:'跨平台硬件解耦验证',en:'Cross-Platform Hardware Decoupling Verification'},s:{en:'https://wheatfox.oss-cn-beijing.aliyuncs.com/robonix/videos/20260920/robonix-full-demo-en.mp4',zh:'https://s-ysoul.oss-cn-hangzhou.aliyuncs.com/video/embody/multi_hareware.mp4'},d:542,p:'img/v/0.webp'},
+ {t:{zh:'自主取送闭环演示',en:'Autonomous Pick & Delivery Closed-Loop Demo'},s:'https://wheatfox.oss-cn-beijing.aliyuncs.com/robonix/videos/20260804/robonix-autonomous-pick-and-delivery-demo.mp4',d:209,p:'img/v/1.webp'},
+ {t:{zh:'可中断多任务执行演示',en:'Interruptible Multi-Task Execution Demo'},s:'https://wheatfox.oss-cn-beijing.aliyuncs.com/robonix/videos/20260804/robonix-interruptible-multitask-execution-demo.mp4',d:384,p:'img/v/2.webp'},
+ {t:{zh:'动态导航速度演示',en:'Dynamic Navigation Speed Demo'},s:'https://wheatfox.oss-cn-beijing.aliyuncs.com/robonix/videos/20260804/robonix-dynamic-navigation-speed-demo.mp4',d:107,p:'img/v/3.webp'},
+ {t:{zh:'脑机接口实验',en:'Brain-Computer Interface Experiment'},s:'https://s-ysoul.oss-cn-hangzhou.aliyuncs.com/video/embody/%E8%84%91%E6%9C%BA.mp4',d:60,p:'img/v/4.webp'},
+ {t:{zh:'Nova5 机械臂视觉抓取与自主技能调度演示',en:'Nova5 Visual Grasping & Skill Scheduling Demo'},s:'https://wheatfox.oss-cn-beijing.aliyuncs.com/robonix/videos/20261115/robonix-nova5-visual-grasp-demo.mp4',d:60,p:'img/v/5.webp'},
+];
+const HW=[['ranger.jpg','AgileX Ranger Mini v3'],['lite3.jpg','DEEP Robotics Lite3'],['go2.png','Unitree Go2'],['y20w.jpg','Yobotics Y20W'],['wheeltec.jpg','Wheeltec R550 MiniTank'],['piper.png','AgileX Piper'],['nero.png','AgileX Nero'],['nova5.webp','Dobot Nova5'],['JAKA_mini.webp','JAKA Mini'],['AUBO_i5h.webp','AUBO i5H'],['linker_hand_o6.jpg','LinkerHand O6'],['tiago.jpg','PAL Robotics TIAGo (Webots)']];
+// 徽标统一视觉面积：按宽高比算高度，宽的矮一些、方的高一些
+function fitLogo(img){const r=img.naturalWidth/img.naturalHeight||3, A=4600; let h=Math.sqrt(A/r); h=Math.max(30,Math.min(h,60)); const w=Math.min(h*r,170); h=w/r; img.style.height=h+'px'; img.style.width=w+'px'; img.style.maxHeight='none';}
+const VEND=['DeepRobotics.png','agilex.png','Hantewin.png','LinkerBot.png','Yobotics.png','Inspire.png','Aubo.png','BeingBeyond.svg','Jaka.png','ModelBest.svg','dobot.svg'];
+const TEAM=['Syswonder.svg','PKU.png','THU.png','ICT-CAS.png','SJTU.png','ZJU.webp','NWPU.png','BUAA.png','HIT.png','BUPT.png','NEU.png','UCAS.png','UESTC.png','FZU.png','DHU.png','HZDU.svg','ZJUT.png','AIIT.png','TLAIOS.svg','sysoul.webp','osredm.png'];
+
+let vi=0;
+function renderDemo(){
+  const mm=d=>Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0');
+  document.getElementById('vlist').innerHTML=VIDEOS.map((v,i)=>`<li class="${i===vi?'on':''}" onclick="vi=${i};renderDemo()"><div class="th"><img src="${v.p}" alt=""><em>${mm(v.d)}</em>${i===vi?'<i data-lucide="play"></i>':''}</div><div class="tx"><span>${String(i+1).padStart(2,'0')}</span>${L(v.t)}</div><div class="pg"><i></i></div></li>`).join('');
+  document.getElementById('vnum').textContent=String(vi+1).padStart(2,'0')+' / '+String(VIDEOS.length).padStart(2,'0');
+  document.getElementById('vtitle').textContent=L(VIDEOS[vi].t);
+  const src=L(VIDEOS[vi].s), el=document.getElementById('vid'); if(el.getAttribute('src')!==src){ el.poster=VIDEOS[vi].p; el.src=src; el.muted=true; if(vidVisible) el.play().catch(()=>{}); }
+}
+// 演示视频：进入视口自动静音播放，离开暂停；切换或播完自动接下一条
+let vidVisible=false;
+document.getElementById('vid').addEventListener('timeupdate',e=>{const v=e.target,b=document.querySelector('#vlist li.on .pg i');if(b&&v.duration)b.style.width=(100*v.currentTime/v.duration)+'%';});
+(function(){const v=document.getElementById('vid');
+  new IntersectionObserver(([e])=>{vidVisible=e.isIntersecting&&e.intersectionRatio>=.4; vidVisible?(v.muted=v.muted,v.play().catch(()=>{})):v.pause();},{threshold:[0,.4]}).observe(v);
+  v.addEventListener('ended',()=>{vi=(vi+1)%VIDEOS.length;renderDemo();});})();
+document.getElementById('vendors-l').innerHTML=VEND.map(i=>`<span class="lg"><img src="logos/${i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
+document.getElementById('team-l').innerHTML=TEAM.map(i=>`<span class="lg"><img src="logos/${i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
+
+// 新闻轮播：最新 6 条，每屏 2 条
+let np=0, timer;
+function renderNews(){
+  const items=NEWS.filter(n=>!n.pin).slice(0,6), pages=[items.slice(0,2),items.slice(2,4),items.slice(4,6)];
+  document.getElementById('npages').innerHTML=pages.map((p,k)=>`<div class="page ${k===np?'on':''}">${p.map(n=>`
+    <a class="panel it" href="news-item.html?id=${n.id}"><div class="th" style="${thumb(n)}"></div>
+    <div><div class="meta"><i data-lucide="calendar"></i>${n.date} · ${L(CATS[n.cat])}${isNew(n)?`<em class="new">${L({zh:'新',en:'New'})}</em>`:''}</div><div class="t">${L(n.t)}</div></div></a>`).join('')}</div>`).join('');
+  document.getElementById('nctl').innerHTML=pages.map((_,k)=>`<button class="dot ${k===np?'on':''}" onclick="go(${k})" aria-label="${k+1}"></button>`).join('')
+    +`<a class="all" href="news.html">${L({zh:'所有新闻',en:'All news'})}<i data-lucide="arrow-right"></i></a>`;
+}
+function go(k){ np=(k+3)%3;
+  // 只切换类名，让 .page 的淡入位移过渡生效；整块重绘会跳过动画
+  document.querySelectorAll('#npages .page').forEach((el,i)=>el.classList.toggle('on',i===np));
+  document.querySelectorAll('#nctl .dot').forEach((el,i)=>el.classList.toggle('on',i===np));
+  restart(); }
+function restart(){ clearInterval(timer); timer=setInterval(()=>go(np+1),6000); }
+const box=document.querySelector('.nwrap'); box.onmouseenter=()=>clearInterval(timer); box.onmouseleave=restart;
+
+document.addEventListener('langchange',()=>{renderDemo();renderNews();});
+mountChrome('home'); renderArch(); renderHW();
+(function(){const c=document.getElementById('ctacard');let q=0,e;
+  c.addEventListener('pointermove',ev=>{e=ev;if(!q){q=requestAnimationFrame(()=>{q=0;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');});}});
+  new IntersectionObserver(([x])=>c.classList.toggle('live',x.isIntersecting)).observe(c);})();
+(function(){
+  // 淡入：只动 opacity/transform；同一组内错开，组间不累计延迟；已在视口上方的直接显示
+  const els=[...document.querySelectorAll('section.s .sh, .badiag .ba, .why li, .scen>div, #arch, .demo>*, #hwx, .logos')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting||e.boundingClientRect.top<0){const el=e.target;
+      const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
+      el.style.transitionDelay=Math.min(sib.indexOf(el),3)*90+'ms';
+      el.classList.add('in');io.unobserve(el);}
+  }),{rootMargin:'0px 0px 10% 0px'});
+  // 首屏已在视口内的直接显示，不等滚动
+  const vh=innerHeight;
+  els.forEach(el=>{if(el.getBoundingClientRect().top<vh)return;el.classList.add('rv');io.observe(el);});})();
+// 对比图连线：before 为 4×4 全连接，after 为 4 条接入 Robonix
+(function(){
+  const xs=[50,150,250,350], ns='http://www.w3.org/2000/svg';
+  const add=(svg,d,cls)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',d);if(cls)p.setAttribute('class',cls);svg.appendChild(p);};
+  const b=document.querySelector('.ba.before .wires'); xs.forEach(a=>xs.forEach(c=>add(b,`M${a} 0 C${a} 60 ${c} 60 ${c} 120`)));
+  const a1=document.querySelector('.ba.after .wires'), a2=document.querySelector('.ba.after .wires2');
+  xs.forEach(x=>{add(a1,`M${x} 0 L${x} 40`);add(a2,`M${x} 0 L${x} 40`);});
+})(); restart();
+
+// 首屏背景：缓慢波动的线框地面（3D 手由 hands3d.js 绘制）
+(function(){
+  const c=document.getElementById('bg'),x=c.getContext('2d'),dpr=Math.min(devicePixelRatio,1.5);
+
+  let W,H,t=0,P=[];
+  function rs(){W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;
+    P=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.2+.3)*dpr,v:(Math.random()*.25+.05)*dpr,a:Math.random()*6}));}
+  addEventListener('resize',rs); rs();
+
+  function photo(){
+    if(!img.complete||!img.naturalWidth) return null;
+    const z=1.04+0.04*Math.sin(t*0.05);            // 缓慢推拉
+    const s=Math.max(W/img.width,H/img.height)*z, w=img.width*s, h=img.height*s;
+    const ox=W-w+ (w-W)*0.15, oy=(H-h)/2;            // 靠右
+    x.save(); x.filter='grayscale(1) contrast(1.2) brightness(1.15)'; x.globalAlpha=.62; x.globalCompositeOperation='screen';
+    x.drawImage(img,ox,oy,w,h); x.restore();
+    x.save(); x.globalCompositeOperation='multiply'; x.fillStyle='#5f7fe0'; x.fillRect(0,0,W,H); x.restore();
+  }
+  function terrain(){
+    const cols=60,rows=26,fov=W*0.55,cx=W*0.55,hy=H*0.62;
+    const pt=(i,j)=>{const X=(i/(cols-1)-.5)*2800,Z=j*70+140;
+      const Y=-240+Math.sin(i*.28+t*.6)*26+Math.cos(j*.35+t*.4)*30+Math.sin((i+j)*.15+t*.3)*18;
+      const s=fov/Z;return[cx+X*s*dpr/2,hy-Y*s*dpr/2];};
+    x.lineWidth=dpr*.7;
+    for(let j=0;j<rows;j++){x.beginPath();for(let i=0;i<cols;i++){const[a,b]=pt(i,j);i?x.lineTo(a,b):x.moveTo(a,b);}
+      x.strokeStyle=`rgba(140,165,255,${.30*(1-j/rows)})`;x.stroke();}
+    for(let i=0;i<cols;i+=2){x.beginPath();for(let j=0;j<rows;j++){const[a,b]=pt(i,j);j?x.lineTo(a,b):x.moveTo(a,b);}
+      x.strokeStyle='rgba(140,165,255,.08)';x.stroke();}
+  }
+  function scan(){
+    const y=((t*40*dpr)%(H*1.4))-H*.2, g=x.createLinearGradient(0,y-60*dpr,0,y);
+    g.addColorStop(0,'rgba(140,165,255,0)');g.addColorStop(1,'rgba(140,165,255,.10)');
+    x.fillStyle=g;x.fillRect(0,y-60*dpr,W,60*dpr);
+    x.fillStyle='rgba(170,190,255,.25)';x.fillRect(0,y,W,dpr);
+  }
+  function dots(){for(const p of P){p.y-=p.v;if(p.y<0){p.y=H;p.x=Math.random()*W;}p.a+=.02;
+    x.globalAlpha=.25+.35*Math.abs(Math.sin(p.a));x.fillStyle='#d6e0ff';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}x.globalAlpha=1;}
+  function f(){t+=.008;x.clearRect(0,0,W,H);x.fillStyle='#0b1430';x.fillRect(0,0,W,H);
+    terrain();if(heroOn)requestAnimationFrame(f);else running=false;}
+  let heroOn=true,running=true;
+  new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;if(heroOn&&!running){running=true;requestAnimationFrame(f);}}).observe(document.getElementById('hero'));
+  f();
+})();
+</script>
+</body></html>

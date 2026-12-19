@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<script src="theme.js?v=20261219-9"></script>
+<link rel="icon" href="img/robonix-mark.svg"><title>Papers — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-9"></head>
+<body>
+<div id="top"></div>
+<div class="ph"><div class="wrap"><h1 data-zh="论文与报告" data-en="Papers &amp; Reports"></h1><p class="phs" data-zh="来自 Robonix 团队的技术白皮书、研究报告与学术发表。" data-en="Technical whitepapers, research reports, and publications from the Robonix team."></p></div></div>
+<div class="wrap"><div class="filters" id="f"></div><div class="plist" id="pl"></div></div>
+<div id="bottom"></div>
+<script src="vendor/lucide.min.js"></script>
+<script src="common.js?v=20261219-9"></script>
+<script>
+const PAPERS=[
+  {
+    "category": {
+      "en": "Whitepaper",
+      "zh": "白皮书"
+    },
+    "title": {
+      "en": "Robonix: Embodied AI Operating System — Technical Whitepaper",
+      "zh": "具身智能操作系统技术白皮书"
+    },
+    "description": {
+      "en": "Published by the CCF Ubiquitous Operating System Open Community, this white paper starts from the current development status of the embodied intelligence industry. It systematically reviews and analyzes several issues in the development of current embodied intelligence software systems, and proposes a novel operating system design tailored for embodied intelligence. The initiative aims to reconstruct the engineering foundation of embodied intelligence through the operating system paradigm, providing support for building a large-scale and sustainable industrial ecosystem for embodied intelligence.",
+      "zh": "本书由CCF泛在操作系统开放社区发布，白皮书从当前具身智能产业的发展现状出发，系统梳理并分析了当前具身智能软件系统开发中的若干问题，提出了一种面向具身智能的新型操作系统设计，旨在以操作系统范式重构具身智能的工程基础，并为构建大规模、可持续的具身智能产业生态提供支撑。"
+    },
+    "authors": {
+      "en": "Robonix Team",
+      "zh": "Robonix 团队"
+    },
+    "date": "2026",
+    "href": "files/Syswonder_EAIOS_whitepaper-v0.1.pdf"
+  },
+  {
+    "category": {
+      "en": "Paper",
+      "zh": "论文"
+    },
+    "title": {
+      "en": "Robonix: an agentic operating system for embodied artificial intelligence",
+      "zh": "Robonix: an agentic operating system for embodied artificial intelligence"
+    },
+    "description": {
+      "en": "SCIENCE CHINA Information Sciences, 2026, 69(12): 227101 (News & Views). Introduces the design of Robonix, an agentic operating system for embodied AI.",
+      "zh": "SCIENCE CHINA Information Sciences, 2026, 69(12): 227101（News & Views）。介绍智能体式具身智能操作系统 Robonix 的设计。"
+    },
+    "authors": {
+      "en": "Yulong Han, Zhaobo Zhang, Kang Chen, Donggang Cao, Hong Mei",
+      "zh": "Yulong Han, Zhaobo Zhang, Kang Chen, Donggang Cao, Hong Mei"
+    },
+    "date": "2026-11",
+    "href": "https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4"
+  },
+  {
+    "category": {
+      "en": "Talk",
+      "zh": "报告"
+    },
+    "title": {
+      "en": "Robonix Embodied AI Operating System v1.1",
+      "zh": "Robonix 具身智能操作系统 v1.1"
+    },
+    "description": {
+      "en": "2026 CCF China Software Conference. Release of Robonix v1.1.",
+      "zh": "2026 CCF 中国软件大会，Robonix v1.1 发布报告。"
+    },
+    "authors": {
+      "en": "Donggang Cao",
+      "zh": "曹东刚"
+    },
+    "date": "2026-11-07",
+    "href": "files/20261107-robonix-cdg.pdf"
+  },
+  {
+    "category": {
+      "en": "Talk",
+      "zh": "报告"
+    },
+    "title": {
+      "en": "Robonix: An Agentic Operating System for Embodied AI",
+      "zh": "Robonix：一种智能体式具身智能操作系统"
+    },
+    "description": {
+      "en": "2026 CCF China Software Conference. Design of Robonix and the new features in v1.1.",
+      "zh": "2026 CCF 中国软件大会，介绍 Robonix 的设计与 v1.1 新特性。"
+    },
+    "authors": {
+      "en": "Yulong Han",
+      "zh": "韩喻泷"
+    },
+    "date": "2026-11-07",
+    "href": "files/20261107-robonix-hyl.pdf"
+  },
+  {
+    "category": {
+      "en": "Talk",
+      "zh": "报告"
+    },
+    "title": {
+      "en": "Exploring the System Software Stack for Embodied AI and Its Open-Source Practice",
+      "zh": "具身智能系统软件体系的探索和开源实践"
+    },
+    "description": {
+      "en": "2026 CCF China Software Conference.",
+      "zh": "2026 CCF 中国软件大会。"
+    },
+    "authors": {
+      "en": "Kang Chen",
+      "zh": "陈康"
+    },
+    "date": "2026-11-06",
+    "href": "files/20261106-robonix-ck.pdf"
+  },
+  {
+    "category": {
+      "en": "Technical Report",
+      "zh": "技术报告"
+    },
+    "title": {
+      "en": "Robonix Technical Report: Design Principles, RTDL Execution and Source Code",
+      "zh": "Robonix 技术报告：设计原理、RTDL 执行与源码实践"
+    },
+    "description": {
+      "en": "Design principles of Robonix, how RTDL programs are executed, and a walk through the source code.",
+      "zh": "介绍 Robonix 的设计原理、RTDL 程序的执行方式，并结合源码讲解实现。"
+    },
+    "authors": {
+      "en": "Kang Chen",
+      "zh": "陈康"
+    },
+    "date": "2026-11-04",
+    "href": "files/20261104-robonix-detail.pdf"
+  },
+  {
+    "category": {
+      "en": "Talk",
+      "zh": "报告"
+    },
+    "title": {
+      "en": "Robonix Embodied AI Operating System: Principles and Architecture",
+      "zh": "具身智能操作系统 Robonix 原理与架构"
+    },
+    "description": {
+      "en": "2026 CCF China Open Source Conference, Robonix forum. Robonix v1.0 open-source release.",
+      "zh": "2026 CCF 中国开源大会 Robonix 分论坛，Robonix v1.0 开源发布。"
+    },
+    "authors": {
+      "en": "Kang Chen",
+      "zh": "陈康"
+    },
+    "date": "2026-08-15",
+    "href": "files/20260815-robonix-ck.pdf"
+  },
+  {
+    "category": {
+      "en": "Talk",
+      "zh": "报告"
+    },
+    "title": {
+      "zh": "具身智能与基于 hvisor 的泛在操作系统新型内核架构",
+      "en": "Embodied AI and a new hvisor-based kernel architecture for ubiquitous operating systems"
+    },
+    "description": {
+      "zh": "陈康，2025 年 12 月 20 日报告。",
+      "en": "Talk by Kang Chen, 20 December 2025."
+    },
+    "authors": {
+      "zh": "陈康",
+      "en": "Kang Chen"
+    },
+    "date": "2025-12-20",
+    "href": "files/syswonder-20251220-hvisor.pdf"
+  }
+];
+const ICON={'白皮书':'book-open','论文':'file-text','报告':'presentation','技术报告':'file-code-2'};
+let pc='all';
+function render(){
+  const cats=[...new Map(PAPERS.map(p=>[p.category.zh,p.category])).values()];
+  document.getElementById('f').innerHTML=[['all',{zh:'全部',en:'All'}],...cats.map(c=>[c.zh,c])].map(([k,v])=>`<button class="${k===pc?'on':''}" onclick="pc='${k}';render()">${L(v)}</button>`).join('');
+  document.getElementById('pl').innerHTML=PAPERS.filter(p=>pc==='all'||p.category.zh===pc).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`
+  <a class="pi" href="${p.href}" target="_blank" rel="noopener">
+    <span class="pic"><i data-lucide="${ICON[p.category.zh]||'file'}"></i></span>
+    <div><div class="meta">${L(p.category)} · ${p.date}</div><h3>${L(p.title)}</h3><p>${L(p.description)}</p>
+    <div class="au"><i data-lucide="users"></i>${L(p.authors)}</div></div>
+    <i data-lucide="arrow-up-right" class="go"></i></a>`).join('');
+}
+document.addEventListener('langchange',render);
+mountChrome('papers');
+</script>
+</body></html>

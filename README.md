@@ -7,6 +7,12 @@ Source repository for the official Robonix website:
 - Package catalog: <https://packages.robonix.ai/>
 - CI reports: <https://ci-reports.robonix.ai/>
 
-The current `site/` directory is a minimal deployment placeholder. Replace it
-with the website implementation while preserving the GitHub Pages deployment
-contract in `.github/workflows/pages.yml`.
+The public static site lives in `website/`. Run `npm run build` to export it
+to `site/`, then preview with `python3 -m http.server 8000 --directory site`.
+GitHub Pages deploys this export from main. The mainland build passes
+`NEXT_PUBLIC_DEFAULT_LOCALE=zh`, `NEXT_PUBLIC_ICP` and `NEXT_PUBLIC_POLICE`
+and supplies `public/images/police-filing.png`. Keep the legacy Next.js
+sources available for the mainland checkout patch until that step is retired.
+
+The campaign launch is pending. The public site keeps historical reports
+and news, without a registration entry or campaign landing page.

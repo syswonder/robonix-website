@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="theme.js?v=20261219-9"></script>
+<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-9"></head>
+<body>
+<div id="top"></div>
+<div class="wrap"><div class="art" id="art"></div></div>
+<div id="bottom"></div>
+<script src="vendor/lucide.min.js"></script>
+<script src="common.js?v=20261219-9"></script>
+<script src="articles.js?v=1797579382"></script>
+<script>
+const id=new URLSearchParams(location.search).get('id'), n=NEWS.find(x=>x.id===id)||NEWS[0];
+if(id && n.id !== id) location.replace("news.html");
+// Consecutive images become rows: a wide image gets its own row, portrait
+// ones share a row at equal height, a lone portrait one stays narrow.
+function blocksHTML(bs){
+  const out=[]; let run=[];
+  const im=(b,st)=>`<img src="${b.img}" alt="" loading="lazy" style="aspect-ratio:${b.w}/${b.h};${st}">`;
+  const flush=()=>{
+    let row=[], sum=0;
+    const close=()=>{ if(!row.length) return;
+      out.push(row.length===1&&row[0].w/row[0].h<1.2
+        ? `<div class="irow">${im(row[0],`width:min(100%,${Math.round(560*row[0].w/row[0].h)}px)`)}</div>`
+        : `<div class="irow">${row.map(b=>im(b,`flex:${(b.w/b.h).toFixed(3)} 1 0`)).join('')}</div>`);
+      row=[]; sum=0; };
+    for(const b of run){ const r=b.w/b.h;
+      if(r>=1.2){ close(); row=[b]; close(); continue; }
+      row.push(b); sum+=r; if(row.length===3||sum>=2.2) close(); }
+    close(); run=[];
+  };
+  for(const b of bs){ if(b.img){ run.push(b); continue; } flush(); out.push(b.h?`<h2>${b.p}</h2>`:`<p>${b.p}</p>`); }
+  flush(); return out.join('');
+}
+function body(){
+  const a=ARTICLES[n.id], src=a?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
+  if(a&&a.blocks) return `<div class="body">${blocksHTML(a.blocks)}${src}</div>`;
+  const cover=n.img?`<img class="cov" src="${n.img}" alt="">`:'';
+  if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;
+  return `${n.fig?'':cover}<div class="body"><p>${L(n.s)}</p>${n.fig?`<img src="${n.fig}" alt="">`:''}${n.pdf?`<iframe class="pdf" src="${n.pdf}"></iframe>`:''}</div>`;
+}
+function render(){
+  const more=NEWS.filter(x=>x!==n).slice(0,4);
+  document.title=L(n.t)+' — Robonix';
+  document.getElementById('art').innerHTML=`<div>
+    <div class="crumb"><a href="news.html">${L({zh:'新闻',en:'News'})}</a> / ${L(CATS[n.cat])}</div>
+    <h1>${L(n.t)}</h1><div class="meta">${n.date}</div>
+    ${body()}</div>
+    <aside><div class="g"><h4>${L({zh:'参考链接',en:'References'})}</h4>${(n.links||[]).map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${L(l.t)}</a>`).join('')}</div>
+    <div class="g"><h4>${L({zh:'更多新闻',en:'More news'})}</h4>${more.map(m=>`<a href="news-item.html?id=${m.id}">${L(m.t)}</a>`).join('')}</div></aside>`;
+}
+document.addEventListener('langchange',render);
+mountChrome('news'); render();
+</script>
+</body></html>

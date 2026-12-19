@@ -1,0 +1,320 @@
+/* The diagram has its own width budget for the bilingual, single-line module summaries. */
+#architecture > .wrap { max-width: 1360px; }
+#architecture .sh { margin-bottom: 32px; }
+#architecture .sh p { text-wrap: balance; }
+#arch {
+  --ar-paper: var(--bg);
+  --ar-band: var(--bg2);
+  --ar-card: var(--bg);
+  --ar-border: color-mix(in srgb, var(--ink3) 48%, var(--line));
+  --ar-route: color-mix(in srgb, var(--ink2) 70%, var(--ink3));
+  --ar-highlight: color-mix(in srgb, var(--accent) 10%, var(--ar-card));
+}
+html[data-theme=dark] #arch {
+  --ar-paper: #091029;
+  --ar-band: var(--bg2);
+  --ar-card: #16224d;
+  --ar-border: #485c90;
+  --ar-route: #9baacb;
+}
+#arch button {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+}
+#arch :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#arch .ar-tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+#arch .ar-tabs button {
+  padding: 8px 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: none;
+  color: var(--ink2);
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: color .18s, border-color .18s;
+}
+#arch .ar-tabs button:focus-visible { outline-offset: -2px; }
+#arch .ar-tabs button:hover { color: var(--ink); }
+#arch .ar-tabs [aria-selected=true] { color: var(--accent); border-color: currentColor; }
+#ar-desc {
+  color: var(--ink2);
+  margin: 16px 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+#arch .ar-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(264px,24vw,316px);
+  align-items: start;
+  gap: 20px;
+}
+#arch .ar-scroll {
+  overflow-x: auto;
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  background: var(--ar-paper);
+  border-radius: 14px;
+}
+#arch .ar-map {
+  --inset: 14px;
+  --row: 72px;
+  position: relative;
+  min-width: 744px;
+  padding: 16px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#arch .ar-band {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 var(--inset) var(--inset);
+  background: var(--ar-band);
+  display: grid;
+  align-items: center;
+}
+#arch h4 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink2);
+}
+#arch .ar-top {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  column-gap: 54px;
+  margin-bottom: 38px;
+}
+#arch .ar-runtime, #arch .ar-state {
+  grid-template-rows: 42px var(--row) 46px var(--row) 46px var(--row);
+}
+#arch .ar-runtime {
+  grid-template-columns: .94fr 1.06fr;
+  column-gap: 20px;
+}
+#arch .ar-runtime h4 { grid-column: 1 / -1; }
+#arch [data-part=user] {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  margin-left: 12%;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 8px;
+  transition: opacity .2s;
+}
+#arch [data-part=pilot], #arch [data-part=sentinel], #arch [data-part=scene] { grid-row: 4; }
+#arch [data-part=keystone], #arch [data-part=executor] { grid-row: 6; }
+#arch [data-part=executor] {
+  grid-column: 1 / -1;
+  width: 76%;
+  flex-direction: row;
+  gap: 14px;
+}
+#arch .ar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 6px;
+  height: var(--row);
+  border-radius: 7px;
+  border: 1px solid var(--ar-border);
+  color: var(--ink);
+  background: var(--ar-card);
+  transition: background-color .18s, border-color .18s, opacity .18s;
+}
+#arch .ar-box > span {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 600;
+  gap: 8px;
+}
+#arch .ar-box small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink2);
+}
+#arch svg.lucide {
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+  flex: none;
+}
+@media (hover:hover) {
+  #arch button.ar-box:not(.ar-selected):hover { border-color: var(--accent); }
+}
+#arch .ar-selected {
+  background-color: var(--ar-highlight);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#arch .ar-inspecting .ar-muted { opacity: .56; }
+#arch [data-part=customServices], #arch [data-part=soma] {
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+  height: 60px;
+}
+#arch [data-part=customServices] {
+  background: var(--ar-band);
+  border-style: dashed;
+  border-color: var(--ar-route);
+}
+#arch .ar-system {
+  margin: 34px 0 28px;
+  grid-template-columns: 1fr 1fr 30px 1fr 1fr;
+  grid-template-rows: 42px var(--row);
+  column-gap: 10px;
+}
+#arch .ar-system h4 { grid-column: 1 / 3; }
+#arch .ar-clock {
+  grid-column: 4 / 6;
+  text-align: right;
+  font-size: 13px;
+  color: var(--ink2);
+}
+#arch [data-part=chronos] { grid-column: 4; }
+#arch .ar-hardware {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 4px 5px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+#arch .ar-hardware span { display: flex; align-items: center; gap: 6px; }
+#arch .ar-hardware svg { width: 16px; height: 16px; color: var(--ar-route); }
+
+/* Independent, pixel-sized routes. Labels occupy the adjacent lane. */
+#arch .ar-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ar-route);
+  pointer-events: none;
+}
+#arch .ar-lines > path {
+  fill: none;
+  stroke: var(--ar-route);
+  stroke-width: 2;
+  transition: stroke .18s, opacity .18s;
+}
+#arch .ar-lines > .ar-active { stroke: var(--accent); }
+#arch #ar-tip-active { color: var(--accent); }
+#arch .ar-label {
+  position: absolute;
+  transform: translateY(-50%);
+  background: var(--ar-band);
+  padding: 1px 3px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--ink2);
+  pointer-events: none;
+  transition: opacity .18s, color .18s;
+}
+#arch .ar-label[data-align=center] { transform: translate(-50%,-50%); }
+#arch .ar-label[data-align=end] { transform: translate(-100%,-50%); }
+#arch .ar-label:is([data-to=scene],[data-to=soma]) { background: var(--ar-paper); }
+#arch .ar-label.ar-active { color: var(--accent); }
+#arch .ar-inspecting :is(.ar-label, .ar-lines > path):not(.ar-active) { opacity: .48; }
+#arch .ar-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Module inspector */
+#arch .ar-detail {
+  position: sticky;
+  top: 80px;
+  background: var(--ar-paper);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#arch .ar-detail h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  margin: 14px 0;
+}
+#arch .ar-detail h3:first-child { margin-top: 0; }
+#arch .ar-detail .ar-hint { font-size: 14px; color: var(--ink2); margin-bottom: 0; }
+#arch .ar-detail h3 svg { width: 28px; height: 28px; }
+#arch .ar-detail p {
+  color: var(--ink2);
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin: 10px 0 22px;
+  text-wrap: pretty;
+}
+#arch .ar-detail p + h4 {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--ink);
+}
+#arch .ar-detail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font: 500 14px/1.5 var(--mono);
+}
+#arch .ar-detail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#arch .ar-detail a svg { width: 16px; height: 16px; }
+
+@container (max-width: 869px) {
+  #arch .ar-map { --inset: 10px; padding: 10px; }
+  #arch .ar-runtime { column-gap: 12px; }
+  #arch .ar-system { grid-template-columns: 1fr 1.1fr 16px 1.1fr 1fr; column-gap: 6px; }
+  #arch [data-part=executor] { flex-direction: column; gap: 5px; }
+}
+@container (max-width: 819px) {
+  #arch .ar-map { --inset: 7px; padding: 7px; }
+  #arch .ar-top { column-gap: 40px; }
+  #arch .ar-runtime { column-gap: 6px; }
+  #arch .ar-system { grid-template-columns: 1fr 1.2fr 12px 1.2fr 1fr; }
+  #arch .ar-box { padding: 0 3px; }
+}
+@media (max-width: 1100px) {
+  #arch .ar-layout { grid-template-columns: minmax(0,1fr); }
+  #arch .ar-detail { position: static; }
+}
+@media (max-width: 820px) {
+  #architecture > .wrap { padding: 0 16px; }
+  #architecture .sh h2 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #arch *, #arch.rv { transition: none; }
+}
+
+/* Fit the entire diagram before offering a full-size view. */
+.ar-switch{display:none}
+@media(max-width:800px){
+  #arch .ar-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #arch .ar-tabs button{white-space:normal;padding:10px 4px;font-size:14px;line-height:1.35}
+  #arch .ar-switch{display:block;color:var(--accent);background:none;border:0;padding:8px 0;margin:-12px 0 8px;font-size:14px}
+  #arch .ar-detail{padding:18px}
+  #arch .ar-scroll:not(.expanded){overflow:clip}
+  #arch .ar-stage{container-type:inline-size;width:960px}
+  #arch .ar-scroll .ar-map{width:960px;transform-origin:top left}
+  #arch .ar-scroll:not(.expanded) .ar-map{transform:scale(var(--fit,1))}
+  #arch .ar-scroll:not(.expanded) .ar-stage{height:var(--fit-height)}
+  #arch .ar-detail{display:none}
+  #arch .ar-layout.inspect .ar-detail{display:block}
+}
