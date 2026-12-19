@@ -114,9 +114,9 @@ const FOOTER = `
 function mountChrome(active){
   document.getElementById('top').innerHTML = HEADER(active);
   const bottom = document.getElementById('bottom');
+  const filing = document.querySelector('.filing');
   bottom.innerHTML = FOOTER;
   bottom.querySelector('.back-top').href = location.pathname + location.search + '#';
-  const filing = document.querySelector('.filing');
   if (filing) bottom.querySelector('.back-top').before(filing);
   applyI18n();
   // 导航栏：滚动后磨砂；首页滚过首屏按钮后才显示右上角“快速开始”

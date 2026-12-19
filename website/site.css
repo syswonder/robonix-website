@@ -956,3 +956,28 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
 }
 
 .card .summary{margin:8px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}
+
+/* The initial placeholders are replaced synchronously with the navigation. */
+#top:has(> .sk) ~ *{display:none}
+.sk{min-height:100svh;overflow:hidden}
+.sk i{display:block;background:var(--line);border-radius:5px;margin:16px 0;max-width:100%}
+.sk-row{display:flex;gap:14px;align-items:center;margin:24px 0}
+.sk-row i{margin:0}
+.sk-nav{height:65px;justify-content:space-between;margin:0 0 56px}
+.sk-pair,.sk-cards,.sk-paper{display:grid;gap:40px;align-items:center;grid-template-columns:1.3fr 1fr}
+.sk-hero{grid-template-columns:1fr 1fr;min-height:60vh}
+.sk-article{grid-template-columns:1fr 280px;gap:64px;align-items:start}
+.sk-image{aspect-ratio:2/1}
+.sk-hero .sk-image{aspect-ratio:1.4}
+.sk-cards{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.sk-paper{grid-template-columns:48px 1fr;gap:20px;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:960px){
+  .sk-pair,.sk-cards{grid-template-columns:1fr;gap:8px}
+  .sk-nav{margin-bottom:24px}
+  .sk-nav i:nth-child(2),.sk-article>div+div{display:none}
+  .sk-hero .sk-image{aspect-ratio:2.5}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sk .wrap{animation:sk-pulse 1.4s ease-in-out infinite alternate}
+  @keyframes sk-pulse{from{opacity:.5}to{opacity:1}}
+}

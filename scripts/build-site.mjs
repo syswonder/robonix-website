@@ -1,3 +1,4 @@
+import {skeleton} from './skeleton.mjs';
 import {cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,6 +16,8 @@ cpSync(join(root,'public/images'),join(site,'images'),{recursive:true});
 writeFileSync(join(site,'CNAME'), mainland ? 'robonix.cn' : 'robonix.ai');
 writeFileSync(join(site,'.nojekyll'),'');
 
+// Resolve the preferred theme without a blocking request before the skeleton.
+const theme = readFileSync(join(source,'theme.js'),'utf8');
 for (const name of readdirSync(source)) {
   if (!/\.(html|js|css)$/.test(name)) continue;
   const path = join(site,name);
@@ -22,7 +25,14 @@ for (const name of readdirSync(source)) {
   if (/incentive\.html|incentive-2026|class="(?:inc|topbar)"/.test(text)) {
     throw Error('Campaign entry pending launch: '+name);
   }
-  if (!mainland) continue;
+  if (name.endsWith('.html')) {
+    text = text.replace('<div id="top"></div>', () => skeleton(name));
+    text = text.replace(/<script src="theme\.js[^"]*"><\/script>/, () => `<script>${theme}</script>`);
+  }
+  if (!mainland) {
+    if (name.endsWith('.html')) writeFileSync(path,text);
+    continue;
+  }
   text = text.replace(/(?<![\w.-])((?:(?:packages|hub|book|ci-reports)\.)?robonix)\.ai(?![\w.-])/g,'$1.cn');
   if (name === 'site.css') text = text.replace(/^@import url\('https:\/\/fonts.googleapis.com.*$/m,'');
   if (name === 'common.js') {
@@ -32,9 +42,9 @@ for (const name of readdirSync(source)) {
     const code = police.match(/\d+/)[0];
     const filing = `<span class="filing">
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${icp}</a>
-      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=${code}" target="_blank" rel="noopener"><img src="images/police-filing.png" alt="">${police}</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=${code}" target="_blank" rel="noopener"><img src="images/police-filing.png" width="16" height="16" alt="">${police}</a>
     </span>`;
-    text = text.replace('<div id="bottom"></div>', '<div id="bottom"></div>'+filing);
+    text = text.replace('<div id="bottom"></div>', '<div id="bottom">'+filing+'</div>');
     if (!text.includes(icp) || !text.includes(police)) throw Error('Missing filing: '+name);
   }
   writeFileSync(path,text);
