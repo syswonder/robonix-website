@@ -3,7 +3,14 @@
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-26"></head>
+<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-26">
+<style>
+@media(max-width:760px){
+  .art h1{font-size:min(40px,calc((100vw - 42px) / 9));text-wrap:wrap}
+  .art h1.long-title{font-size:min(40px,calc((100vw - 42px) / 11.5))}
+  .art h1 span{display:inline-block;max-width:100%}
+}
+</style></head>
 <body>
 <div id="top"></div>
 <div class="wrap"><div class="art" id="art"></div></div>
@@ -48,12 +55,26 @@ function body(){
   if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;
   return `${n.fig?'':cover}<div class="body"><p>${L(n.s)}</p>${n.fig?`<img loading="eager" fetchpriority="high" src="${n.fig}" alt="">`:''}${n.pdf?`<iframe class="pdf" src="${n.pdf}"></iframe>`:''}</div>`;
 }
+// Keep conference names and technical terms together on narrow screens.
+function articleTitle(){
+  const title=L(n.t);
+  if(LANG!=='zh')return title;
+  const phrases=[
+    '研究进展发表于','Science China','Information Sciences',
+    '在中国软件大会发布','在中国开源大会亮相','新增多任务规划','与流式执行',
+    '技术报告','详解任务执行机制','面向 Robonix Hub','邀测用户发布',
+    '中国开源大会','Robonix 分论坛议程','首个正式版本','发布候选版本',
+    '《具身智能操作系统','技术白皮书》发布'
+  ];
+  const group=new RegExp(phrases.join('|')+'|v[0-9][0-9a-z.-]*(?: 发布)?','g');
+  return title.replace(group,'<span>$&</span>');
+}
 function render(){
   const more=NEWS.filter(x=>x!==n).slice(0,4);
   document.title=L(n.t)+' — Robonix';
   document.getElementById('art').innerHTML=`<div>
     <div class="crumb"><a href="/news/">${L({zh:'新闻',en:'News'})}</a> / ${L(CATS[n.cat])}</div>
-    <h1>${L(n.t)}</h1><div class="meta">${n.date}</div>
+    <h1 class="${LANG==='zh' && L(n.t).length>23?'long-title':''}">${articleTitle()}</h1><div class="meta">${n.date}</div>
     ${body()}</div>
     <aside><div class="g"><h4>${L({zh:'参考链接',en:'References'})}</h4>${(n.links||[]).map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${L(l.t)}</a>`).join('')}</div>
     <div class="g"><h4>${L({zh:'更多新闻',en:'More news'})}</h4>${more.map(m=>`<a href="/news/${m.id}/">${L(m.t)}</a>`).join('')}</div></aside>`;
