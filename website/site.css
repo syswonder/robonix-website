@@ -918,8 +918,10 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
   #why{padding-top:32px}
 }
 
-.hero .sub span{display:inline-block;white-space:nowrap}
-.story h2 span{display:inline-block;max-width:100%}
+.hero .sub:lang(zh){white-space:nowrap}
+@media(max-width:760px){
+  .hero .sub:lang(zh){font-size:min(21px,calc((100vw - 46px) / 17))}
+}
 @media(max-width:760px){
   .story{max-width:520px}
   .story-media img{width:auto;max-width:100%}
