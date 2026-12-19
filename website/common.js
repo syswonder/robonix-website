@@ -1,6 +1,6 @@
 // 新闻数据。内容来自 syswonder.org 动态与论文报告页、GitHub Release；img 用原始来源的图，links 为参考链接。
 const NEWS = [
-  {id:'scis-2026',fig:'articles/scis-fig1.webp',date:'2026-11-30',cat:'paper',img:'covers/scis.webp',links:[{t:{zh:'论文主页（SciEngine）',en:'Paper (SciEngine)'},u:'https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4'}],
+  {id:'scis-2026',fig:'articles/scis-fig1.webp',date:'2026-11-30',cat:'paper',img:'img/feature/springer.webp',links:[{t:{zh:'Springer 论文页',en:'Springer Nature Link'},u:'https://link.springer.com/article/10.1007/s11432-026-5252-4'},{t:{zh:'论文主页（SciEngine）',en:'Paper (SciEngine)'},u:'https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4'}],
    t:{zh:'Robonix 论文在 SCIENCE CHINA Information Sciences 发表',en:'Robonix paper published in SCIENCE CHINA Information Sciences'},
    s:{zh:'论文 Robonix: an agentic operating system for embodied artificial intelligence 以 NEWS &amp; VIEWS 形式在线发表（2026, 69(12): 227101），介绍了智能体式具身智能操作系统 Robonix 的设计。',en:'The paper “Robonix: an agentic operating system for embodied artificial intelligence” was published online as NEWS &amp; VIEWS (2026, 69(12): 227101). It describes the design of Robonix, an agentic operating system for embodied AI.'}},
   {id:'v1-1-ccf-chinasoft',date:'2026-11-07',cat:'conf',img:'covers/v1-1-ccf-chinasoft.webp',links:[{t:{zh:'公众号：Robonix v1.1 在 2026 CCF 中国软件大会发布',en:'WeChat: Robonix v1.1 at CCF ChinaSoft 2026'},u:'https://mp.weixin.qq.com/s/hoDV_YABeTwIjThtlv74AA'},{t:{zh:'公众号：Robonix：一种智能体式具身智能操作系统',en:'WeChat: Robonix, an agentic embodied AI OS'},u:'https://mp.weixin.qq.com/s/Ci-8ZLsULkUfX_v_IxNstA'},{t:{zh:'报告：Robonix 具身智能操作系统 v1.1（曹东刚）',en:'Slides: Robonix v1.1 (Donggang Cao)'},u:'files/20261107-robonix-cdg.pdf'},{t:{zh:'报告：Robonix：一种智能体式具身智能操作系统（韩喻泷）',en:'Slides: Robonix, an agentic embodied AI OS (Yulong Han)'},u:'files/20261107-robonix-hyl.pdf'},{t:{zh:'报告：具身智能系统软件体系的探索和开源实践（陈康）',en:'Slides: Exploring embodied AI system software (Kang Chen)'},u:'files/20261106-robonix-ck.pdf'}],
@@ -55,8 +55,6 @@ function applyI18n(){
   document.documentElement.lang = LANG==='zh'?'zh-CN':'en';
   document.querySelectorAll('[data-zh]').forEach(el=>{ el.innerHTML = el.dataset[LANG]; });
   document.querySelectorAll('.lang').forEach(b=>{ b.innerHTML = `<i data-lucide="languages"></i><span>${LANG==='zh'?'EN':'中文'}</span>`; b.title = LANG==='zh'?'Switch to English':'切换到中文'; });
-  const theme = document.querySelector('.theme select');
-  theme.setAttribute('aria-label', LANG==='zh'?'外观':'Appearance');
   siteTheme.apply();
   document.dispatchEvent(new Event('langchange'));
 }
@@ -85,14 +83,9 @@ const HEADER = active => `
     <a class="iconbtn osredm" href="https://www.gitlink.org.cn/syswonder/robonix" aria-label="GitLink（镜像）" title="GitLink（镜像）"><img src="logos/gitlink.png" alt="GitLink"></a>
     <a class="iconbtn osredm" href="https://www.osredm.com/syswonder/robonix" title="红山开源（镜像）" aria-label="红山开源（镜像）"><img src="logos/osreadm_.svg" alt="红山开源"></a>
     <button class="iconbtn menu" aria-expanded="false" aria-label="menu"><i data-lucide="menu"></i></button>
-    <label class="iconbtn theme">
+    <button class="iconbtn theme" type="button" onclick="siteTheme.toggle()">
       <i data-lucide="sun" aria-hidden="true"></i><i data-lucide="moon" aria-hidden="true"></i>
-      <select onchange="siteTheme.choose(this.value)">
-        <option value="system" data-zh="跟随系统" data-en="System"></option>
-        <option value="light" data-zh="浅色" data-en="Light"></option>
-        <option value="dark" data-zh="深色" data-en="Dark"></option>
-      </select>
-    </label>
+    </button>
     <button class="iconbtn lang" onclick="toggleLang()" aria-label="language"></button>
     <a class="btn dark sm" href="https://book.robonix.ai/"><span data-zh="快速开始" data-en="Get Started"></span><i data-lucide="arrow-right"></i></a>
   </div>

@@ -469,10 +469,10 @@ function renderHW(){
   const el=document.getElementById('hwx'); if(!el) return;
   const rs=HWD.robots, t=v=>typeof v==='string'?v:L(v), match=(r,v)=>v==='all'||r.cat===v;
   const makers=new Set(rs.map(r=>r.id.split('.')[2])).size;
-  const counts = [makers, rs.length, rs.filter(r=>r.cat==='sim').length];
+  const counts = [makers, rs.length];
   document.querySelectorAll('.hero .stats b').forEach((node,i)=>{node.textContent=counts[i]});
   el.innerHTML=`
-  <div class="hwstat"><div><b>${rs.length}</b><span>${L({zh:'款本体与设备',en:'robots & devices'})}</span></div><div><b>${makers}</b><span>${L({zh:'家厂商与机构',en:'vendors & institutions'})}</span></div><div><b>${rs.filter(r=>r.cat==='sim').length}</b><span>${L({zh:'个仿真目标',en:'simulation targets'})}</span></div></div>
+  <div class="hwstat"><div><b>${rs.length}</b><span>${L({zh:'款本体与设备',en:'robots & devices'})}</span></div><div><b>${makers}</b><span>${L({zh:'家厂商与机构',en:'vendors & institutions'})}</span></div></div>
   <div class="hwf">${HWF.map(([v,l])=>`<button class="${v===hwf?'on':''}" onclick="hwf='${v}';renderHW()">${L(l)}<em>${rs.filter(r=>match(r,v)).length}</em></button>`).join('')}</div>
   <div class="hwg">${rs.filter(r=>match(r,hwf)).map(r=>`
     <a class="hwc" href="${r.url}" target="_blank" rel="noopener">

@@ -1,23 +1,25 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="image" href="thumbs/scis.webp">
-<link rel="preload" as="image" href="thumbs/v1-1-ccf-chinasoft.webp">
+<link rel="preload" as="image" href="img/feature/chinasoft.webp">
 <link rel="modulepreload" href="vendor/three.module.min.js">
-<script src="theme.js?v=20261219-9"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261219-15">
+<link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
+<script src="theme.js?v=20261219-20"></script>
+<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261219-20">
 <link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"></head>
 <body class="home">
 <div id="top"></div>
 
-<section class="hero" id="hero">
+<section class="showcase" aria-label="Robonix" aria-roledescription="carousel">
+<div class="slides">
+<div class="hero" id="hero">
   <canvas id="bg"></canvas><canvas id="hands"></canvas><div class="bgfade"></div>
   <div class="wrap hgrid">
     <div class="hl">
       <div class="eyebrow" data-zh="模型-物理解耦 · 任务中心运行时" data-en="Model-Physical Decoupling · Task-Centered Runtime"></div>
       <h1>Robonix</h1>
-      <p class="sub" data-zh="一个操作系统，让智能跨越万千本体。" data-en="One OS, Intelligence Across Embodiments."></p>
-      <p class="desc" data-zh="Robonix 是开放、智能体原生的具身智能操作系统，将模型、技能、服务与硬件统一为智能体可理解、可组合、可调用的能力。能力一次定义，随处部署，告别厂商锁定与重复集成。" data-en="Robonix is the open, agentic operating system that turns models, skills, services, and hardware into composable capabilities. Define once, deploy anywhere, and without vendor lock-in or repeated integration."></p>
+      <p class="sub" data-zh="<span>一个操作系统，</span><wbr><span>让智能跨越万千本体。</span>" data-en="One OS, Intelligence Across Embodiments."></p>
+      <p class="desc" data-zh="Robonix 是开源的具身智能操作系统。开发者通过统一接口接入模型、技能和硬件，让同一套任务程序在不同机器人上运行。" data-en="Robonix is an open-source operating system for embodied AI. Connect models, skills and hardware through a common interface and run the same task across different robots."></p>
       <div class="ctas">
         <a class="btn dark" href="https://book.robonix.ai/"><span data-zh="快速开始" data-en="Get Started"></span><i data-lucide="arrow-right"></i></a>
         <a class="btn line" href="https://github.com/syswonder/robonix"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
@@ -27,24 +29,31 @@
       <div class="stats">
         <div><b>20</b><span data-zh="厂商与机构" data-en="Vendors &amp; Institutions"></span></div>
         <div><b>35</b><span data-zh="本体与设备" data-en="Robots &amp; Devices"></span></div>
-        <div><b>6</b><span data-zh="仿真目标" data-en="Simulation Targets"></span></div>
       </div>
     </div>
-    <aside class="hr">
-      <div class="nwrap">
-        <h2 data-zh="最新动态" data-en="Latest news"></h2>
-        <div class="pages" id="npages"></div>
-        <div class="ctl" id="nctl"></div>
-      </div>
-    </aside>
   </div>
+</div>
+</div>
+<div class="show-controls wrap">
+  <button id="show-play" type="button"></button>
+  <div id="show-steps"></div>
+  <a href="/news/" data-zh="全部新闻" data-en="All news"></a>
+  <button id="show-prev" type="button"><i data-lucide="arrow-left"></i></button>
+  <button id="show-next" type="button"><i data-lucide="arrow-right"></i></button>
+</div>
 </section>
 
+<div class="wrap shortcuts">
+<a href="#demo"><i data-lucide="circle-play"></i><span data-zh="演示视频" data-en="Demos"></span></a>
+<a href="#hardware"><i data-lucide="cpu"></i><span data-zh="支持的硬件" data-en="Hardware"></span></a>
+<a href="https://book.robonix.ai/"><i data-lucide="book-open"></i><span data-zh="开发文档" data-en="Docs"></span></a>
+<a href="https://hub.robonix.ai/"><i data-lucide="cloud"></i><span data-zh="Robonix Hub" data-en="Robonix Hub"></span></a>
+</div>
 <section class="s" id="why"><div class="wrap">
   <div class="why">
     <div>
-      <div class="sh"><h2 data-zh="Robonix 解决什么问题" data-en="Problem Robonix Solves"></h2>
-      <p data-zh="Robonix 瞄准解决机器人模型和技能与特定本体强耦合、缺乏统一接口，导致重复开发、难以迁移复用和规模化应用的问题。" data-en="Robonix aims to address the tight coupling of robot models and skills with specific embodiments, which results in duplicated development, poor portability and reuse, and difficulties in scaling robotic applications."></p></div>
+      <div class="sh"><h2 data-zh="Robonix 解决什么问题" data-en="What Robonix solves"></h2>
+      <p data-zh="同一套导航、抓取或语音交互技能，换一台机器人往往就要重新适配。Robonix 为模型、技能和硬件提供统一接口，让开发者能在不同机器人上复用已有能力。" data-en="Robonix aims to address the tight coupling of robot models and skills with specific embodiments, which results in duplicated development, poor portability and reuse, and difficulties in scaling robotic applications."></p></div>
     </div>
     <div class="badiag"><figure class="ba before">
       <figcaption data-zh="没有 Robonix：每个能力 × 每台机器人，逐一适配" data-en="Without Robonix: every capability is integrated with every robot"></figcaption>
@@ -104,11 +113,10 @@
         </figure>
       </div>
       <h3 data-zh="仿真验证" data-en="Simulation"></h3>
-      <p data-zh="同一套任务栈可以接 Webots、MuJoCo 等仿真器，也能接 Minecraft、GTA V 等游戏环境。轮式、四足、移动操作和灵巧手都有现成的仿真本体，实验可复现，也适合放进 CI。" data-en="The same task stack runs against simulators such as Webots and MuJoCo, and against game environments such as Minecraft and GTA V. Ready-made simulated bodies cover wheeled, quadruped, mobile-manipulation and dexterous-hand setups, so experiments are reproducible and fit in CI."></p>
+      <p data-zh="开发者可以在 Webots 中验证室内导航，也可以在 MuJoCo 中测试四足机器人运动和机械臂操作。" data-en="Developers can test indoor navigation in Webots and evaluate quadruped locomotion and robotic manipulation in MuJoCo."></p>
       <ul>
         <li><i data-lucide="check"></i><span data-zh="Webots 室内世界" data-en="Webots indoor worlds"></span></li>
         <li><i data-lucide="check"></i><span data-zh="MuJoCo 四足与操作" data-en="MuJoCo legged and manipulation"></span></li>
-        <li><i data-lucide="check"></i><span data-zh="游戏环境本体" data-en="Game-environment bodies"></span></li>
         <li><i data-lucide="check"></i><span data-zh="适合 CI 验证" data-en="CI-friendly bring-up"></span></li>
       </ul>
     </div>
@@ -232,10 +240,11 @@
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script src="common.js?v=20261219-13"></script>
+<script src="common.js?v=20261219-20"></script>
+<script src="showcase.js?v=20261219-20"></script>
 <script src="arch.js?v=20261219-7"></script>
 <script src="mobile.js?v=20261219-4"></script>
-<script src="hw.js?v=20261219-10"></script>
+<script src="hw.js?v=20261219-20"></script>
 <script type="module" src="hands3d.js?v=1797579382"></script>
 <script>
 const VIDEOS=[
@@ -277,25 +286,7 @@ document.getElementById('vid').addEventListener('timeupdate',e=>{const v=e.targe
 document.getElementById('vendors-l').innerHTML=VEND.map(i=>`<span class="lg"><img loading="lazy" decoding="async" src="${i.endsWith('.png')?'thumbs/'+i.slice(0,-4)+'.webp':'logos/'+i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
 document.getElementById('team-l').innerHTML=TEAM.map(i=>`<span class="lg"><img loading="lazy" decoding="async" src="${i.endsWith('.png')?'thumbs/'+i.slice(0,-4)+'.webp':'logos/'+i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
 
-// 新闻轮播：最新 6 条，每屏 2 条
-let np=0, timer;
-function renderNews(){
-  const items=NEWS.filter(n=>!n.pin).slice(0,6), pages=[items.slice(0,2),items.slice(2,4),items.slice(4,6)];
-  document.getElementById('npages').innerHTML=pages.map((p,k)=>`<div class="page ${k===np?'on':''}">${p.map(n=>`
-    <a class="panel it" href="/news/${n.id}/"><div class="th" style="${thumb(n,true)}"></div>
-    <div><div class="meta"><i data-lucide="calendar"></i>${n.date} · ${L(CATS[n.cat])}${isNew(n)?`<em class="new">${L({zh:'新',en:'New'})}</em>`:''}</div><div class="t">${L(n.t)}</div></div></a>`).join('')}</div>`).join('');
-  document.getElementById('nctl').innerHTML=pages.map((_,k)=>`<button class="dot ${k===np?'on':''}" onclick="go(${k})" aria-label="${k+1}"></button>`).join('')
-    +`<a class="all" href="/news/">${L({zh:'所有新闻',en:'All news'})}<i data-lucide="arrow-right"></i></a>`;
-}
-function go(k){ np=(k+3)%3;
-  // 只切换类名，让 .page 的淡入位移过渡生效；整块重绘会跳过动画
-  document.querySelectorAll('#npages .page').forEach((el,i)=>el.classList.toggle('on',i===np));
-  document.querySelectorAll('#nctl .dot').forEach((el,i)=>el.classList.toggle('on',i===np));
-  restart(); }
-function restart(){ clearInterval(timer); timer=setInterval(()=>go(np+1),6000); }
-const box=document.querySelector('.nwrap'); box.onmouseenter=()=>clearInterval(timer); box.onmouseleave=restart;
-
-document.addEventListener('langchange',()=>{renderDemo();renderNews();});
+document.addEventListener('langchange',renderDemo);
 mountChrome('home'); renderArch(); renderHW();
 // Warm the next section, including hidden carousel pages, before fast scrolling.
 if (!navigator.connection?.saveData) {
@@ -332,7 +323,7 @@ if (!navigator.connection?.saveData) {
   const b=document.querySelector('.ba.before .wires'); xs.forEach(a=>xs.forEach(c=>add(b,`M${a} 0 C${a} 60 ${c} 60 ${c} 120`)));
   const a1=document.querySelector('.ba.after .wires'), a2=document.querySelector('.ba.after .wires2');
   xs.forEach(x=>{add(a1,`M${x} 0 L${x} 40`);add(a2,`M${x} 0 L${x} 40`);});
-})(); restart();
+})();
 
 // 首屏背景：缓慢波动的线框地面（3D 手由 hands3d.js 绘制）
 (function(){

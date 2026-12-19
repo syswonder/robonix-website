@@ -10,10 +10,17 @@ const siteTheme = (() => {
     const mode = readMode();
     document.documentElement.dataset.theme = mode === 'system'
       ? (system.matches ? 'dark' : 'light') : mode;
-    const select = document.querySelector('.theme select');
-    if (select) select.value = mode;
+    const button = document.querySelector('button.theme');
+    if (button) {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      button.title = document.documentElement.lang.startsWith('zh')
+        ? (dark ? '切换到浅色' : '切换到深色') : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-label', button.title);
+    }
   }
-  function choose(mode) {
+  function toggle() {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const mode = next === (system.matches ? 'dark' : 'light') ? 'system' : next;
     if (mode === 'system') localStorage.removeItem(key);
     else localStorage.setItem(key, mode);
     apply();
@@ -24,5 +31,5 @@ const siteTheme = (() => {
   });
   window.addEventListener('pageshow', apply);
   apply();
-  return {apply, choose};
+  return {apply, toggle};
 })();
