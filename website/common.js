@@ -87,20 +87,29 @@ const HEADER = active => `
 const FOOTER = `
 <footer><div class="wrap">
   <div class="cols">
-    <div><img src="img/robonix-logo.svg" alt="Robonix" style="height:24px"></div>
-    <div><h4 data-zh="产品" data-en="Product"></h4>
-      <a href="index.html#why" data-zh="问题" data-en="Why"></a><a href="index.html#architecture" data-zh="架构" data-en="Architecture"></a><a href="index.html#hardware" data-zh="硬件" data-en="Hardware"></a><a href="news.html" data-zh="新闻" data-en="News"></a></div>
-    <div><h4 data-zh="资源" data-en="Resources"></h4>
-      <a href="https://book.robonix.ai/" data-zh="文档" data-en="Documentation"></a><a href="https://packages.robonix.ai/" data-zh="包目录" data-en="Package Catalog"></a><a href="https://ci-reports.robonix.ai/" data-zh="CI 报告" data-en="CI Reports"></a><a href="https://github.com/syswonder/template-rbnx" data-zh="模板仓库" data-en="Template Repository"></a></div>
-    <div><h4 data-zh="社区" data-en="Community"></h4>
-      <a href="https://github.com/syswonder/robonix"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="https://www.gitlink.org.cn/syswonder/robonix"><i data-lucide="git-branch"></i><span>Gitlink</span></a><a href="https://github.com/syswonder/robonix/discussions"><i data-lucide="message-circle"></i><span data-zh="讨论区" data-en="Discussions"></span></a><a href="https://syswonder.org/"><i data-lucide="users"></i><span data-zh="矽望社区" data-en="Syswonder Community"></span></a></div>
+    <div class="footer-brand">
+      <a href="index.html"><img src="img/robonix-logo.svg" alt="Robonix" height="32"></a>
+      <p data-zh="开源的具身智能操作系统" data-en="An open-source operating system for embodied AI"></p>
+    </div>
+    <div><h4 data-zh="探索 Robonix" data-en="Explore"></h4>
+      <a href="index.html#why" data-zh="解决方案" data-en="Solutions"></a><a href="index.html#architecture" data-zh="系统架构" data-en="Architecture"></a><a href="index.html#hardware" data-zh="支持的硬件" data-en="Hardware"></a><a href="news.html" data-zh="最新动态" data-en="News"></a></div>
+    <div><h4 data-zh="开发者资源" data-en="Resources"></h4>
+      <a href="https://book.robonix.ai/" data-zh="使用文档" data-en="Documentation"></a><a href="https://packages.robonix.ai/" data-zh="软件包目录" data-en="Package Catalog"></a><a href="https://ci-reports.robonix.ai/" data-zh="CI 报告" data-en="CI Reports"></a><a href="https://github.com/syswonder/template-rbnx" data-zh="模板仓库" data-en="Template Repository"></a></div>
+    <div><h4 data-zh="参与社区" data-en="Community"></h4>
+      <a href="https://github.com/syswonder/robonix"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="https://www.gitlink.org.cn/syswonder/robonix"><i data-lucide="git-branch"></i><span>GitLink</span></a><a href="https://github.com/syswonder/robonix/discussions"><i data-lucide="message-circle"></i><span data-zh="讨论区" data-en="Discussions"></span></a><a href="https://syswonder.org/"><i data-lucide="users"></i><span data-zh="矽望社区" data-en="Syswonder Community"></span></a></div>
   </div>
-  <div class="copy">© 2026 Syswonder Community</div>
+  <div class="copy">
+    <span>© 2026 Syswonder Community</span>
+    <a href="#" class="back-top"><span data-zh="返回顶部" data-en="Back to top"></span><i data-lucide="arrow-up"></i></a>
+  </div>
 </div></footer>`;
 
 function mountChrome(active){
   document.getElementById('top').innerHTML = HEADER(active);
-  document.getElementById('bottom').innerHTML = FOOTER;
+  const bottom = document.getElementById('bottom');
+  bottom.innerHTML = FOOTER;
+  const filing = document.querySelector('.filing');
+  if (filing) bottom.querySelector('.back-top').before(filing);
   applyI18n();
   // 导航栏：滚动后磨砂；首页滚过首屏按钮后才显示右上角“快速开始”
   const h=document.querySelector('header.nav'), hero=document.getElementById('hero');
