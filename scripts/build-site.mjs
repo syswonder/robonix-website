@@ -30,10 +30,10 @@ for (const name of readdirSync(source)) {
   }
   if (name.endsWith('.html')) {
     const code = police.match(/\d+/)[0];
-    const filing = `<div class="filing">
+    const filing = `<span class="filing">
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${icp}</a>
       <a href="https://beian.mps.gov.cn/#/query/webSearch?code=${code}" target="_blank" rel="noopener"><img src="images/police-filing.png" alt="">${police}</a>
-    </div>`;
+    </span>`;
     text = text.replace('<div id="bottom"></div>', '<div id="bottom"></div>'+filing);
     if (!text.includes(icp) || !text.includes(police)) throw Error('Missing filing: '+name);
   }
