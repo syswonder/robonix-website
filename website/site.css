@@ -770,6 +770,8 @@ section[id]{scroll-margin-top:64px}
   .inc .tt{font-size:clamp(19px,5.85vw,25px);text-wrap:balance}
   .why li{padding:22px 0;gap:8px 10px;grid-template-columns:26px minmax(0,1fr)}
   .why li>div{display:contents}
+  .why .idx,.why .pain{align-self:baseline;line-height:1.5}
+  .why .idx{padding-top:0;font-variant-numeric:tabular-nums}
   .why .pain{margin:0}
   .why h3,.why li p{grid-column:1/-1}
   .why h3{font-size:19px}

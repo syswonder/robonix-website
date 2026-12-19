@@ -13,6 +13,21 @@ const assert = require('node:assert/strict');
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
       const result = await page.evaluate(() => {
+        // A zero-height inline block sits on the first line's baseline.
+        function baseline(el) {
+          const marker = document.createElement('span');
+          marker.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+          el.prepend(marker);
+          const y = marker.getBoundingClientRect().top;
+          marker.remove();
+          return y;
+        }
+        const rows = [...document.querySelectorAll('.why ol > li')];
+        const aligned = rows.filter(row => {
+          const number = row.querySelector('.idx');
+          const label = row.querySelector('.pain');
+          return Math.abs(baseline(number) - baseline(label)) < 1;
+        });
         const shortLines = [];
         for (const p of document.querySelectorAll('.why li p')) {
           const range = document.createRange();
@@ -22,13 +37,13 @@ const assert = require('node:assert/strict');
           }
         }
         return {
-          shortLines,
+          aligned: aligned.length, shortLines,
           width: document.documentElement.scrollWidth,
           narrowHeadings:
             [...document.querySelectorAll('.why h3')].filter(h => h.clientWidth < h.closest('li').clientWidth).length
         };
       });
-      assert.deepEqual(result, { shortLines: [], width, narrowHeadings: 0 });
+      assert.deepEqual(result, { aligned: 4, shortLines: [], width, narrowHeadings: 0 });
     }
   } finally {
     await browser.close();
