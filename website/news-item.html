@@ -17,7 +17,7 @@
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
 <script src="common.js?v=20261219-26"></script>
-<script src="articles.js?v=20261219-14"></script>
+<script src="articles.js?v=20261219-15"></script>
 <script>
 const id=location.pathname.split('/')[2], n=NEWS.find(x=>x.id===id)||NEWS[0];
 if(id && n.id !== id) location.replace("/news/");
@@ -30,7 +30,7 @@ function blocksHTML(bs){
     const sizes=b.small?`srcset="${b.small} 768w, ${b.img} ${b.w}w" sizes="(max-width: 800px) calc(100vw - 40px), 800px"`:'';
     const priority=imageIndex<2?'high':imageIndex<8?'auto':'low';
     imageIndex++;
-    return `<img ${sizes} src="${b.img}" alt="" loading="eager" fetchpriority="${priority}" decoding="async" style="aspect-ratio:${b.w}/${b.h};${st}">`;
+    return `<img ${sizes} src="${b.img}" alt="" loading="eager" fetchpriority="${priority}" decoding="async" style="aspect-ratio:${b.w}/${b.h};max-width:min(100%,${b.w}px);${st}">`;
   };
   const flush=()=>{
     let row=[], sum=0;
