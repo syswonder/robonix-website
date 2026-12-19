@@ -232,7 +232,7 @@
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script src="common.js?v=20261219-12"></script>
+<script src="common.js?v=20261219-13"></script>
 <script src="arch.js?v=20261219-7"></script>
 <script src="mobile.js?v=20261219-4"></script>
 <script src="hw.js?v=20261219-10"></script>
@@ -282,10 +282,10 @@ let np=0, timer;
 function renderNews(){
   const items=NEWS.filter(n=>!n.pin).slice(0,6), pages=[items.slice(0,2),items.slice(2,4),items.slice(4,6)];
   document.getElementById('npages').innerHTML=pages.map((p,k)=>`<div class="page ${k===np?'on':''}">${p.map(n=>`
-    <a class="panel it" href="news-item.html?id=${n.id}"><div class="th" style="${thumb(n,true)}"></div>
+    <a class="panel it" href="/news/${n.id}/"><div class="th" style="${thumb(n,true)}"></div>
     <div><div class="meta"><i data-lucide="calendar"></i>${n.date} · ${L(CATS[n.cat])}${isNew(n)?`<em class="new">${L({zh:'新',en:'New'})}</em>`:''}</div><div class="t">${L(n.t)}</div></div></a>`).join('')}</div>`).join('');
   document.getElementById('nctl').innerHTML=pages.map((_,k)=>`<button class="dot ${k===np?'on':''}" onclick="go(${k})" aria-label="${k+1}"></button>`).join('')
-    +`<a class="all" href="news.html">${L({zh:'所有新闻',en:'All news'})}<i data-lucide="arrow-right"></i></a>`;
+    +`<a class="all" href="/news/">${L({zh:'所有新闻',en:'All news'})}<i data-lucide="arrow-right"></i></a>`;
 }
 function go(k){ np=(k+3)%3;
   // 只切换类名，让 .page 的淡入位移过渡生效；整块重绘会跳过动画

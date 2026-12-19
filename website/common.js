@@ -31,6 +31,20 @@ const NEWS = [
    t:{zh:'《具身智能操作系统技术白皮书 v0.1》发布',en:'Embodied AI Operating System Whitepaper v0.1 released'},
    s:{zh:'由矽望社区编写的白皮书由 CCF 泛在操作系统开放社区发布。白皮书梳理了当前具身智能软件系统开发中的问题，提出一种面向具身智能的新型操作系统设计。',en:'Written by the Syswonder community and published by the CCF Ubiquitous OS Open Community, the whitepaper reviews problems in today\'s embodied AI software and proposes a new operating system design for embodied AI.'}},
 ];
+// Keep old bookmarks usable without a second page request.
+if (location.pathname.endsWith('.html')) {
+  const url = new URL(location.href);
+  url.pathname = url.pathname.replace(/\/(?:index|news|papers)\.html$/, file =>
+    file === '/index.html' ? '/' : file.slice(0,-5)+'/');
+  if (url.pathname === '/news-item.html') {
+    const id = url.searchParams.get('id') || NEWS[0].id;
+    if (NEWS.some(item=>item.id===id)) {
+      url.pathname = '/news/'+id+'/';
+      url.searchParams.delete('id');
+    } else location.replace('/news/');
+  }
+  if (url.href !== location.href) history.replaceState(history.state,'',url);
+}
 const CATS={event:{zh:'活动',en:'Event'},paper:{zh:'论文',en:'Paper'},report:{zh:'报告',en:'Report'},conf:{zh:'大会',en:'Conference'},release:{zh:'发布',en:'Release'}};
 
 // 语言：用户手动切换过就用保存的，否则跟随系统语言
@@ -50,21 +64,21 @@ function toggleLang(){ LANG = LANG==='zh'?'en':'zh'; localStorage.setItem('lang'
 
 const HEADER = active => `
 <header class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><img src="img/robonix-logo.svg" alt="Robonix"></a>
+  <a class="logo" href="/"><img src="img/robonix-logo.svg" alt="Robonix"></a>
   <nav>
     <div class="section-links">
-      <a href="index.html#why" data-zh="解决方案" data-en="Solutions"></a>
-      <a href="index.html#architecture" data-zh="系统架构" data-en="Architecture"></a>
-      <a href="index.html#scenarios" data-zh="应用场景" data-en="Scenarios"></a>
-      <a href="index.html#demo" data-zh="演示视频" data-en="Demos"></a>
-      <a href="index.html#hardware" data-zh="支持的硬件" data-en="Hardware"></a>
-      <a href="index.html#team" data-zh="团队与社区" data-en="Community"></a>
+      <a href="/#why" data-zh="解决方案" data-en="Solutions"></a>
+      <a href="/#architecture" data-zh="系统架构" data-en="Architecture"></a>
+      <a href="/#scenarios" data-zh="应用场景" data-en="Scenarios"></a>
+      <a href="/#demo" data-zh="演示视频" data-en="Demos"></a>
+      <a href="/#hardware" data-zh="支持的硬件" data-en="Hardware"></a>
+      <a href="/#team" data-zh="团队与社区" data-en="Community"></a>
     </div>
     <a href="https://book.robonix.ai/"><span data-zh="文档" data-en="Docs"></span><i data-lucide="arrow-up-right" class="ext"></i></a>
     <a href="https://packages.robonix.ai/"><span data-zh="软件包目录" data-en="Packages"></span><i data-lucide="arrow-up-right" class="ext"></i></a>
     <a href="https://hub.robonix.ai/" class="navhub"><i data-lucide="cloud"></i><span>Robonix Hub</span><i data-lucide="arrow-up-right" class="ext"></i></a>
-    <a href="news.html" class="${active==='news'?'on':''}" data-zh="新闻" data-en="News"></a>
-    <a href="papers.html" class="${active==='papers'?'on':''}" data-zh="论文与报告" data-en="Papers"></a>
+    <a href="/news/" class="${active==='news'?'on':''}" data-zh="新闻" data-en="News"></a>
+    <a href="/papers/" class="${active==='papers'?'on':''}" data-zh="论文与报告" data-en="Papers"></a>
   </nav>
   <div class="right">
     <a class="iconbtn" href="https://github.com/syswonder/robonix" aria-label="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
@@ -88,11 +102,11 @@ const FOOTER = `
 <footer><div class="wrap">
   <div class="cols">
     <div class="footer-brand">
-      <a href="index.html"><img src="img/robonix-logo.svg" alt="Robonix" height="32"></a>
+      <a href="/"><img src="img/robonix-logo.svg" alt="Robonix" height="32"></a>
       <p data-zh="开源的具身智能操作系统" data-en="An open-source operating system for embodied AI"></p>
     </div>
     <div><h4 data-zh="探索 Robonix" data-en="Explore"></h4>
-      <a href="index.html#why" data-zh="解决方案" data-en="Solutions"></a><a href="index.html#architecture" data-zh="系统架构" data-en="Architecture"></a><a href="index.html#hardware" data-zh="支持的硬件" data-en="Hardware"></a><a href="news.html" data-zh="最新动态" data-en="News"></a></div>
+      <a href="/#why" data-zh="解决方案" data-en="Solutions"></a><a href="/#architecture" data-zh="系统架构" data-en="Architecture"></a><a href="/#hardware" data-zh="支持的硬件" data-en="Hardware"></a><a href="/news/" data-zh="最新动态" data-en="News"></a></div>
     <div><h4 data-zh="开发者资源" data-en="Resources"></h4>
       <a href="https://book.robonix.ai/" data-zh="使用文档" data-en="Documentation"></a><a href="https://packages.robonix.ai/" data-zh="软件包目录" data-en="Package Catalog"></a><a href="https://ci-reports.robonix.ai/" data-zh="CI 报告" data-en="CI Reports"></a><a href="https://github.com/syswonder/template-rbnx" data-zh="模板仓库" data-en="Template Repository"></a></div>
     <div><h4 data-zh="参与社区" data-en="Community"></h4>
@@ -108,6 +122,7 @@ function mountChrome(active){
   document.getElementById('top').innerHTML = HEADER(active);
   const bottom = document.getElementById('bottom');
   bottom.innerHTML = FOOTER;
+  bottom.querySelector('.back-top').href = location.pathname + location.search + '#';
   const filing = document.querySelector('.filing');
   if (filing) bottom.querySelector('.back-top').before(filing);
   applyI18n();
@@ -129,7 +144,7 @@ function mountChrome(active){
     }
   });
   if(hero){
-    document.querySelectorAll('a[href^="index.html#"]').forEach(a=>a.setAttribute('href',a.hash));
+    document.querySelectorAll('a[href^="/#"]').forEach(a=>a.setAttribute('href',a.hash));
   }
   const upd=()=>{h.classList.toggle('scrolled',scrollY>8);h.classList.toggle('past',!hero||hero.getBoundingClientRect().bottom<120);};
   addEventListener('scroll',upd,{passive:true}); upd();

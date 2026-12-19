@@ -40,8 +40,22 @@ for (const name of readdirSync(source)) {
   writeFileSync(path,text);
 }
 
-// Existing bookmarks use the previous directory-based routes.
-for (const [route,target] of Object.entries({papers:'papers.html',resources:'papers.html','coming-soon':'',news:'news.html'})) {
-  mkdirSync(join(site,route),{recursive:true});
-  writeFileSync(join(site,route,'index.html'),`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/${target}"><a href="/${target}">Robonix</a>`);
+// Directory routes work on both static hosts, including direct visits and reloads.
+function page(route, html) {
+  const dir = join(site,route);
+  mkdirSync(dir,{recursive:true});
+  writeFileSync(join(dir,'index.html'),html);
+}
+for (const route of ['papers','news']) {
+  page(route,readFileSync(join(site,route+'.html'),'utf8'));
+}
+const detail = readFileSync(join(site,'news-item.html'),'utf8');
+const data = readFileSync(join(site,'common.js'),'utf8').split('const NEWS = [')[1].split('];')[0];
+const ids = [...data.matchAll(/\bid\s*:\s*['"]([a-z0-9-]+)['"]/g)].map(m=>m[1]);
+if (!ids.length || new Set(ids).size !== ids.length || ids.length !== (data.match(/\bid\s*:/g)||[]).length) {
+  throw Error('Invalid or duplicate news route');
+}
+for (const id of ids) page('news/'+id,detail);
+for (const [route,target] of Object.entries({resources:'/papers/','coming-soon':'/'})) {
+  page(route,`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${target}"><a href="${target}">Robonix</a>`);
 }

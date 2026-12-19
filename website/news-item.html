@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8"><base href="/">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="theme.js?v=20261219-9"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-11"></head>
@@ -8,11 +8,11 @@
 <div class="wrap"><div class="art" id="art"></div></div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261219-12"></script>
+<script src="common.js?v=20261219-13"></script>
 <script src="articles.js?v=20261219-12"></script>
 <script>
-const id=new URLSearchParams(location.search).get('id'), n=NEWS.find(x=>x.id===id)||NEWS[0];
-if(id && n.id !== id) location.replace("news.html");
+const id=location.pathname.split('/')[2], n=NEWS.find(x=>x.id===id)||NEWS[0];
+if(id && n.id !== id) location.replace("/news/");
 // Consecutive images become rows: a wide image gets its own row, portrait
 // ones share a row at equal height, a lone portrait one stays narrow.
 function blocksHTML(bs){
@@ -45,11 +45,11 @@ function render(){
   const more=NEWS.filter(x=>x!==n).slice(0,4);
   document.title=L(n.t)+' — Robonix';
   document.getElementById('art').innerHTML=`<div>
-    <div class="crumb"><a href="news.html">${L({zh:'新闻',en:'News'})}</a> / ${L(CATS[n.cat])}</div>
+    <div class="crumb"><a href="/news/">${L({zh:'新闻',en:'News'})}</a> / ${L(CATS[n.cat])}</div>
     <h1>${L(n.t)}</h1><div class="meta">${n.date}</div>
     ${body()}</div>
     <aside><div class="g"><h4>${L({zh:'参考链接',en:'References'})}</h4>${(n.links||[]).map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${L(l.t)}</a>`).join('')}</div>
-    <div class="g"><h4>${L({zh:'更多新闻',en:'More news'})}</h4>${more.map(m=>`<a href="news-item.html?id=${m.id}">${L(m.t)}</a>`).join('')}</div></aside>`;
+    <div class="g"><h4>${L({zh:'更多新闻',en:'More news'})}</h4>${more.map(m=>`<a href="/news/${m.id}/">${L(m.t)}</a>`).join('')}</div></aside>`;
 }
 document.addEventListener('langchange',render);
 mountChrome('news'); render();
