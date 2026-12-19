@@ -13,7 +13,7 @@
 </div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261219-11"></script>
+<script src="common.js?v=20261219-12"></script>
 <script>
 let cat='all', year='all';
 function render(){
@@ -23,7 +23,7 @@ function render(){
     +`<select onchange="year=this.value;render()"><option value="all">${L({zh:'全部年份',en:'All years'})}</option>${years.map(y=>`<option ${y===year?'selected':''}>${y}</option>`).join('')}</select>`;
   const list=NEWS.filter(n=>(cat==='all'||n.cat===cat)&&(year==='all'||n.date.startsWith(year)));
   const pin=list.find(n=>n.pin)||list[0], rest=list.filter(n=>n!==pin);
-  const im=n=>`<div class="im" style="${thumb(n)}">${n.img?'':L({zh:'配图',en:'Image'})}</div>`;
+  const im=n=>`<div class="im" style="${thumb(n,n!==pin)}">${n.img?'':L({zh:'配图',en:'Image'})}</div>`;
   const f=document.getElementById('feat');
   if(pin){f.style.display='';f.href='news-item.html?id='+pin.id;f.innerHTML=`${im(pin)}<div><div class="meta"><i data-lucide="calendar"></i>${pin.date} · ${L(CATS[pin.cat])}</div><h2>${L(pin.t)}</h2><p>${L(pin.s)}</p></div>`;} else f.style.display='none';
   document.getElementById('grid').innerHTML=rest.map(n=>`<a class="card" href="news-item.html?id=${n.id}">${im(n)}<div class="meta"><i data-lucide="calendar"></i>${n.date} · ${L(CATS[n.cat])}${isNew(n)?`<em class="new">${L({zh:"新",en:"New"})}</em>`:""}</div><h3>${L(n.t)}</h3></a>`).join('');

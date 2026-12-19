@@ -8,8 +8,8 @@
 <div class="wrap"><div class="art" id="art"></div></div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261219-11"></script>
-<script src="articles.js?v=1797579382"></script>
+<script src="common.js?v=20261219-12"></script>
+<script src="articles.js?v=20261219-12"></script>
 <script>
 const id=new URLSearchParams(location.search).get('id'), n=NEWS.find(x=>x.id===id)||NEWS[0];
 if(id && n.id !== id) location.replace("news.html");
@@ -17,7 +17,8 @@ if(id && n.id !== id) location.replace("news.html");
 // ones share a row at equal height, a lone portrait one stays narrow.
 function blocksHTML(bs){
   const out=[]; let run=[];
-  const im=(b,st)=>`<img src="${b.img}" alt="" loading="lazy" style="aspect-ratio:${b.w}/${b.h};${st}">`;
+  let imageIndex=0;
+  const im=(b,st)=>`<img src="${b.img}" alt="" loading="eager" fetchpriority="${imageIndex++<2?'high':'low'}" decoding="async" style="aspect-ratio:${b.w}/${b.h};${st}">`;
   const flush=()=>{
     let row=[], sum=0;
     const close=()=>{ if(!row.length) return;
@@ -36,9 +37,9 @@ function blocksHTML(bs){
 function body(){
   const a=ARTICLES[n.id], src=a?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
   if(a&&a.blocks) return `<div class="body">${blocksHTML(a.blocks)}${src}</div>`;
-  const cover=n.img?`<img class="cov" src="${n.img}" alt="">`:'';
+  const cover=n.img?`<img loading="eager" fetchpriority="high" class="cov" src="${n.img}" alt="">`:'';
   if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;
-  return `${n.fig?'':cover}<div class="body"><p>${L(n.s)}</p>${n.fig?`<img src="${n.fig}" alt="">`:''}${n.pdf?`<iframe class="pdf" src="${n.pdf}"></iframe>`:''}</div>`;
+  return `${n.fig?'':cover}<div class="body"><p>${L(n.s)}</p>${n.fig?`<img loading="eager" fetchpriority="high" src="${n.fig}" alt="">`:''}${n.pdf?`<iframe class="pdf" src="${n.pdf}"></iframe>`:''}</div>`;
 }
 function render(){
   const more=NEWS.filter(x=>x!==n).slice(0,4);

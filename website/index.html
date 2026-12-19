@@ -232,7 +232,7 @@
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script src="common.js?v=20261219-11"></script>
+<script src="common.js?v=20261219-12"></script>
 <script src="arch.js?v=20261219-7"></script>
 <script src="mobile.js?v=20261219-4"></script>
 <script src="hw.js?v=20261219-10"></script>
@@ -297,6 +297,19 @@ const box=document.querySelector('.nwrap'); box.onmouseenter=()=>clearInterval(t
 
 document.addEventListener('langchange',()=>{renderDemo();renderNews();});
 mountChrome('home'); renderArch(); renderHW();
+// Warm the next section, including hidden carousel pages, before fast scrolling.
+if (!navigator.connection?.saveData) {
+  const ahead = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.querySelectorAll('img[loading="lazy"]').forEach(img=>{
+        if (!img.complete) img.loading='eager';
+      });
+      ahead.unobserve(entry.target);
+    }
+  }, {rootMargin:'0px 0px 2200px'});
+  document.querySelectorAll('#scenarios,#demo,#hardware,#vendors,#team').forEach(section=>ahead.observe(section));
+}
 (function(){const c=document.getElementById('ctacard');let q=0,e;
   c.addEventListener('pointermove',ev=>{e=ev;if(!q){q=requestAnimationFrame(()=>{q=0;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');});}});
   new IntersectionObserver(([x])=>c.classList.toggle('live',x.isIntersecting)).observe(c);})();
