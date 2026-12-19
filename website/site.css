@@ -941,3 +941,5 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
     linear-gradient(90deg,#061330fa 0%,#061330eb 24%,#061330c9 42%,#06133016 68%,#06133022),
     linear-gradient(0deg,#061330fc,transparent 35%,transparent 78%,#06133085)}
 }
+
+.card .summary{margin:8px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}

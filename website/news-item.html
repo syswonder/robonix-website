@@ -3,13 +3,13 @@
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-23"></head>
+<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-25"></head>
 <body>
 <div id="top"></div>
 <div class="wrap"><div class="art" id="art"></div></div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261219-23"></script>
+<script src="common.js?v=20261219-25"></script>
 <script src="articles.js?v=20261219-14"></script>
 <script>
 const id=location.pathname.split('/')[2], n=NEWS.find(x=>x.id===id)||NEWS[0];
@@ -42,7 +42,8 @@ function blocksHTML(bs){
 }
 function body(){
   const a=ARTICLES[n.id], src=a?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
-  if(a&&a.blocks) return `<div class="body">${blocksHTML(a.blocks)}${src}</div>`;
+  const releaseNote=n.id==='v1-1-0' ? `<p>${L({zh:'GitHub 上的 v1.1.0 版本发布于 2026 年 11 月 5 日。下文为矽望开源社区的发布介绍，文中所述发布日期为 11 月 6 日。',en:'The GitHub release is dated November 5, 2026. The Syswonder announcement below gives November 6 as the release date.'})}</p>` : '';
+  if(a&&a.blocks) return `<div class="body">${releaseNote}${blocksHTML(a.blocks)}${src}</div>`;
   const cover=n.img?`<img loading="eager" fetchpriority="high" class="cov" src="${n.img}" alt="">`:'';
   if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;
   return `${n.fig?'':cover}<div class="body"><p>${L(n.s)}</p>${n.fig?`<img loading="eager" fetchpriority="high" src="${n.fig}" alt="">`:''}${n.pdf?`<iframe class="pdf" src="${n.pdf}"></iframe>`:''}</div>`;

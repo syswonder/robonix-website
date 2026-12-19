@@ -3,14 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>Papers — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-23"></head>
+<link rel="icon" href="img/robonix-mark.svg"><title>Papers — Robonix</title><link rel="stylesheet" href="site.css?v=20261219-25"></head>
 <body>
 <div id="top"></div>
-<div class="ph"><div class="wrap"><h1 data-zh="论文与报告" data-en="Papers &amp; Reports"></h1><p class="phs" data-zh="来自 Robonix 团队的技术白皮书、研究报告与学术发表。" data-en="Technical whitepapers, research reports, and publications from the Robonix team."></p></div></div>
+<div class="ph"><div class="wrap"><h1 data-zh="论文与报告" data-en="Papers &amp; Reports"></h1><p class="phs" data-zh="Robonix 相关白皮书、技术报告、会议演讲与期刊报道。" data-en="White papers, technical reports, talks and journal coverage of Robonix."></p></div></div>
 <div class="wrap"><div class="filters" id="f"></div><div class="plist" id="pl"></div></div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261219-23"></script>
+<script src="common.js?v=20261219-25"></script>
 <script>
 const PAPERS=[
   {
@@ -35,16 +35,16 @@ const PAPERS=[
   },
   {
     "category": {
-      "en": "Paper",
-      "zh": "论文"
+      "en": "News & Views",
+      "zh": "报道"
     },
     "title": {
       "en": "Robonix: an agentic operating system for embodied artificial intelligence",
       "zh": "Robonix: an agentic operating system for embodied artificial intelligence"
     },
     "description": {
-      "en": "SCIENCE CHINA Information Sciences, 2026, 69(12): 227101 (News & Views). Introduces the design of Robonix, an agentic operating system for embodied AI.",
-      "zh": "SCIENCE CHINA Information Sciences, 2026, 69(12): 227101（News & Views）。介绍智能体式具身智能操作系统 Robonix 的设计。"
+      "en": "SCIENCE CHINA Information Sciences, 2026, 69, 227101 (News & Views). Introduces the design of Robonix, an agentic operating system for embodied AI.",
+      "zh": "SCIENCE CHINA Information Sciences, 2026, 69, 227101（News & Views）。介绍智能体式具身智能操作系统 Robonix 的设计。"
     },
     "authors": {
       "en": "Yulong Han, Zhaobo Zhang, Kang Chen, Donggang Cao, Hong Mei",
@@ -174,7 +174,7 @@ const PAPERS=[
     "href": "files/syswonder-20251220-hvisor.pdf"
   }
 ];
-const ICON={'白皮书':'book-open','论文':'file-text','报告':'presentation','技术报告':'file-code-2'};
+const ICON={'白皮书':'book-open','报道':'newspaper','报告':'presentation','技术报告':'file-code-2'};
 let pc='all';
 function render(){
   const cats=[...new Map(PAPERS.map(p=>[p.category.zh,p.category])).values()];

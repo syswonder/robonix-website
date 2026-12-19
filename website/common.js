@@ -1,35 +1,35 @@
 // 新闻数据。内容来自 syswonder.org 动态与论文报告页、GitHub Release；img 用原始来源的图，links 为参考链接。
 const NEWS = [
-  {id:'scis-2026',fig:'articles/scis-fig1.webp',date:'2026-11-30',cat:'paper',img:'img/feature/springer.webp',links:[{t:{zh:'Springer 论文页',en:'Springer Nature Link'},u:'https://link.springer.com/article/10.1007/s11432-026-5252-4'},{t:{zh:'论文主页（SciEngine）',en:'Paper (SciEngine)'},u:'https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4'}],
-   t:{zh:'Robonix 论文在 SCIENCE CHINA Information Sciences 发表',en:'Robonix paper published in SCIENCE CHINA Information Sciences'},
-   s:{zh:'论文 Robonix: an agentic operating system for embodied artificial intelligence 以 NEWS &amp; VIEWS 形式在线发表（2026, 69(12): 227101），介绍了智能体式具身智能操作系统 Robonix 的设计。',en:'The paper “Robonix: an agentic operating system for embodied artificial intelligence” was published online as NEWS &amp; VIEWS (2026, 69(12): 227101). It describes the design of Robonix, an agentic operating system for embodied AI.'}},
+  {id:'scis-2026',fig:'articles/scis-fig1.webp',date:'2026-11-30',cat:'coverage',img:'img/feature/springer.webp',links:[{t:{zh:'Springer 报道原文',en:'Springer Nature Link'},u:'https://link.springer.com/article/10.1007/s11432-026-5252-4'},{t:{zh:'报道原文（SciEngine）',en:'Article (SciEngine)'},u:'https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4'}],
+   t:{"zh": "Science China Information Sciences 报道 Robonix 研究进展", "en": "Science China Information Sciences reports on Robonix"},
+   s:{"zh": "该刊 News & Views 栏目介绍了 Robonix 的系统架构，说明了大语言模型、任务规划模块和执行器如何协同完成机器人任务。", "en": "The News & Views article describes the architecture of Robonix and how a large language model, a task planner and an executor work together to carry out robot tasks."}},
   {id:'v1-1-ccf-chinasoft',date:'2026-11-07',cat:'conf',img:'covers/v1-1-ccf-chinasoft.webp',links:[{t:{zh:'公众号：Robonix v1.1 在 2026 CCF 中国软件大会发布',en:'WeChat: Robonix v1.1 at CCF ChinaSoft 2026'},u:'https://mp.weixin.qq.com/s/hoDV_YABeTwIjThtlv74AA'},{t:{zh:'公众号：Robonix：一种智能体式具身智能操作系统',en:'WeChat: Robonix, an agentic embodied AI OS'},u:'https://mp.weixin.qq.com/s/Ci-8ZLsULkUfX_v_IxNstA'},{t:{zh:'报告：Robonix 具身智能操作系统 v1.1（曹东刚）',en:'Slides: Robonix v1.1 (Donggang Cao)'},u:'files/20261107-robonix-cdg.pdf'},{t:{zh:'报告：Robonix：一种智能体式具身智能操作系统（韩喻泷）',en:'Slides: Robonix, an agentic embodied AI OS (Yulong Han)'},u:'files/20261107-robonix-hyl.pdf'},{t:{zh:'报告：具身智能系统软件体系的探索和开源实践（陈康）',en:'Slides: Exploring embodied AI system software (Kang Chen)'},u:'files/20261106-robonix-ck.pdf'}],
-   t:{zh:'具身智能操作系统 Robonix v1.1 在 CCF 中国软件大会开源发布',en:'Robonix v1.1 released at CCF ChinaSoft 2026'},
-   s:{zh:'在 2026 CCF 中国软件大会上，矽望社区发布了具身智能操作系统 Robonix v1.1，并预告将推出 Robonix 开源创新激励计划。韩喻泷作技术分享，介绍 Robonix v1.1 新特性。',en:'At CCF ChinaSoft 2026, the Syswonder community released Robonix v1.1 and previewed the Robonix Open Innovation Incentive. Yulong Han gave a talk on what is new in v1.1.'}},
+   t:{"zh": "Robonix v1.1 在中国软件大会发布", "en": "Robonix v1.1 presented at CCF ChinaSoft 2026"},
+   s:{"zh": "在天津举行的 2026 CCF 中国软件大会开幕式上，曹东刚代表 CCF 泛在操作系统开放社区和矽望开源社区发布了 Robonix v1.1。", "en": "Donggang Cao presented Robonix v1.1 at the opening ceremony in Tianjin on behalf of the CCF Ubiquitous OS Open Community and the Syswonder community."}},
   {id:'v1-1-0',date:'2026-11-05',cat:'release',img:'covers/v1.1.0.webp',links:[{t:{zh:'GitHub Release v1.1.0',en:'GitHub Release v1.1.0'},u:'https://github.com/syswonder/robonix/releases/tag/v1.1.0'}],
-   t:{zh:'Robonix v1.1.0 发布',en:'Robonix v1.1.0 released'},
-   s:{zh:'',en:''}},
+   t:{"zh": "Robonix v1.1.0 新增多任务规划与流式执行", "en": "Robonix v1.1.0 adds multi-task planning and streaming execution"},
+   s:{"zh": "v1.1.0 版本说明显示，Pilot 可在同一会话中管理多个任务。Executor 可在模型生成 RTDL 程序的过程中执行已就绪的步骤。", "en": "The v1.1.0 release notes describe how Pilot manages multiple tasks in one session and how Executor runs ready steps while the model is still generating the RTDL program."}},
   {id:'tech-report-2026',pdf:'files/20261104-robonix-detail.pdf',date:'2026-11-04',cat:'report',img:'covers/tr.webp',links:[{t:{zh:'报告下载',en:'Download'},u:'files/20261104-robonix-detail.pdf'}],
-   t:{zh:'Robonix 技术报告：设计原理、RTDL 执行与源码实践',en:'Robonix technical report: design, RTDL execution and source walkthrough'},
-   s:{zh:'',en:''}},
+   t:{"zh": "Robonix 技术报告详解任务执行机制", "en": "Robonix technical report explains how robots execute tasks"},
+   s:{"zh": "报告结合源码介绍了自然语言指令的执行流程。模型生成机器人任务描述语言（RTDL）程序，Pilot 逐步解析程序，Executor 调度已就绪的步骤。", "en": "The report traces a natural language request through the code. A model generates a program in RTDL, Pilot parses it incrementally and Executor schedules the steps that are ready to run."}},
   {id:'v1-1-beta',date:'2026-10-01',cat:'release',img:'covers/v1.1.0-beta.1.webp',links:[{t:{zh:'GitHub Release v1.1.0-beta.1',en:'GitHub Release v1.1.0-beta.1'},u:'https://github.com/syswonder/robonix/releases/tag/v1.1.0-beta.1'}],
-   t:{zh:'Robonix v1.1.0-beta.1 预发布',en:'Robonix v1.1.0-beta.1 pre-release'},
-   s:{zh:'',en:''}},
-  {id:'v1-0-ccf-oscon',date:'2026-08-15',cat:'conf',img:'covers/v1-0-ccf-oscon.webp',links:[{t:{zh:'公众号：Robonix 在 2026 CCF 中国开源大会正式发布',en:'WeChat: Robonix released at CCF COSC 2026'},u:'https://mp.weixin.qq.com/s/Vco2Lp38hQlzdNCJ_4eb2Q'},{t:{zh:'报告：具身智能操作系统 Robonix 原理与架构（陈康）',en:'Slides: Robonix principles and architecture (Kang Chen)'},u:'files/20260815-robonix-ck.pdf'}],
-   t:{zh:'具身智能操作系统 Robonix v1.0 在 CCF 中国开源大会开源发布',en:'Robonix v1.0 open-sourced at CCF China Open Source Conference'},
-   s:{zh:'矽望社区研发的具身智能操作系统 Robonix 在 2026 CCF 中国开源大会上宣布开源发布 v1.0 版本。',en:'Robonix, developed by the Syswonder community, released v1.0 as open source at the 2026 CCF China Open Source Conference.'}},
+   t:{"zh": "Robonix v1.1.0-beta.1 面向 Robonix Hub 邀测用户发布", "en": "Robonix v1.1.0-beta.1 released for the Robonix Hub private beta"},
+   s:{"zh": "该预发布版本配合 Robonix Hub 邀请测试推出，受邀用户可通过网页控制台安装、配置和运行 Robonix。", "en": "This pre-release lets invited testers install, configure and run Robonix through the Robonix Hub web console."}},
+  {id:'v1-0-ccf-oscon',date:'2026-08-15',cat:'conf',img:'covers/v1-0-ccf-oscon.webp',links:[{t:{zh:'公众号：Robonix 在 2026 CCF 中国开源大会正式发布',en:'WeChat: Robonix released at CCF ChinaOSC 2026'},u:'https://mp.weixin.qq.com/s/Vco2Lp38hQlzdNCJ_4eb2Q'},{t:{zh:'报告：具身智能操作系统 Robonix 原理与架构（陈康）',en:'Slides: Robonix principles and architecture (Kang Chen)'},u:'files/20260815-robonix-ck.pdf'}],
+   t:{"zh": "Robonix v1.0 在中国开源大会亮相", "en": "Robonix v1.0 open-sourced at CCF ChinaOSC 2026"},
+   s:{"zh": "在重庆举行的 2026 CCF 中国开源大会上，矽望开源社区组织研发的 Robonix v1.0 在 CCF 泛在操作系统开放社区正式开源。", "en": "At the China Open Source Conference in Chongqing, the CCF Ubiquitous OS Open Community announced the open-source release of Robonix v1.0, developed by the Syswonder community."}},
   {id:'ccf-oscon-forum',date:'2026-08-15',cat:'conf',img:'covers/ccf-oscon-forum.webp',links:[{t:{zh:'公众号：分论坛介绍',en:'WeChat: forum introduction'},u:'https://mp.weixin.qq.com/s/GPfMCB1U6LjSJbZkR3OL6A'},{t:{zh:'大会官网',en:'Conference website'},u:'https://chinaosc.ccf.org.cn'}],
-   t:{zh:'2026 CCF 中国开源大会分论坛：Robonix 具身智能操作系统',en:'CCF COSC 2026 forum: Robonix embodied AI operating system'},
-   s:{zh:'8 月 15 日，重庆山城国际会议中心。论坛主席曹东刚（北京大学）、张羽（西北工业大学）。梅宏院士、王怀民院士致辞，刘云浩院士作报告，陈康教授介绍 Robonix 原理与架构，并举行 Robonix 战略合作揭牌仪式。',en:'15 August, Chongqing. Chaired by Donggang Cao (Peking University) and Yu Zhang (Northwestern Polytechnical University), with addresses by academicians Hong Mei and Huaimin Wang, a keynote by academician Yunhao Liu, Kang Chen on the Robonix architecture, and the Robonix strategic partnership ceremony.'}},
+   t:{"zh": "2026 CCF 中国开源大会 Robonix 分论坛议程", "en": "Robonix forum program at CCF ChinaOSC 2026"},
+   s:{"zh": "分论坛定于 8 月 15 日在重庆举行，议题包括如何统一模型、技能与机器人本体的接口，以及如何降低跨平台适配成本。", "en": "The August 15 forum in Chongqing was scheduled to cover common interfaces for models, skills and robots, and ways to reduce the work of porting software across platforms."}},
   {id:'v1-0-0',date:'2026-08-14',cat:'release',img:'covers/v1.0.0.webp',links:[{t:{zh:'GitHub Release v1.0.0',en:'GitHub Release v1.0.0'},u:'https://github.com/syswonder/robonix/releases/tag/v1.0.0'}],
-   t:{zh:'Robonix v1.0.0 发布',en:'Robonix v1.0.0 released'},
-   s:{zh:'',en:''}},
+   t:{"zh": "Robonix 首个正式版本 v1.0.0 发布", "en": "Robonix v1.0.0 marks the first official release"},
+   s:{"zh": "Robonix 发布首个正式版本。版本说明提供了开发文档和软件包目录的访问入口。", "en": "The first official release of Robonix includes links to the developer documentation and the package catalog."}},
   {id:'v0-1-rc1',date:'2026-05-15',cat:'release',img:'covers/v0.1-rc1.webp',links:[{t:{zh:'GitHub Release v0.1-rc1',en:'GitHub Release v0.1-rc1'},u:'https://github.com/syswonder/robonix/releases/tag/v0.1-rc1'}],
-   t:{zh:'Robonix v0.1-rc1 预发布',en:'Robonix v0.1-rc1 pre-release'},
-   s:{zh:'',en:''}},
+   t:{"zh": "Robonix 发布候选版本 v0.1-rc1", "en": "Robonix v0.1-rc1 release candidate now available"},
+   s:{"zh": "该候选版本按系统架构重组了代码，修复了部分线程安全问题，并增加了节点参数支持。", "en": "This release candidate reorganizes the code around the system architecture, fixes thread safety issues and adds support for node parameters."}},
   {id:'whitepaper-v0-1',date:'2026-01-29',cat:'report',img:'covers/whitepaper-v0-1.webp',links:[{t:{zh:'白皮书 PDF',en:'Whitepaper PDF'},u:'files/Syswonder_EAIOS_whitepaper-v0.1.pdf'},{t:{zh:'公众号：CCF 开源发展技术委员会',en:'WeChat: CCF Open Source Development Committee'},u:'https://mp.weixin.qq.com/s/bwhBaF-eplYMF_YonkyFaw'},{t:{zh:'公众号：泛在操作系统',en:'WeChat: Ubiquitous OS'},u:'https://mp.weixin.qq.com/s/wqoFFljtTtTNVpRNd4ZpRQ'}],
-   t:{zh:'《具身智能操作系统技术白皮书 v0.1》发布',en:'Embodied AI Operating System Whitepaper v0.1 released'},
-   s:{zh:'由矽望社区编写的白皮书由 CCF 泛在操作系统开放社区发布。白皮书梳理了当前具身智能软件系统开发中的问题，提出一种面向具身智能的新型操作系统设计。',en:'Written by the Syswonder community and published by the CCF Ubiquitous OS Open Community, the whitepaper reviews problems in today\'s embodied AI software and proposes a new operating system design for embodied AI.'}},
+   t:{"zh": "《具身智能操作系统技术白皮书》发布", "en": "CCF community releases white paper on operating systems for embodied AI"},
+   s:{"zh": "CCF 泛在操作系统开放社区发布了由矽望开源社区组织编写的白皮书。白皮书分析了具身智能软件开发面临的问题，并提出了操作系统设计方案。", "en": "The CCF Ubiquitous OS Open Community released a white paper prepared by the Syswonder community. It examines challenges in embodied AI software development and proposes an operating system design."}},
 ];
 // Keep old bookmarks usable without a second page request.
 if (location.pathname.endsWith('.html')) {
@@ -45,7 +45,7 @@ if (location.pathname.endsWith('.html')) {
   }
   if (url.href !== location.href) history.replaceState(history.state,'',url);
 }
-const CATS={event:{zh:'活动',en:'Event'},paper:{zh:'论文',en:'Paper'},report:{zh:'报告',en:'Report'},conf:{zh:'大会',en:'Conference'},release:{zh:'发布',en:'Release'}};
+const CATS={event:{zh:'活动',en:'Event'},coverage:{zh:'报道',en:'Coverage'},report:{zh:'报告',en:'Report'},conf:{zh:'大会',en:'Conference'},release:{zh:'发布',en:'Release'}};
 
 // 语言：用户手动切换过就用保存的，否则跟随系统语言
 let LANG = localStorage.getItem('lang') || (/^zh/i.test((navigator.languages||[])[0]||navigator.language) ? 'zh' : 'en');
