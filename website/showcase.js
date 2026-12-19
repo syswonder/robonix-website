@@ -12,7 +12,7 @@
   function headline(n){
     const title=L(n.t);
     if(LANG!=='zh')return title;
-    return title.replace('Science China Information Sciences ', 'Science China<br>Information Sciences<br>')
+    return title.replace(' Science China Information Sciences', '<br>Science China<br>Information Sciences')
       .replace(' 在中国','<br>在中国').replace('新增多任务','新增<br>多任务')
       .replace('详解任务','详解<br>任务').replace('系统技术白皮书','系统<br>技术白皮书');
   }
