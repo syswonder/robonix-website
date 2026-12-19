@@ -639,7 +639,7 @@ header.nav .navhub>svg:first-child{width:16px;height:16px}
 .ctacard .in{max-width:880px}
 .ctacard h2{text-wrap:balance}
 .ctacard p{max-width:640px}
-/* 全站：标题按行均分，避免最后一行只剩一两个字；正文避免孤字 */
+/* Desktop typography. */
 h1,h2,h3,h4,.t,.nm,.feat h2,.card h3,.hwc .nm{text-wrap:balance}
 p,li,.s,.d{text-wrap:pretty}
 .hwc .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(143,166,255,.18),transparent 70%)}
@@ -707,6 +707,9 @@ svg.gh{width:18px;height:18px;flex:none;display:block}
 /* Leave room for the sticky navigation on direct section links. */
 section[id]{scroll-margin-top:64px}
 @media (max-width:960px){
+  /* Safari can leave a wide empty column with pretty/balance. Override only
+     the line-breaking algorithm, preserving nowrap and preformatted text. */
+  body *{text-wrap-style:auto!important}
   .badiag,.art,.feat{grid-template-columns:minmax(0,1fr);gap:24px}
   .why li{grid-template-columns:36px minmax(0,1fr);gap:12px}
   .why li p{grid-column:2}
@@ -766,9 +769,10 @@ section[id]{scroll-margin-top:64px}
   .inc .band{margin:0 -20px 16px;padding:12px 20px}
   .inc .tt{font-size:clamp(19px,5.85vw,25px);text-wrap:balance}
   .why li{padding:22px 0;gap:8px 10px;grid-template-columns:26px minmax(0,1fr)}
-  .why li p{grid-column:1/-1}
-  .why h3{font-size:19px;text-wrap:balance}
-  .sh h2,.why .pain{text-wrap:balance}
+  .why li>div{display:contents}
+  .why .pain{margin:0}
+  .why h3,.why li p{grid-column:1/-1}
+  .why h3{font-size:19px}
   .cta{padding-block:52px}
   .ctacard .ctas{display:grid;grid-template-columns:1fr}
   .ctacard .ctas .btn{justify-content:center}
@@ -931,7 +935,6 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
   .story,.show-controls{max-width:520px}
   html,body{overflow-x:clip;overscroll-behavior-x:none}
   .art,.art .body{min-width:0;overflow-wrap:anywhere}
-  .art .body p,.art .body li,.story p{text-wrap:wrap}
   .art .body p:lang(zh):not(.src){letter-spacing:.02em;text-align:justify;text-align-last:start}
 }
 
