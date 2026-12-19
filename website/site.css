@@ -890,8 +890,8 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
   .story h2,.journal h2{font-size:clamp(23px,7vw,36px);text-wrap:pretty}
   .hero .sub{font-size:clamp(17px,4.7vw,21px)}
   .show-controls{padding-inline:20px}
-  #show-play{justify-items:start}
-  #show-play[data-paused=true]:after{margin-left:0}
+  #show-play{width:37px;border:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+  #show-play[data-paused=true]:after{border-right:0;margin-left:2px}
   #show-steps,#show-steps button{min-width:0;flex-shrink:1}
   .show-controls button{flex-shrink:0}
   .show-controls a{white-space:nowrap}
