@@ -8,16 +8,16 @@
     ['scis-2026','img/feature/springer.webp','journal',
       ['Robonix 论文发表于<br>Science China<br>Information Sciences','Science China Information Sciences publishes Robonix paper'],
       ['论文在期刊的 News &amp; Views 栏目上线，介绍了 Robonix 的系统架构，以及如何将模型和技能与机器人硬件解耦。','Published online on November 30 in the News &amp; Views section, the paper describes the design of Robonix and how it connects models, skills and hardware.']],
-    ['v1-1-0','img/feature/hub.webp','release',
+    ['v1-1-0','img/s/guide.webp','release',
       ['Robonix v1.1 新增<br>多任务管理与流式执行','Robonix v1.1 adds multitasking and RTDL streaming'],
       ['新版执行器可以在模型生成完整任务程序前启动已就绪的步骤。本次更新还改进了建图与导航服务，并推出 Robonix Hub 和 Robonix Console。','The executor can start ready steps before the model finishes generating the task. The release also improves mapping and navigation and introduces Robonix Hub and Robonix Console.']],
-    ['tech-report-2026','img/feature/report.webp','report',
+    ['tech-report-2026','img/s/teaching.webp','report',
       ['Robonix 技术报告详解<br>任务执行机制','Robonix technical report details task execution'],
       ['报告结合源码介绍了自然语言指令的执行流程。模型将用户目标写成 RTDL 程序，Pilot 逐步解析程序，Executor 调度已就绪的任务节点。','The report traces a natural language request through the source code. A model generates an RTDL program, Pilot parses it incrementally and Executor schedules ready nodes.']],
     ['v1-0-ccf-oscon','articles/v1-0-ccf-oscon/01.webp','cosc',
       ['Robonix v1.0<br>在中国开源大会发布','Robonix v1.0 released at the CCF China Open Source Conference'],
       ['8 月 15 日，Robonix 在重庆举行的中国开源大会上正式开源。北京大学信息技术高等研究院作为核心贡献单位参与了系统研发。','Robonix was released as open source on August 15 in Chongqing. The Advanced Institute of Information Technology, Peking University, was a core contributor.']],
-    ['whitepaper-v0-1','img/feature/whitepaper.webp','paper',
+    ['whitepaper-v0-1','img/s/patrol.webp','paper',
       ['《具身智能操作系统<br>技术白皮书》发布','Whitepaper on operating systems for embodied AI released'],
       ['CCF 泛在操作系统开放社区发布了矽望社区编写的白皮书。白皮书梳理了具身智能软件开发面临的问题，并提出一种面向具身智能的操作系统设计。','Written by Syswonder and published by the CCF Ubiquitous OS Open Community, the whitepaper examines software development challenges and proposes an operating system design for embodied AI.']]
   ];
@@ -38,7 +38,7 @@
             <h2>${tr(title)}</h2><p>${tr(desc)}</p>
             <a href="/news/${id}/" class="btn">${tr(['阅读全文','Read story'])}<i data-lucide="arrow-up-right"></i></a>
           </div>
-          <div class="story-media">${style==='paper'?'<img class="inside" src="img/feature/inside.webp" alt="">':''}<img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=3?'eager':'lazy'}">
+          <div class="story-media"><img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=3?'eager':'lazy'}">
         </div></div></article>`);
     }
     steps.innerHTML=labels.map(()=>'<button type="button"></button>').join('');
