@@ -49,16 +49,6 @@ function mobileSections() {
   }
   switchCards('.badiag',L({zh:['传统方式','使用 Robonix'],en:['Without Robonix','With Robonix']}),1);
   switchCards('.scen',[...document.querySelectorAll('.sc-case h3')].map(h=>h.textContent),0);
-  const list=document.querySelector('.why ol');
-  const more=mobileButton('',()=>toggle(list.classList.contains('mobile-away')));
-  more.className='mobile-controls more';
-  list.before(more);
-  function toggle(open) {
-    more.setAttribute('aria-expanded',String(open));
-    more.textContent=open?L({zh:'收起解决方案 −',en:'Hide solutions −'}):L({zh:'查看四项解决方案 +',en:'Explore four solutions +'});
-    list.classList.toggle('mobile-away',!open);
-  }
-  toggle(false);
   document.querySelectorAll('.logos').forEach(grid=>pageCards(grid,6));
 }
 document.addEventListener('langchange',mobileSections);
