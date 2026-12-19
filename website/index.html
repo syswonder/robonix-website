@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="thumbs/scis.webp">
+<link rel="preload" as="image" href="thumbs/v1-1-ccf-chinasoft.webp">
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <script src="theme.js?v=20261219-9"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261219-9">
+<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261219-10">
 <link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"></head>
 <body class="home">
 <div id="top"></div>
@@ -22,9 +25,9 @@
         <a class="btn line" href="https://www.osredm.com/syswonder/robonix"><img class="bi" src="logos/osreadm_.svg" alt="" width="18" height="18"><span data-zh="红山开源（镜像）" data-en="OSredM (mirror)">红山开源（镜像）</span></a>
       </div>
       <div class="stats">
-        <div><b>30+</b><span data-zh="本体厂商" data-en="Robot Vendors"></span></div>
-        <div><b>30+</b><span data-zh="本体形态" data-en="Robot Form Factors"></span></div>
-        <div><b>3</b><span data-zh="仿真引擎" data-en="Simulation Engines"></span></div>
+        <div><b>20</b><span data-zh="厂商与机构" data-en="Vendors &amp; Institutions"></span></div>
+        <div><b>35</b><span data-zh="本体与设备" data-en="Robots &amp; Devices"></span></div>
+        <div><b>6</b><span data-zh="仿真目标" data-en="Simulation Targets"></span></div>
       </div>
     </div>
     <aside class="hr">
@@ -84,19 +87,19 @@
     <div class="sc-case">
       <div class="sc-visual sc-robots">
         <figure>
-          <img src="img/s/sim-pal_robotics.tiago_webots.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-pal_robotics.tiago_webots.webp" decoding="async" alt="">
           <figcaption>TIAGo · Webots</figcaption>
         </figure>
         <figure>
-          <img src="img/s/sim-unitree.go2_mujoco.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-unitree.go2_mujoco.webp" decoding="async" alt="">
           <figcaption>Go2 · MuJoCo</figcaption>
         </figure>
         <figure>
-          <img src="img/s/sim-agilex.ranger_with_piper_mujoco.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-agilex.ranger_with_piper_mujoco.webp" decoding="async" alt="">
           <figcaption>Ranger Mini v3 + Piper · MuJoCo</figcaption>
         </figure>
         <figure>
-          <img src="img/s/sim-agilex.piper_linkerhand_mujoco.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-agilex.piper_linkerhand_mujoco.webp" decoding="async" alt="">
           <figcaption>Piper + LinkerHand O6 · MuJoCo</figcaption>
         </figure>
       </div>
@@ -143,19 +146,19 @@
     <div class="sc-case">
       <div class="sc-visual sc-robots">
         <figure>
-          <img src="img/s/patrol.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/patrol.webp" decoding="async" alt="">
           <figcaption data-zh="四足机器人巡检" data-en="Quadruped patrol">四足机器人巡检</figcaption>
         </figure>
         <figure>
-          <img src="img/s/guide.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/guide.webp" decoding="async" alt="">
           <figcaption data-zh="导览接待" data-en="Guided reception">导览接待</figcaption>
         </figure>
         <figure>
-          <img src="img/s/research.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/research.webp" decoding="async" alt="">
           <figcaption data-zh="科研与 AI for Science" data-en="Research and AI for Science">科研与 AI for Science</figcaption>
         </figure>
         <figure>
-          <img src="img/s/teaching.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/teaching.webp" decoding="async" alt="">
           <figcaption data-zh="具身智能教学实训" data-en="Embodied AI teaching">具身智能教学实训</figcaption>
         </figure>
       </div>
@@ -176,7 +179,7 @@
           <li><i data-lucide="arrow-down" class="sc-arrow"></i><i data-lucide="cpu"></i><b data-zh="OpenVLA-OFT 微调" data-en="Fine-tune OpenVLA-OFT"></b></li>
           <li><i data-lucide="arrow-down" class="sc-arrow"></i><i data-lucide="upload"></i><b data-zh="部署到机械臂" data-en="Deploy to arm"></b></li>
         </ol>
-        <img src="img/s/piper.webp" decoding="async" alt="PiPER">
+        <img loading="lazy" src="img/s/piper.webp" decoding="async" alt="PiPER">
       </figure>
       <h3 data-zh="技能安装与迁移" data-en="Skill Installation"></h3>
       <p data-zh="技能封装可复用任务流或学习到的 VLA 策略。Robonix Skill Toolkit 支持数据采集、OpenVLA-OFT 微调和机械臂部署。" data-en="Skills wrap reusable task flows or learned VLA policies. The Robonix Skill Toolkit supports data collection, OpenVLA-OFT fine-tuning, and robot-arm deployment."></p>
@@ -193,12 +196,12 @@
 <section class="s alt" id="demo"><div class="wrap">
   <div class="sh"><div><h2 data-zh="演示视频" data-en="Live Demo"></h2>
     <p data-zh="观看 Robonix 的实际运行——从自然语言命令到真实机器人执行。" data-en="See Robonix in action — from natural language commands to real robot execution."></p></div></div>
-  <div class="demo"><div class="player"><video id="vid" controls muted playsinline preload="metadata"></video><div class="now"><span id="vnum"></span><b id="vtitle"></b></div></div><ul id="vlist"></ul></div>
+  <div class="demo"><div class="player"><video id="vid" controls muted playsinline preload="none"></video><div class="now"><span id="vnum"></span><b id="vtitle"></b></div></div><ul id="vlist"></ul></div>
 </div></section>
 
 <section class="s" id="hardware"><div class="wrap">
   <div class="sh"><div><h2 data-zh="支持的硬件" data-en="Supported Hardware"></h2>
-    <p data-zh="已通过 Robonix 验证的真实机器人平台、单独设备与仿真目标。" data-en="Real robot platforms, standalone devices, and simulation targets validated with Robonix."></p></div></div>
+    <p data-zh="下方列出各部署包的部分功能。点击卡片可查看完整配置和运行要求。" data-en="Selected features from each deployment package. Open a card for its full configuration and requirements."></p></div></div>
   <div id="hwx"></div>
 </div></section>
 
@@ -229,10 +232,10 @@
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script src="common.js?v=20261219-9"></script>
+<script src="common.js?v=20261219-10"></script>
 <script src="arch.js?v=20261219-7"></script>
 <script src="mobile.js?v=20261219-4"></script>
-<script src="hw.js?v=20261219-4"></script>
+<script src="hw.js?v=20261219-10"></script>
 <script type="module" src="hands3d.js?v=1797579382"></script>
 <script>
 const VIDEOS=[
@@ -252,26 +255,34 @@ const TEAM=['Syswonder.svg','PKU.png','THU.png','ICT-CAS.png','SJTU.png','ZJU.we
 let vi=0;
 function renderDemo(){
   const mm=d=>Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0');
-  document.getElementById('vlist').innerHTML=VIDEOS.map((v,i)=>`<li class="${i===vi?'on':''}" onclick="vi=${i};renderDemo()"><div class="th"><img src="${v.p}" alt=""><em>${mm(v.d)}</em>${i===vi?'<i data-lucide="play"></i>':''}</div><div class="tx"><span>${String(i+1).padStart(2,'0')}</span>${L(v.t)}</div><div class="pg"><i></i></div></li>`).join('');
+  document.getElementById('vlist').innerHTML=VIDEOS.map((v,i)=>`<li class="${i===vi?'on':''}" onclick="vi=${i};renderDemo()"><div class="th"><img loading="lazy" decoding="async" src="thumbs/video-${i}.webp" alt=""><em>${mm(v.d)}</em>${i===vi?'<i data-lucide="play"></i>':''}</div><div class="tx"><span>${String(i+1).padStart(2,'0')}</span>${L(v.t)}</div><div class="pg"><i></i></div></li>`).join('');
   document.getElementById('vnum').textContent=String(vi+1).padStart(2,'0')+' / '+String(VIDEOS.length).padStart(2,'0');
   document.getElementById('vtitle').textContent=L(VIDEOS[vi].t);
+  if (!videoReady) return;
   const src=L(VIDEOS[vi].s), el=document.getElementById('vid'); if(el.getAttribute('src')!==src){ el.poster=VIDEOS[vi].p; el.src=src; el.muted=true; if(vidVisible) el.play().catch(()=>{}); }
 }
 // 演示视频：进入视口自动静音播放，离开暂停；切换或播完自动接下一条
-let vidVisible=false;
+let vidVisible=false, videoReady=false;
 document.getElementById('vid').addEventListener('timeupdate',e=>{const v=e.target,b=document.querySelector('#vlist li.on .pg i');if(b&&v.duration)b.style.width=(100*v.currentTime/v.duration)+'%';});
 (function(){const v=document.getElementById('vid');
+  const prepareVideo = new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) return;
+    videoReady=true;
+    renderDemo();
+    prepareVideo.disconnect();
+  },{rootMargin:'600px 0px'});
+  prepareVideo.observe(v);
   new IntersectionObserver(([e])=>{vidVisible=e.isIntersecting&&e.intersectionRatio>=.4; vidVisible?(v.muted=v.muted,v.play().catch(()=>{})):v.pause();},{threshold:[0,.4]}).observe(v);
   v.addEventListener('ended',()=>{vi=(vi+1)%VIDEOS.length;renderDemo();});})();
-document.getElementById('vendors-l').innerHTML=VEND.map(i=>`<span class="lg"><img src="logos/${i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
-document.getElementById('team-l').innerHTML=TEAM.map(i=>`<span class="lg"><img src="logos/${i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
+document.getElementById('vendors-l').innerHTML=VEND.map(i=>`<span class="lg"><img loading="lazy" decoding="async" src="${i.endsWith('.png')?'thumbs/'+i.slice(0,-4)+'.webp':'logos/'+i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
+document.getElementById('team-l').innerHTML=TEAM.map(i=>`<span class="lg"><img loading="lazy" decoding="async" src="${i.endsWith('.png')?'thumbs/'+i.slice(0,-4)+'.webp':'logos/'+i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
 
 // 新闻轮播：最新 6 条，每屏 2 条
 let np=0, timer;
 function renderNews(){
   const items=NEWS.filter(n=>!n.pin).slice(0,6), pages=[items.slice(0,2),items.slice(2,4),items.slice(4,6)];
   document.getElementById('npages').innerHTML=pages.map((p,k)=>`<div class="page ${k===np?'on':''}">${p.map(n=>`
-    <a class="panel it" href="news-item.html?id=${n.id}"><div class="th" style="${thumb(n)}"></div>
+    <a class="panel it" href="news-item.html?id=${n.id}"><div class="th" style="${thumb(n,true)}"></div>
     <div><div class="meta"><i data-lucide="calendar"></i>${n.date} · ${L(CATS[n.cat])}${isNew(n)?`<em class="new">${L({zh:'新',en:'New'})}</em>`:''}</div><div class="t">${L(n.t)}</div></div></a>`).join('')}</div>`).join('');
   document.getElementById('nctl').innerHTML=pages.map((_,k)=>`<button class="dot ${k===np?'on':''}" onclick="go(${k})" aria-label="${k+1}"></button>`).join('')
     +`<a class="all" href="news.html">${L({zh:'所有新闻',en:'All news'})}<i data-lucide="arrow-right"></i></a>`;

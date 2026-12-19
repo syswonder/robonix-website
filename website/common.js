@@ -6,13 +6,13 @@ const NEWS = [
   {id:'v1-1-ccf-chinasoft',date:'2026-11-07',cat:'conf',img:'covers/v1-1-ccf-chinasoft.jpg',links:[{t:{zh:'公众号：Robonix v1.1 在 2026 CCF 中国软件大会发布',en:'WeChat: Robonix v1.1 at CCF ChinaSoft 2026'},u:'https://mp.weixin.qq.com/s/hoDV_YABeTwIjThtlv74AA'},{t:{zh:'公众号：Robonix：一种智能体式具身智能操作系统',en:'WeChat: Robonix, an agentic embodied AI OS'},u:'https://mp.weixin.qq.com/s/Ci-8ZLsULkUfX_v_IxNstA'},{t:{zh:'报告：Robonix 具身智能操作系统 v1.1（曹东刚）',en:'Slides: Robonix v1.1 (Donggang Cao)'},u:'files/20261107-robonix-cdg.pdf'},{t:{zh:'报告：Robonix：一种智能体式具身智能操作系统（韩喻泷）',en:'Slides: Robonix, an agentic embodied AI OS (Yulong Han)'},u:'files/20261107-robonix-hyl.pdf'},{t:{zh:'报告：具身智能系统软件体系的探索和开源实践（陈康）',en:'Slides: Exploring embodied AI system software (Kang Chen)'},u:'files/20261106-robonix-ck.pdf'}],
    t:{zh:'具身智能操作系统 Robonix v1.1 在 CCF 中国软件大会开源发布',en:'Robonix v1.1 released at CCF ChinaSoft 2026'},
    s:{zh:'在 2026 CCF 中国软件大会上，矽望社区发布了具身智能操作系统 Robonix v1.1，并预告将推出 Robonix 开源创新激励计划。韩喻泷作技术分享，介绍 Robonix v1.1 新特性。',en:'At CCF ChinaSoft 2026, the Syswonder community released Robonix v1.1 and previewed the Robonix Open Innovation Incentive. Yulong Han gave a talk on what is new in v1.1.'}},
-  {id:'v1-1-0',date:'2026-11-05',cat:'release',img:'https://opengraph.githubassets.com/1/syswonder/robonix/releases/tag/v1.1.0',links:[{t:{zh:'GitHub Release v1.1.0',en:'GitHub Release v1.1.0'},u:'https://github.com/syswonder/robonix/releases/tag/v1.1.0'}],
+  {id:'v1-1-0',date:'2026-11-05',cat:'release',img:'covers/v1.1.0.webp',links:[{t:{zh:'GitHub Release v1.1.0',en:'GitHub Release v1.1.0'},u:'https://github.com/syswonder/robonix/releases/tag/v1.1.0'}],
    t:{zh:'Robonix v1.1.0 发布',en:'Robonix v1.1.0 released'},
    s:{zh:'',en:''}},
   {id:'tech-report-2026',pdf:'files/20261104-robonix-detail.pdf',date:'2026-11-04',cat:'report',img:'covers/tr.jpg',links:[{t:{zh:'报告下载',en:'Download'},u:'files/20261104-robonix-detail.pdf'}],
    t:{zh:'Robonix 技术报告：设计原理、RTDL 执行与源码实践',en:'Robonix technical report: design, RTDL execution and source walkthrough'},
    s:{zh:'',en:''}},
-  {id:'v1-1-beta',date:'2026-10-01',cat:'release',img:'https://opengraph.githubassets.com/1/syswonder/robonix/releases/tag/v1.1.0-beta.1',links:[{t:{zh:'GitHub Release v1.1.0-beta.1',en:'GitHub Release v1.1.0-beta.1'},u:'https://github.com/syswonder/robonix/releases/tag/v1.1.0-beta.1'}],
+  {id:'v1-1-beta',date:'2026-10-01',cat:'release',img:'covers/v1.1.0-beta.1.webp',links:[{t:{zh:'GitHub Release v1.1.0-beta.1',en:'GitHub Release v1.1.0-beta.1'},u:'https://github.com/syswonder/robonix/releases/tag/v1.1.0-beta.1'}],
    t:{zh:'Robonix v1.1.0-beta.1 预发布',en:'Robonix v1.1.0-beta.1 pre-release'},
    s:{zh:'',en:''}},
   {id:'v1-0-ccf-oscon',date:'2026-08-15',cat:'conf',img:'covers/v1-0-ccf-oscon.jpg',links:[{t:{zh:'公众号：Robonix 在 2026 CCF 中国开源大会正式发布',en:'WeChat: Robonix released at CCF COSC 2026'},u:'https://mp.weixin.qq.com/s/Vco2Lp38hQlzdNCJ_4eb2Q'},{t:{zh:'报告：具身智能操作系统 Robonix 原理与架构（陈康）',en:'Slides: Robonix principles and architecture (Kang Chen)'},u:'files/20260815-robonix-ck.pdf'}],
@@ -21,10 +21,10 @@ const NEWS = [
   {id:'ccf-oscon-forum',date:'2026-08-15',cat:'conf',img:'covers/ccf-oscon-forum.jpg',links:[{t:{zh:'公众号：分论坛介绍',en:'WeChat: forum introduction'},u:'https://mp.weixin.qq.com/s/GPfMCB1U6LjSJbZkR3OL6A'},{t:{zh:'大会官网',en:'Conference website'},u:'https://chinaosc.ccf.org.cn'}],
    t:{zh:'2026 CCF 中国开源大会分论坛：Robonix 具身智能操作系统',en:'CCF COSC 2026 forum: Robonix embodied AI operating system'},
    s:{zh:'8 月 15 日，重庆山城国际会议中心。论坛主席曹东刚（北京大学）、张羽（西北工业大学）。梅宏院士、王怀民院士致辞，刘云浩院士作报告，陈康教授介绍 Robonix 原理与架构，并举行 Robonix 战略合作揭牌仪式。',en:'15 August, Chongqing. Chaired by Donggang Cao (Peking University) and Yu Zhang (Northwestern Polytechnical University), with addresses by academicians Hong Mei and Huaimin Wang, a keynote by academician Yunhao Liu, Kang Chen on the Robonix architecture, and the Robonix strategic partnership ceremony.'}},
-  {id:'v1-0-0',date:'2026-08-14',cat:'release',img:'https://opengraph.githubassets.com/1/syswonder/robonix/releases/tag/v1.0.0',links:[{t:{zh:'GitHub Release v1.0.0',en:'GitHub Release v1.0.0'},u:'https://github.com/syswonder/robonix/releases/tag/v1.0.0'}],
+  {id:'v1-0-0',date:'2026-08-14',cat:'release',img:'covers/v1.0.0.webp',links:[{t:{zh:'GitHub Release v1.0.0',en:'GitHub Release v1.0.0'},u:'https://github.com/syswonder/robonix/releases/tag/v1.0.0'}],
    t:{zh:'Robonix v1.0.0 发布',en:'Robonix v1.0.0 released'},
    s:{zh:'',en:''}},
-  {id:'v0-1-rc1',date:'2026-05-15',cat:'release',img:'https://opengraph.githubassets.com/1/syswonder/robonix/releases/tag/v0.1-rc1',links:[{t:{zh:'GitHub Release v0.1-rc1',en:'GitHub Release v0.1-rc1'},u:'https://github.com/syswonder/robonix/releases/tag/v0.1-rc1'}],
+  {id:'v0-1-rc1',date:'2026-05-15',cat:'release',img:'covers/v0.1-rc1.webp',links:[{t:{zh:'GitHub Release v0.1-rc1',en:'GitHub Release v0.1-rc1'},u:'https://github.com/syswonder/robonix/releases/tag/v0.1-rc1'}],
    t:{zh:'Robonix v0.1-rc1 预发布',en:'Robonix v0.1-rc1 pre-release'},
    s:{zh:'',en:''}},
   {id:'whitepaper-v0-1',date:'2026-01-29',cat:'report',img:'covers/whitepaper-v0-1.jpg',links:[{t:{zh:'白皮书 PDF',en:'Whitepaper PDF'},u:'files/Syswonder_EAIOS_whitepaper-v0.1.pdf'},{t:{zh:'公众号：CCF 开源发展技术委员会',en:'WeChat: CCF Open Source Development Committee'},u:'https://mp.weixin.qq.com/s/bwhBaF-eplYMF_YonkyFaw'},{t:{zh:'公众号：泛在操作系统',en:'WeChat: Ubiquitous OS'},u:'https://mp.weixin.qq.com/s/wqoFFljtTtTNVpRNd4ZpRQ'}],
@@ -127,7 +127,11 @@ function mountChrome(active){
 }
 // 30 天内发布的新闻标“新”
 const isNew = n => (Date.now() - new Date(n.date)) < 30*864e5;
-const thumb = (n, dark) => n.img ? `background-image:url(${n.img})` : '';
+function thumb(n, compact=false) {
+  if (!n.img) return '';
+  const src = compact ? n.img.replace('covers/', 'thumbs/').replace(/\.jpg$/, '.webp') : n.img;
+  return `background-image:url(${src})`;
+}
 
 // 图标：Lucide，页面内容变化后自动渲染新的图标
 (function(){
