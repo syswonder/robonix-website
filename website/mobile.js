@@ -11,6 +11,9 @@ function pageCards(grid, size) {
   const cards = [...grid.children];
   if (cards.length <= size) return;
   const pages = Math.ceil(cards.length / size);
+  // Split the final seven logos 4 + 3 so the last page isn't a single logo.
+  const lastStart = grid.matches('.logos') && cards.length % size === 1
+    ? cards.length - 3 : (pages - 1) * size;
   let current = 0;
   const controls = document.createElement('div');
   controls.className = 'mobile-controls pager';
@@ -22,7 +25,10 @@ function pageCards(grid, size) {
   grid.after(controls);
   function show(page) {
     current = page;
-    cards.forEach((card,i)=>card.classList.toggle('mobile-away',Math.floor(i/size)!==page));
+    cards.forEach((card,i)=>{
+      const cardPage = i >= lastStart ? pages - 1 : Math.floor(i / size);
+      card.classList.toggle('mobile-away',cardPage !== page);
+    });
     status.textContent = (current+1)+' / '+pages;
     back.disabled = current===0;
     next.disabled = current===pages-1;
