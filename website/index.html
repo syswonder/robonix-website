@@ -5,7 +5,7 @@
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261220-2">
+<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261221-1">
 <link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"></head>
 <body class="home">
 <div id="top"></div>
@@ -243,8 +243,8 @@
 <script src="common.js?v=20261219-32"></script>
 <script src="showcase.js?v=20261219-26"></script>
 <script src="arch.js?v=20261219-7"></script>
-<script src="mobile.js?v=20261220-2"></script>
-<script src="hw.js?v=20261219-25"></script>
+<script src="mobile.js?v=20261221-1"></script>
+<script src="hw.js?v=20261221-1"></script>
 <script type="module" src="hands3d.js?v=1797579382"></script>
 <script>
 const VIDEOS=[
@@ -259,62 +259,63 @@ const HW=[['ranger.jpg','AgileX Ranger Mini v3'],['lite3.jpg','DEEP Robotics Lit
 // 徽标统一视觉面积：按宽高比算高度，宽的矮一些、方的高一些
 function fitLogo(img){const r=img.naturalWidth/img.naturalHeight||3, A=4600; let h=Math.sqrt(A/r); h=Math.max(30,Math.min(h,60)); const w=Math.min(h*r,170); h=w/r; img.style.height=h+'px'; img.style.width=w+'px'; img.style.maxHeight='none';}
 const VEND=[
-  ['thumbs/DeepRobotics.webp','云深处科技 DEEP Robotics'],
-  ['thumbs/agilex.webp','松灵机器人 AgileX'],
-  ['thumbs/Hantewin.webp','汉特云 Hantewin'],
-  ['thumbs/LinkerBot.webp','灵心巧手 LinkerBot'],
-  ['thumbs/Yobotics.webp','优宝特机器人 Yobotics'],
-  ['thumbs/Inspire.webp','因时机器人 Inspire Robots'],
-  ['thumbs/Aubo.webp','遨博智能 AUBO'],
-  ['logos/BeingBeyond.svg','智在无界 BeingBeyond'],
-  ['thumbs/Jaka.webp','节卡机器人 JAKA'],
-  ['logos/ModelBest.svg','面壁智能 ModelBest'],
-  ['logos/dobot.svg','越疆机器人 Dobot'],
-  ['logos/EliteRobots.svg','艾利特机器人 ELITE ROBOTS'],
-  [null,'智橙AI'],
-  ['logos/MooreThreads.webp','摩尔线程 Moore Threads'],
-  ['logos/Rockchip.webp','瑞芯微 Rockchip'],
-  ['logos/PsiBot.svg','灵初智能 PsiBot'],
-  ['logos/Galbot.svg','银河通用 Galbot']
+  ['thumbs/DeepRobotics.webp','云深处科技 DEEP Robotics','https://www.deeprobotics.cn/'],
+  ['thumbs/agilex.webp','松灵机器人 AgileX','https://www.agilex.ai/'],
+  ['thumbs/Hantewin.webp','汉特云 Hantewin','https://www.hantewin.com/'],
+  ['thumbs/LinkerBot.webp','灵心巧手 LinkerBot','https://www.linkerbot.cn/'],
+  ['thumbs/Yobotics.webp','优宝特机器人 Yobotics Y20W','https://packages.robonix.ai/robots/robonix.robot.yobotics.y20w/'],
+  ['thumbs/Inspire.webp','因时机器人 Inspire Robots','https://www.inspire-robots.com/'],
+  ['thumbs/Aubo.webp','遨博智能 AUBO','https://www.aubo-robotics.cn/'],
+  ['logos/BeingBeyond.svg','智在无界 BeingBeyond','https://beingbeyond.com/'],
+  ['thumbs/Jaka.webp','节卡机器人 JAKA','https://www.jaka.com/zh/'],
+  ['logos/ModelBest.svg','面壁智能 ModelBest','https://www.modelbest.cn/'],
+  ['logos/dobot.svg','越疆机器人 Dobot','https://www.dobot.cn/'],
+  ['logos/EliteRobots.svg','艾利特机器人 ELITE ROBOTS','https://www.elibot.com/'],
+  ['logos/MooreThreads.webp','摩尔线程 Moore Threads','https://www.mthreads.com/'],
+  ['logos/Rockchip.webp','瑞芯微 Rockchip','https://www.rock-chips.com/'],
+  ['logos/PsiBot.svg','灵初智能 PsiBot','https://www.psibot.ai/'],
+  ['logos/Galbot.svg','银河通用 Galbot','https://www.galbot.com/']
 ];
 const TEAM=[
-  ['logos/Syswonder.svg','矽望社区 Syswonder'],
-  ['thumbs/PKU.webp','北京大学 Peking University'],
-  ['thumbs/THU.webp','清华大学 Tsinghua University'],
-  ['thumbs/ICT-CAS.webp','中国科学院计算技术研究所 ICT, CAS'],
-  ['thumbs/SJTU.webp','上海交通大学 Shanghai Jiao Tong University'],
-  ['logos/ZJU.webp','浙江大学 Zhejiang University'],
-  ['thumbs/NWPU.webp','西北工业大学 Northwestern Polytechnical University'],
-  ['thumbs/BUAA.webp','北京航空航天大学 Beihang University'],
-  ['thumbs/HIT.webp','哈尔滨工业大学 Harbin Institute of Technology'],
-  ['thumbs/BUPT.webp','北京邮电大学 Beijing University of Posts and Telecommunications'],
-  ['thumbs/NEU.webp','东北大学 Northeastern University'],
-  ['thumbs/UCAS.webp','中国科学院大学 University of Chinese Academy of Sciences'],
-  ['thumbs/UESTC.webp','电子科技大学 University of Electronic Science and Technology of China'],
-  ['thumbs/FZU.webp','福州大学 Fuzhou University'],
-  ['thumbs/DHU.webp','东华大学 Donghua University'],
-  ['logos/HZDU.svg','杭州电子科技大学 Hangzhou Dianzi University'],
-  ['thumbs/ZJUT.webp','浙江工业大学 Zhejiang University of Technology'],
-  ['logos/CJLU.webp','中国计量大学 China Jiliang University'],
-  ['logos/DLUT.svg','大连理工大学 Dalian University of Technology'],
-  ['logos/USTC.webp','中国科学技术大学 University of Science and Technology of China'],
-  ['logos/XMU.webp','厦门大学 Xiamen University'],
-  ['logos/NJU.webp','南京大学 Nanjing University'],
-  ['logos/FDU.webp','复旦大学 Fudan University'],
-  ['logos/SEU.webp','东南大学 Southeast University'],
-  ['logos/BIT.svg','北京理工大学 Beijing Institute of Technology'],
-  ['logos/ZJURI.webp','浙江大学机器人研究院 Zhejiang University Robotics Institute'],
-  [null,'北京大学具身智能系统研究中心'],
-  ['thumbs/AIIT.webp','北京大学信息技术高等研究院 AIIT'],
-  ['logos/TLAIOS.svg','通明湖中心 TLAIOS'],
-  ['logos/sysoul.webp','SysSoul'],
-  ['thumbs/osredm.webp','红山开源 OSRedM']
+  ['logos/Syswonder.svg','矽望社区 Syswonder','https://syswonder.org/'],
+  ['thumbs/PKU.webp','北京大学 Peking University','https://www.pku.edu.cn/'],
+  ['thumbs/THU.webp','清华大学 Tsinghua University','https://www.tsinghua.edu.cn/'],
+  ['thumbs/ICT-CAS.webp','中国科学院计算技术研究所 ICT, CAS','https://www.ict.ac.cn/'],
+  ['thumbs/SJTU.webp','上海交通大学 Shanghai Jiao Tong University','https://www.sjtu.edu.cn/'],
+  ['logos/ZJU.webp','浙江大学 Zhejiang University','https://www.zju.edu.cn/'],
+  ['thumbs/NWPU.webp','西北工业大学 Northwestern Polytechnical University','https://www.nwpu.edu.cn/'],
+  ['thumbs/BUAA.webp','北京航空航天大学 Beihang University','https://www.buaa.edu.cn/'],
+  ['thumbs/HIT.webp','哈尔滨工业大学 Harbin Institute of Technology','https://www.hit.edu.cn/'],
+  ['thumbs/BUPT.webp','北京邮电大学 Beijing University of Posts and Telecommunications','https://www.bupt.edu.cn/'],
+  ['thumbs/NEU.webp','东北大学 Northeastern University','https://www.neu.edu.cn/'],
+  ['thumbs/UCAS.webp','中国科学院大学 University of Chinese Academy of Sciences','https://www.ucas.edu.cn/'],
+  ['thumbs/UESTC.webp','电子科技大学 University of Electronic Science and Technology of China','https://www.uestc.edu.cn/'],
+  ['thumbs/FZU.webp','福州大学 Fuzhou University','https://www.fzu.edu.cn/'],
+  ['thumbs/DHU.webp','东华大学 Donghua University','https://www.dhu.edu.cn/'],
+  ['logos/HZDU.svg','杭州电子科技大学 Hangzhou Dianzi University','https://www.hdu.edu.cn/'],
+  ['thumbs/ZJUT.webp','浙江工业大学 Zhejiang University of Technology','https://www.zjut.edu.cn/'],
+  ['logos/CJLU.webp','中国计量大学 China Jiliang University','https://www.cjlu.edu.cn/'],
+  ['logos/DLUT.svg','大连理工大学 Dalian University of Technology','https://www.dlut.edu.cn/'],
+  ['logos/USTC.webp','中国科学技术大学 University of Science and Technology of China','https://www.ustc.edu.cn/'],
+  ['logos/XMU.webp','厦门大学 Xiamen University','https://www.xmu.edu.cn/'],
+  ['logos/NJU.webp','南京大学 Nanjing University','https://www.nju.edu.cn/'],
+  ['logos/FDU.webp','复旦大学 Fudan University','https://www.fudan.edu.cn/'],
+  ['logos/SEU.webp','东南大学 Southeast University','https://www.seu.edu.cn/'],
+  ['logos/BIT.svg','北京理工大学 Beijing Institute of Technology','https://www.bit.edu.cn/'],
+  ['logos/ZJURI.webp','浙江大学机器人研究院 Zhejiang University Robotics Institute','https://rob.zju.edu.cn/'],
+  [null,'北京大学具身智能系统研究中心','https://pkunews.pku.edu.cn/info/7921/3340621.htm'],
+  ['thumbs/AIIT.webp','北京大学信息技术高等研究院 AIIT','https://www.aiit.org.cn/'],
+  ['logos/TLAIOS.svg','通明湖中心 TLAIC','https://www.tlaic.ac.cn/'],
+  ['logos/sysoul.webp','Sysoul','https://www.sysoul.com/'],
+  ['thumbs/osredm.webp','红山开源 OSRedM','https://www.osredm.com/']
 ];
 function renderLogos(id, items){
-  document.getElementById(id).innerHTML=items.map(([src,name])=>
-    src ? `<span class="lg" title="${name}"><img loading="lazy" decoding="async" src="${src}" alt="${name}" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`
-        : `<span class="lg lg-name"><span>${name}</span></span>`
-  ).join('');
+  document.getElementById(id).innerHTML=items.map(([src,name,url])=>{
+    const mark=src
+      ? `<img loading="lazy" decoding="async" src="${src}" alt="${name}" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}">`
+      : `<span>${name}</span>`;
+    return `<a class="lg${src?'':' lg-name'}" href="${url}" target="_blank" rel="noopener noreferrer" title="${name}">${mark}</a>`;
+  }).join('');
 }
 
 let vi=0;

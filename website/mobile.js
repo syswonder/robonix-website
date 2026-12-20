@@ -7,35 +7,6 @@ function mobileButton(text, action) {
   return button;
 }
 
-function pageCards(grid, size) {
-  const cards = [...grid.children];
-  if (cards.length <= size) return;
-  const pages = Math.ceil(cards.length / size);
-  // Split the final seven logos 4 + 3 so the last page isn't a single logo.
-  const lastStart = grid.matches('.logos') && cards.length % size === 1
-    ? cards.length - 3 : (pages - 1) * size;
-  let current = 0;
-  const controls = document.createElement('div');
-  controls.className = 'mobile-controls pager';
-  const status = document.createElement('span');
-  status.setAttribute('aria-live','polite');
-  const back = mobileButton(L({zh:'上一页',en:'Previous'}),()=>show(current-1));
-  const next = mobileButton(L({zh:'下一页',en:'Next'}),()=>show(current+1));
-  controls.append(back,status,next);
-  grid.after(controls);
-  function show(page) {
-    current = page;
-    cards.forEach((card,i)=>{
-      const cardPage = i >= lastStart ? pages - 1 : Math.floor(i / size);
-      card.classList.toggle('mobile-away',cardPage !== page);
-    });
-    status.textContent = (current+1)+' / '+pages;
-    back.disabled = current===0;
-    next.disabled = current===pages-1;
-  }
-  show(0);
-}
-
 function mobileSections() {
   document.querySelectorAll('.mobile-controls:not(#hwx *)').forEach(el=>el.remove());
   function switchCards(selector,labels,selected) {
@@ -55,7 +26,6 @@ function mobileSections() {
   }
   switchCards('.badiag',L({zh:['传统方式','使用 Robonix'],en:['Without Robonix','With Robonix']}),1);
   switchCards('.scen',[...document.querySelectorAll('.sc-case h3')].map(h=>h.textContent),0);
-  document.querySelectorAll('.logos').forEach(grid=>pageCards(grid,6));
 }
 document.addEventListener('langchange',mobileSections);
 

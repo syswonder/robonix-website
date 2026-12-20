@@ -479,6 +479,17 @@ function renderHW(){
       <div class="pic">${r.img?`<img src="${r.img.replace('img/hw/','thumbs/hw/')}" alt="${t(r.name)}" loading="lazy" decoding="async">`:`<span class="noimg"><i data-lucide="${HWI[r.cat]}"></i></span>`}</div>
       <div class="tx"><div class="mf">${t(r.mf)}</div><div class="nm">${t(r.name)}</div><div class="tk"><i data-lucide="${HWI[r.cat]}"></i><span>${L(r.summary)}</span></div></div>
       <i data-lucide="arrow-up-right" class="go"></i></a>`).join('')}</div>`;
-  pageCards(el.querySelector(".hwg"),4);
+  const grid=el.querySelector('.hwg');
+  const count=grid.childElementCount;
+  if(count>4){
+    const more=mobileButton(L({zh:`查看全部 ${count} 款设备`,en:`Show all ${count} devices`}),()=>{
+      grid.classList.remove('hw-preview');
+      grid.children[4].focus({preventScroll:true});
+      more.remove();
+    });
+    grid.classList.add('hw-preview');
+    more.className='hw-all';
+    grid.after(more);
+  }
 }
 document.addEventListener('langchange',renderHW);
