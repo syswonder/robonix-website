@@ -5,7 +5,7 @@
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261219-32">
+<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261220-1">
 <link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"></head>
 <body class="home">
 <div id="top"></div>
@@ -258,8 +258,62 @@ const VIDEOS=[
 const HW=[['ranger.jpg','AgileX Ranger Mini v3'],['lite3.jpg','DEEP Robotics Lite3'],['go2.png','Unitree Go2'],['y20w.jpg','Yobotics Y20W'],['wheeltec.jpg','Wheeltec R550 MiniTank'],['piper.png','AgileX Piper'],['nero.png','AgileX Nero'],['nova5.webp','Dobot Nova5'],['JAKA_mini.webp','JAKA Mini'],['AUBO_i5h.webp','AUBO i5H'],['linker_hand_o6.jpg','LinkerHand O6'],['tiago.jpg','PAL Robotics TIAGo (Webots)']];
 // 徽标统一视觉面积：按宽高比算高度，宽的矮一些、方的高一些
 function fitLogo(img){const r=img.naturalWidth/img.naturalHeight||3, A=4600; let h=Math.sqrt(A/r); h=Math.max(30,Math.min(h,60)); const w=Math.min(h*r,170); h=w/r; img.style.height=h+'px'; img.style.width=w+'px'; img.style.maxHeight='none';}
-const VEND=['DeepRobotics.png','agilex.png','Hantewin.png','LinkerBot.png','Yobotics.png','Inspire.png','Aubo.png','BeingBeyond.svg','Jaka.png','ModelBest.svg','dobot.svg'];
-const TEAM=['Syswonder.svg','PKU.png','THU.png','ICT-CAS.png','SJTU.png','ZJU.webp','NWPU.png','BUAA.png','HIT.png','BUPT.png','NEU.png','UCAS.png','UESTC.png','FZU.png','DHU.png','HZDU.svg','ZJUT.png','AIIT.png','TLAIOS.svg','sysoul.webp','osredm.png'];
+const VEND=[
+  ['thumbs/DeepRobotics.webp','云深处科技 DEEP Robotics'],
+  ['thumbs/agilex.webp','松灵机器人 AgileX'],
+  ['thumbs/Hantewin.webp','汉特云 Hantewin'],
+  ['thumbs/LinkerBot.webp','灵心巧手 LinkerBot'],
+  ['thumbs/Yobotics.webp','优宝特机器人 Yobotics'],
+  ['thumbs/Inspire.webp','因时机器人 Inspire Robots'],
+  ['thumbs/Aubo.webp','遨博智能 AUBO'],
+  ['logos/BeingBeyond.svg','智在无界 BeingBeyond'],
+  ['thumbs/Jaka.webp','节卡机器人 JAKA'],
+  ['logos/ModelBest.svg','面壁智能 ModelBest'],
+  ['logos/dobot.svg','越疆机器人 Dobot'],
+  ['logos/EliteRobots.svg','艾利特机器人 ELITE ROBOTS'],
+  ['logos/StarVision.webp','地卫二 STAR.VISION'],
+  [null,'智橙AI'],
+  ['logos/MooreThreads.webp','摩尔线程 Moore Threads'],
+  ['logos/Rockchip.webp','瑞芯微 Rockchip']
+];
+const TEAM=[
+  ['logos/Syswonder.svg','矽望社区 Syswonder'],
+  ['thumbs/PKU.webp','北京大学 Peking University'],
+  ['thumbs/THU.webp','清华大学 Tsinghua University'],
+  ['thumbs/ICT-CAS.webp','中国科学院计算技术研究所 ICT, CAS'],
+  ['thumbs/SJTU.webp','上海交通大学 Shanghai Jiao Tong University'],
+  ['logos/ZJU.webp','浙江大学 Zhejiang University'],
+  ['thumbs/NWPU.webp','西北工业大学 Northwestern Polytechnical University'],
+  ['thumbs/BUAA.webp','北京航空航天大学 Beihang University'],
+  ['thumbs/HIT.webp','哈尔滨工业大学 Harbin Institute of Technology'],
+  ['thumbs/BUPT.webp','北京邮电大学 Beijing University of Posts and Telecommunications'],
+  ['thumbs/NEU.webp','东北大学 Northeastern University'],
+  ['thumbs/UCAS.webp','中国科学院大学 University of Chinese Academy of Sciences'],
+  ['thumbs/UESTC.webp','电子科技大学 University of Electronic Science and Technology of China'],
+  ['thumbs/FZU.webp','福州大学 Fuzhou University'],
+  ['thumbs/DHU.webp','东华大学 Donghua University'],
+  ['logos/HZDU.svg','杭州电子科技大学 Hangzhou Dianzi University'],
+  ['thumbs/ZJUT.webp','浙江工业大学 Zhejiang University of Technology'],
+  ['logos/CJLU.webp','中国计量大学 China Jiliang University'],
+  ['logos/DLUT.svg','大连理工大学 Dalian University of Technology'],
+  ['logos/USTC.webp','中国科学技术大学 University of Science and Technology of China'],
+  ['logos/XMU.webp','厦门大学 Xiamen University'],
+  ['logos/NJU.webp','南京大学 Nanjing University'],
+  ['logos/FDU.webp','复旦大学 Fudan University'],
+  ['logos/SEU.webp','东南大学 Southeast University'],
+  ['logos/ZJURI.webp','浙江大学机器人研究院 Zhejiang University Robotics Institute'],
+  [null,'北京大学具身智能系统研究中心'],
+  ['thumbs/AIIT.webp','北京大学信息技术高等研究院 AIIT'],
+  ['logos/TLAIOS.svg','通明湖中心 TLAIOS'],
+  ['logos/sysoul.webp','SysSoul'],
+  ['thumbs/osredm.webp','红山开源 OSRedM']
+];
+function renderLogos(id, items){
+  document.getElementById(id).innerHTML=items.map(([src,name])=>
+    src ? `<span class="lg" title="${name}"><img loading="lazy" decoding="async" src="${src}" alt="${name}" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`
+        : `<span class="lg lg-name"><span>${name}</span></span>`
+  ).join('');
+}
 
 let vi=0;
 function renderDemo(){
@@ -283,8 +337,8 @@ document.getElementById('vid').addEventListener('timeupdate',e=>{const v=e.targe
   prepareVideo.observe(v);
   new IntersectionObserver(([e])=>{vidVisible=e.isIntersecting&&e.intersectionRatio>=.4; vidVisible?(v.muted=v.muted,v.play().catch(()=>{})):v.pause();},{threshold:[0,.4]}).observe(v);
   v.addEventListener('ended',()=>{vi=(vi+1)%VIDEOS.length;renderDemo();});})();
-document.getElementById('vendors-l').innerHTML=VEND.map(i=>`<span class="lg"><img loading="lazy" decoding="async" src="${i.endsWith('.png')?'thumbs/'+i.slice(0,-4)+'.webp':'logos/'+i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
-document.getElementById('team-l').innerHTML=TEAM.map(i=>`<span class="lg"><img loading="lazy" decoding="async" src="${i.endsWith('.png')?'thumbs/'+i.slice(0,-4)+'.webp':'logos/'+i}" alt="" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}"></span>`).join('');
+renderLogos('vendors-l',VEND);
+renderLogos('team-l',TEAM);
 
 document.addEventListener('langchange',renderDemo);
 mountChrome('home'); renderArch(); renderHW();
