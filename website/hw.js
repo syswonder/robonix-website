@@ -336,7 +336,7 @@ const HWD={
         "en": "GTA V Walking Bot"
       },
       "cat": "sim",
-      "img": "",
+      "img": "img/hw/syswonder.gta_bot.webp",
       "url": "https://packages.robonix.ai/robots/robonix.robot.syswonder.gta_bot/",
       "summary": {
         "zh": "视觉、激光扫描、定位导航",
