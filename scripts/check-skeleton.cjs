@@ -8,7 +8,7 @@ const mainland = base.hostname === 'robonix.cn' || process.argv.includes('--main
 (async () => {
   const browser = await webkit.launch();
   try {
-    for (const path of ['/', '/news/', '/papers/', '/news/whitepaper-v0-1/']) {
+    for (const path of ['/', '/incentive/', '/news/', '/papers/', '/news/whitepaper-v0-1/']) {
       const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,colorScheme:'dark'});
       let resume;
       const gate = new Promise(resolve => { resume = resolve; });

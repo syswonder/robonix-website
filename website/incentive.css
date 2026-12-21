@@ -1,0 +1,110 @@
+/* Keep all four robots in the original campaign artwork in view. */
+.incentive-hero {
+  --poster:#eaf4ff;
+  --headline:#091e48;
+  --body:#284267;
+  --date:#1545b6;
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:center;
+  background:var(--poster);
+  color:var(--headline);
+  overflow:hidden;
+}
+.incentive-hero::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:url(img/feature/incentive.jpg) 40% 56% / min(146vw,2100px) auto no-repeat;
+  mask-image:linear-gradient(90deg,transparent 4%,#0002 35%,#000 57%);
+}
+html[data-theme=dark] .incentive-hero {
+  --poster:#091939;
+  --headline:#fafcff;
+  --body:#d9e6ff;
+  --date:#ffd073;
+}
+html[data-theme=dark] .incentive-hero::before {
+  mask-image:linear-gradient(90deg,transparent 12%,#0001 44%,#000 63%),
+    linear-gradient(0deg,transparent,#0001 8%,#000 24%,#000 73%,#0001 94%,transparent);
+  mask-composite:intersect;
+}
+.incentive-hero .wrap{width:100%;padding-block:76px}
+.slides .incentive-hero .wrap{padding-block:120px 105px}
+.incentive-date{display:flex;align-items:center;gap:9px;color:var(--date);font-size:clamp(15px,1.35vw,19px);font-weight:600}
+.incentive-date svg.lucide{width:1.18em;height:1.18em}
+.incentive-hero :is(h1,h2){font-size:clamp(38px,4.6vw,66px);margin:22px 0;line-height:1.15;letter-spacing:-.015em;font-weight:750}
+.incentive-hero :is(h1,h2):lang(en){font-size:clamp(32px,4.1vw,60px);letter-spacing:-.016em;word-spacing:.04em}
+.incentive-hero p{font-size:clamp(16px,1.35vw,19px);margin:0 0 32px;color:var(--body);max-width:min(44vw,500px);text-wrap:pretty}
+.incentive-hero .btn{background:#1648b9;color:white;font-weight:600;padding:12px 20px}
+.incentive-hero .btn:hover{background:#0d327e}
+html[data-theme=dark] .incentive-hero .btn{background:#ffd073;color:#241808}
+html[data-theme=dark] .incentive-hero .btn:hover{background:#ffe1a3}
+.incentive-links{display:flex;gap:12px}
+.incentive-hero .incentive-links .btn+.btn{background:none;border-color:currentColor;color:var(--headline)}
+.incentive-hero .incentive-links .btn+.btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.incentive-hero a:focus-visible{outline:3px solid var(--date);outline-offset:4px}
+html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
+
+.incentive-guide{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:8%;padding-block:65px 100px}
+.incentive-guide section{scroll-margin-top:88px}
+.incentive-guide section:target h2{color:var(--accent)}
+.incentive-guide h2{font-size:clamp(28px,2.5vw,36px);line-height:1.25;margin:0 0 16px}
+.incentive-guide h3{font-size:20px;line-height:1.4;margin:32px 0 8px}
+.incentive-guide p,.incentive-guide dd+dd{margin:0;color:var(--ink2)}
+.incentive-guide ol{list-style:none;margin:0;padding:0}
+#apply li{counter-increment:entry;position:relative;padding-left:50px}
+#apply li:before{
+  content:counter(entry);position:absolute;left:0;top:-3px;display:grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;background:var(--bg2);color:var(--accent);font-size:18px;font-weight:650
+}
+#apply li:not(:last-child):after{content:"";width:1px;background:var(--line);position:absolute;left:17px;top:38px;bottom:-21px}
+#rewards dl{margin:12px 0 0}
+#rewards dl div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+#rewards dt{font-weight:600}
+#rewards dd{margin:0;font-variant-numeric:tabular-nums}
+#rewards dd:first-of-type,#rewards li b{color:var(--accent);font-weight:650}
+#rewards dd+dd{grid-column:1/-1;font-size:15px}
+#rewards ol{display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px;padding-block:16px;text-align:center;background:var(--bg2)}
+#rewards li{font-size:14px;color:var(--ink2)}
+#rewards li+li{border-left:1px solid var(--line)}
+#rewards b{display:block;font-size:16px}
+@media(min-width:1800px){
+  .incentive-hero::before{
+    max-width:2100px;margin-inline:auto;background-position:center 56%;
+    mask-image:linear-gradient(90deg,transparent 20%,#0002 43%,#000 56%,#000 82%,transparent)
+  }
+  html[data-theme=dark] .incentive-hero::before{
+    mask-image:linear-gradient(90deg,transparent 28%,#0001 46%,#000 60%,#000 82%,transparent),
+      linear-gradient(0deg,transparent,#000 23%,#000 74%,transparent)
+  }
+}
+@media(max-width:960px){
+  .incentive-guide{grid-template-columns:1fr;gap:48px;max-width:720px;padding-block:45px 70px}
+}
+@media(max-width:760px){
+  .incentive-hero .wrap{padding-block:36px min(73vw,365px);max-width:520px}
+  .slides .incentive-hero .wrap{padding-block:84px calc(min(66vw,295px) + 42px)}
+  .incentive-hero::before,html[data-theme=dark] .incentive-hero::before{
+    inset:auto 0 0;height:min(71vw,355px);
+    background-size:min(218vw,1090px) auto;
+    background-position:78% 55%;
+    mask-image:linear-gradient(transparent,#000 21%,#000 85%,transparent)
+  }
+  .slides .incentive-hero::before,html[data-theme=dark] .slides .incentive-hero::before{bottom:46px;height:min(66vw,295px)}
+  .incentive-hero :is(h1,h2){font-size:clamp(30px,9.4vw,52px);margin:14px 0}
+  .incentive-hero :is(h1,h2):lang(en){font-size:clamp(27px,8.1vw,47px)}
+  .incentive-hero p{font-size:15px;max-width:none;margin-bottom:18px}
+  .incentive-date{font-size:clamp(13px,3.6vw,16px);gap:6px}
+  .incentive-hero .btn{font-size:14px;padding:10px 14px;gap:6px}
+  .incentive-links{gap:8px}
+  #apply li{padding-left:43px}
+  .incentive-guide h3{font-size:18px;margin-top:26px}
+  #rewards dl div{font-size:15px;gap:6px}
+  #rewards li,#rewards li b{font-size:clamp(11px,3.3vw,15px)}
+}
+@media(max-width:375px){
+  .incentive-hero .btn{padding-inline:10px;font-size:13px}
+}

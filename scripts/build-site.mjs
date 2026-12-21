@@ -22,8 +22,9 @@ for (const name of readdirSync(source)) {
   if (!/\.(html|js|css)$/.test(name)) continue;
   const path = join(site,name);
   let text = readFileSync(path,'utf8');
-  if (/incentive\.html|incentive-2026|class="(?:inc|topbar)"/.test(text)) {
-    throw Error('Campaign entry pending launch: '+name);
+  // The announcement is public. Keep registration closed until the Hub launch.
+  if (name === 'incentive.html' && /<form\b|<a\s[^>]*href=["'](?!\/incentive\/#)/i.test(text)) {
+    throw Error('The incentive preview may link only to its own sections');
   }
   if (name.endsWith('.html')) {
     text = text.replace('<div id="top"></div>', () => skeleton(name));
@@ -56,7 +57,7 @@ function page(route, html) {
   mkdirSync(dir,{recursive:true});
   writeFileSync(join(dir,'index.html'),html);
 }
-for (const route of ['papers','news']) {
+for (const route of ['papers','news','incentive']) {
   page(route,readFileSync(join(site,route+'.html'),'utf8'));
 }
 const detail = readFileSync(join(site,'news-item.html'),'utf8');

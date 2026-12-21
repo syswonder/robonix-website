@@ -18,11 +18,11 @@
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let current=0, paused=reduced.matches, visible=false, timer;
-  const count=features.length+1;
+  const count=features.length+slides.children.length;
   const tr=pair=>pair[LANG==='zh'?0:1];
   function render(){
-    slides.querySelectorAll('article').forEach(el=>el.remove());
-    const labels=['Robonix'];
+    slides.querySelectorAll('article.feature').forEach(el=>el.remove());
+    const labels=['Robonix', slides.querySelector('.incentive-hero h2').innerText.replace(/\s+/g,' ')];
     for (const [id,img,style] of features){
       const n=NEWS.find(n=>n.id===id);
       labels.push(L(n.t));

@@ -9,6 +9,8 @@ const filters = `<div class="sk-row">${bar('16%',32).repeat(4)}</div>`;
 const pages = {
   index: `<div class="sk-pair sk-hero"><div>${bar('44%')}${bar('72%',68)}${bar('94%',25)}${lines()}
     <div class="sk-row">${bar('32%',44).repeat(3)}</div></div>${preview}</div>`,
+  incentive: `<div class="sk-pair sk-hero"><div>${bar('56%',20)}${heading}${lines()}
+    <div class="sk-row">${bar('32%',44).repeat(2)}</div></div>${preview}</div>${heading}${lines()}`,
   news: `${bar('22%',44)}${filters}<div class="sk-pair">${preview}<div>${heading}${lines()}</div></div>
     <div class="sk-cards">${('<div>'+preview+bar('70%')+'</div>').repeat(3)}</div>`,
   papers: `${bar('36%',44)}${bar('58%')}${filters}${('<div class="sk-paper">'+bar('48px',48)+'<div>'+bar('25%',12)+bar('78%',22)+bar('94%')+'</div></div>').repeat(4)}`,

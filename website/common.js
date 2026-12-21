@@ -34,7 +34,7 @@ const NEWS = [
 // Keep old bookmarks usable without a second page request.
 if (location.pathname.endsWith('.html')) {
   const url = new URL(location.href);
-  url.pathname = url.pathname.replace(/\/(?:index|news|papers)\.html$/, file =>
+  url.pathname = url.pathname.replace(/\/(?:index|news|papers|incentive)\.html$/, file =>
     file === '/index.html' ? '/' : file.slice(0,-5)+'/');
   if (url.pathname === '/news-item.html') {
     const id = url.searchParams.get('id') || NEWS[0].id;
@@ -61,6 +61,13 @@ function applyI18n(){
 function toggleLang(){ LANG = LANG==='zh'?'en':'zh'; localStorage.setItem('lang',LANG); applyI18n(); }
 
 const HEADER = active => `
+${active==='incentive'?'':`<a class="topbar" href="/incentive/"><div class="wrap">
+  <i data-lucide="trophy" aria-hidden="true"></i>
+  <div class="tx"><span data-zh="Robonix 具身智能开源创新激励计划" data-en="Robonix Open Innovation Incentive"></span>
+    <time datetime="2026-12-30" data-zh="2026 年 12 月 30 日开放报名（北京时间）" data-en="Opens Dec 30, 2026 (Beijing time)"></time>
+  </div>
+  <span class="mo"><span data-zh="报名说明" data-en="Details"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+</div></a>`}
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="img/robonix-logo.svg" alt="Robonix"></a>
   <nav>
@@ -77,6 +84,7 @@ const HEADER = active => `
     <a href="https://hub.robonix.ai/" class="navhub"><i data-lucide="cloud"></i><span>Robonix Hub</span><i data-lucide="arrow-up-right" class="ext"></i></a>
     <a href="/news/" class="${active==='news'?'on':''}" data-zh="新闻" data-en="News"></a>
     <a href="/papers/" class="${active==='papers'?'on':''}" data-zh="论文与报告" data-en="Papers"></a>
+    <a href="/incentive/" class="navinc${active==='incentive'?' on':''}"><i data-lucide="trophy" aria-hidden="true"></i><span data-zh="激励计划" data-en="Incentive"></span></a>
   </nav>
   <div class="right">
     <a class="iconbtn" href="https://github.com/syswonder/robonix" aria-label="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>

@@ -14,5 +14,7 @@ GitHub Pages deploys this export from main. The mainland build passes
 and supplies `public/images/police-filing.png`. Keep the legacy Next.js
 sources available for the mainland checkout patch until that step is retired.
 
-The campaign launch is pending. The public site keeps historical reports
-and news, without a registration entry or campaign landing page.
+The incentive announcement at `/incentive/` previews the proposed rules.
+Registration opens on 30 December 2026 (Beijing time). Until the public Hub
+entry is ready, the campaign links only to the information page and its
+sections. The build checks the links in `website/incentive.html`.
