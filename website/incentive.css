@@ -1,6 +1,6 @@
-/* Keep all four robots in the original campaign artwork in view. */
+/* Keep all three robots in the campaign artwork in view. */
 .incentive-hero {
-  --poster:#eaf4ff;
+  --poster:#e9edf2;
   --headline:#091e48;
   --body:#284267;
   --date:#1545b6;
@@ -17,7 +17,7 @@
   position:absolute;
   z-index:-1;
   inset:0;
-  background:url(img/feature/incentive.jpg) 40% 56% / min(146vw,2100px) auto no-repeat;
+  background:url(img/feature/incentive.jpg) 72% 62% / min(115vw,1680px) auto no-repeat;
   mask-image:linear-gradient(90deg,transparent 4%,#0002 35%,#000 57%);
 }
 html[data-theme=dark] .incentive-hero {
@@ -27,6 +27,7 @@ html[data-theme=dark] .incentive-hero {
   --date:#ffd073;
 }
 html[data-theme=dark] .incentive-hero::before {
+  filter:brightness(.86) contrast(1.04);
   mask-image:linear-gradient(90deg,transparent 12%,#0001 44%,#000 63%),
     linear-gradient(0deg,transparent,#0001 8%,#000 24%,#000 73%,#0001 94%,transparent);
   mask-composite:intersect;
@@ -89,8 +90,8 @@ html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
   .slides .incentive-hero .wrap{padding-block:84px calc(min(66vw,295px) + 42px)}
   .incentive-hero::before,html[data-theme=dark] .incentive-hero::before{
     inset:auto 0 0;height:min(71vw,355px);
-    background-size:min(218vw,1090px) auto;
-    background-position:78% 55%;
+    background-size:min(155vw,780px) auto;
+    background-position:92% 76%;
     mask-image:linear-gradient(transparent,#000 21%,#000 85%,transparent)
   }
   .slides .incentive-hero::before,html[data-theme=dark] .slides .incentive-hero::before{bottom:46px;height:min(66vw,295px)}
