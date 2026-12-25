@@ -62,12 +62,12 @@ html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
   width:34px;height:34px;border-radius:50%;background:var(--bg2);color:var(--accent);font-size:18px;font-weight:650
 }
 #apply li:not(:last-child):after{content:"";width:1px;background:var(--line);position:absolute;left:17px;top:38px;bottom:-21px}
-#rewards dl{margin:12px 0 0}
-#rewards dl div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
-#rewards dt{font-weight:600}
-#rewards dd{margin:0;font-variant-numeric:tabular-nums}
-#rewards dd:first-of-type,#rewards li b{color:var(--accent);font-weight:650}
-#rewards dd+dd{grid-column:1/-1;font-size:15px}
+:is(#rewards,#materials) dl{margin:12px 0 0}
+:is(#rewards,#materials) dl div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+:is(#rewards,#materials) dt{font-weight:600}
+:is(#rewards,#materials) dd{margin:0;font-variant-numeric:tabular-nums}
+:is(#rewards,#materials) dd:first-of-type,#rewards li b{color:var(--accent);font-weight:650}
+:is(#rewards,#materials) dd+dd{grid-column:1/-1;font-size:15px}
 #rewards ol{display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px;padding-block:16px;text-align:center;background:var(--bg2)}
 #rewards li{font-size:14px;color:var(--ink2)}
 #rewards li+li{border-left:1px solid var(--line)}
@@ -103,14 +103,14 @@ html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
   .incentive-links{gap:8px}
   #apply li{padding-left:43px}
   .incentive-guide h3{font-size:18px;margin-top:26px}
-  #rewards dl div{font-size:15px;gap:6px}
+  :is(#rewards,#materials) dl div{font-size:15px;gap:6px}
   #rewards li,#rewards li b{font-size:clamp(11px,3.3vw,15px)}
 }
 @media(max-width:375px){
   .incentive-hero .btn{padding-inline:10px;font-size:13px}
 }
 
-.incentive-countdown{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--headline) 18%,transparent);background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--headline);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.incentive-countdown{display:inline-flex;align-items:center;gap:8px;margin:10px 0 14px;padding:6px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--headline) 18%,transparent);background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--headline);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .incentive-countdown svg.lucide{width:16px;height:16px;flex-shrink:0;color:var(--date)}
 .incentive-notice{margin-top:24px;padding:16px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
 .incentive-notice p{margin:0;font-size:14px;line-height:1.65;color:var(--ink2)}
