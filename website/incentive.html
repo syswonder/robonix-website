@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><base href="/">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Robonix 具身智能开源创新激励计划将于北京时间 2026 年 12 月 30 日开放报名。提前了解活动定位、参与流程与报名材料准备清单，前往 Robonix Hub 查看倒计时入口。">
+<meta name="description" content="Robonix 具身智能开源创新激励计划：首期 12 个月，总预算上限 100 万元，个人首期现金上限 5 万元（税前）。将于北京时间 2026 年 12 月 30 日 00:00 在 Robonix Hub 开放报名。">
 <link rel="preload" as="image" href="img/feature/incentive.jpg">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
@@ -18,10 +18,10 @@
       </div>
       <div class="incentive-countdown" id="incentive-countdown" aria-live="polite"><i data-lucide="clock" aria-hidden="true"></i><span id="incentive-cd-text" data-zh="报名入口倒计时准备中…" data-en="Preparing countdown…"></span></div>
       <h1 data-zh="Robonix 具身智能<br>开源创新激励计划" data-en="Robonix Open<br>Innovation Incentive"></h1>
-      <p data-zh="选一个真实问题，用 Robonix 开发新技能、新场景应用，或接入新的机器人本体。在真机上验证成果，开放代码，让其他开发者也能复用。" data-en="Pick a real problem. Develop a skill, build an application or bring Robonix to a new robot. Test your work on hardware and share the code so others can use it."></p>
+      <p data-zh="让机器人走进千行百业。首期 12 个月总预算上限 100 万元，个人首期现金上限 5 万元（税前）。围绕真实场景开发新技能、新应用或接入新本体，真机验证并开源归仓。" data-en="Bring robots to real industries. 12-month first phase with up to 1,000,000 RMB total budget and 50,000 RMB personal cash cap (pre-tax). Build skills, applications or new robot support, verify on hardware and publish open source."></p>
       <div class="incentive-links">
-        <a class="btn" href="https://hub.robonix.ai/events/incentive"><i data-lucide="trophy" aria-hidden="true"></i><span data-zh="前往 Robonix Hub 活动页" data-en="Open on Robonix Hub"></span></a>
-        <a class="btn" href="/incentive/#materials"><i data-lucide="clipboard-list" aria-hidden="true"></i><span data-zh="材料准备清单" data-en="Materials checklist"></span></a>
+        <a class="btn" id="hub-event-btn" href="https://hub.robonix.cn/events/incentive"><i data-lucide="trophy" aria-hidden="true"></i><span data-zh="前往 Robonix Hub 活动页" data-en="Open on Robonix Hub"></span></a>
+        <a class="btn" id="hub-agreement-btn" href="https://hub.robonix.cn/events/incentive/agreement"><i data-lucide="file-text" aria-hidden="true"></i><span data-zh="开发者参与协议" data-en="Developer Agreement"></span></a>
       </div>
     </div>
   </section>
@@ -29,49 +29,58 @@
   <div class="wrap incentive-guide">
     <section id="apply">
       <h2 data-zh="如何参加" data-en="How to enter"></h2>
-      <p data-zh="报名通道将于 12 月 30 日在 Robonix Hub 正式开放。现在可以先明确选题方向，按右侧清单整理项目方案与硬件说明。" data-en="Registration opens on Dec 30 on Robonix Hub. You can pick a real-world task now and prepare your proposal and hardware details using the checklist."></p>
+      <p data-zh="报名入口将于北京时间 2026 年 12 月 30 日 00:00 在 Robonix Hub 开放。注册、报名和提交成果阶段无需上传身份证件或填写银行账户。" data-en="Registration opens Dec 30, 2026 00:00 (Beijing time) on Robonix Hub. No ID upload or bank account is required during registration or submission."></p>
       <ol>
-        <li><h3 data-zh="登录 Hub，登记项目" data-en="Register your project on Hub"></h3>
-          <p data-zh="报名开放后，前往 Robonix Hub 活动页填写项目名称、硬件平台、应用场景、实现方案与预期成果，并填写联系人信息。后续使用同一账号提交成果。" data-en="When registration opens, sign in to Robonix Hub and submit your project name, hardware platform, scenario, technical approach, expected outcome and contact details. Use the same account for delivery."></p></li>
-        <li><h3 data-zh="查看初审结果" data-en="Check the initial review"></h3>
-          <p data-zh="提交前请核对项目资料。提交后，在 Hub 的「我的项目」页面随时查看初审进度与审核反馈。" data-en="Review your proposal before submitting. Track review status and feedback under My Projects on Hub."></p></li>
-        <li><h3 data-zh="真机验证，私密提交" data-en="Test on hardware and submit privately"></h3>
-          <p data-zh="初审通过后，在真实机器人上演示任务，整理源码与配置、技术方案、真机演示视频和复现说明，通过 Hub 私密提交成果概述与材料包供评审查看。" data-en="After approval, demonstrate the task on real hardware and privately submit your summary, source repository, configuration, demo video and reproduction steps on Hub."></p></li>
-        <li><h3 data-zh="开源归仓，完成验收" data-en="Publish your code for verification"></h3>
-          <p data-zh="私密提交不会自动公开代码。通过初审与成果评估后，按正式规则公开完整源码、归入指定仓库并完成复现验收。" data-en="Private submissions do not publish your code automatically. Follow the published guidelines to open-source the code in the designated repository and pass reproducibility verification."></p></li>
+        <li><h3 data-zh="登录 Hub，阅读协议并登记项目" data-en="Sign in, review the agreement and register"></h3>
+          <p data-zh="报名开放后，登录 Robonix Hub 填写项目名称、硬件平台、真实场景、项目方案、预期成果与联系方式，阅读并勾选同意《开发者参与协议》后提交报名，后续使用同一账号提交成果。" data-en="Sign in to Robonix Hub, submit your project details and contact info, read and accept the Developer Participation Agreement, and use the same account for delivery."></p></li>
+        <li><h3 data-zh="项目对接与开发验证" data-en="Project alignment &amp; hardware verification"></h3>
+          <p data-zh="可在仿真环境先调试原型；申报成果积分须在真实机器人上完成验证，整理完整源码、整机配置、环境依赖、运行日志、演示及复现说明（仅凭仿真或录像不能通过验收）。" data-en="You may prototype in simulation first; points verification requires real-robot demonstration, complete source code, robot config, dependencies, logs and reproduction instructions (simulation or video alone cannot pass)."></p></li>
+        <li><h3 data-zh="开源归仓与提交验收" data-en="Open-source release &amp; verification"></h3>
+          <p data-zh="自主新增代码须采用 MulanPSL-2.0（优先）、Apache-2.0 或 MIT 许可证，归入指定仓库并在红山开源社区等平台开源发布；完成五项成果确认后在 Hub 提交验收。" data-en="Publish newly authored code under MulanPSL-2.0 (preferred), Apache-2.0 or MIT to the designated repository, complete the five delivery declarations and submit on Hub for verification."></p></li>
+        <li><h3 data-zh="积分核定、申领现金与年度评选" data-en="Points, cash redemption &amp; annual award"></h3>
+          <p data-zh="通过技术验收后按实际新增贡献核定积分，在当期额度与个人上限内预留资金。可兑现积分满 1,000 分即可按月全额申领（每 1,000 分对应 1,000 元税前）。" data-en="Verified contributions earn points and reserve payout budget within phase and personal caps. Once redeemable points reach 1,000, claim in full monthly (1,000 points = 1,000 RMB pre-tax)."></p></li>
       </ol>
+
+      <h3 data-zh="组织单位" data-en="Organizers"></h3>
+      <dl>
+        <div><dt data-zh="主办方" data-en="Hosts"></dt>
+          <dd data-zh="全球计算联盟泛在计算专业委员会 · 红山开源社区" data-en="GCC Ubiquitous Computing Committee · Hongshan Open Source Community"></dd></div>
+        <div><dt data-zh="协办方" data-en="Co-organizers"></dt>
+          <dd data-zh="浙江省北大信息技术高等研究院 · 北京大学具身智能系统研究中心" data-en="Peking University Institute of Information Technology (Zhejiang) · PKU Embodied AI Systems Research Center"></dd></div>
+        <div><dt data-zh="承办方" data-en="Operators"></dt>
+          <dd data-zh="杭州希秀泛在计算技术有限公司 · 矽望社区" data-en="Hangzhou Xixiu Ubiquitous Computing Technology Co., Ltd. · Syswonder Community"></dd></div>
+      </dl>
     </section>
 
     <section id="materials">
-      <h2 data-zh="活动方向与材料清单" data-en="Tracks &amp; Materials Checklist"></h2>
-      <p data-zh="鼓励开发者围绕真实硬件与实际任务开展创新，以下两类方向均可申报，提前备齐资料可在 12 月 30 日开放后快速完成登记。" data-en="Both tracks below are welcome. Preparing these details in advance lets you register smoothly once Hub opens on Dec 30."></p>
-      <h3 data-zh="参与方向" data-en="Eligible tracks"></h3>
+      <h2 data-zh="积分与激励规则" data-en="Points &amp; Incentives"></h2>
+      <p data-zh="不设置固定命题，也不限定机器人形态。各档分值均为上限，按实际新增贡献核定。" data-en="No fixed prompts or robot form-factor limits. All point tiers are caps assessed by actual new contribution."></p>
+      <h3 data-zh="积分认定体系" data-en="Point tiers"></h3>
       <dl>
-        <div><dt data-zh="技能与场景应用" data-en="Skills &amp; real-world applications"></dt>
-          <dd data-zh="真机验证" data-en="Hardware-verified"></dd>
-          <dd data-zh="基于 Robonix 开发可独立调用的新技能、拓展已有应用，或落地完整的真实场景任务。" data-en="Build a standalone Robonix skill, extend an existing workflow, or deliver a complete real-world application."></dd></div>
-        <div><dt data-zh="新增机器人本体适配" data-en="New robot platform support"></dt>
-          <dd data-zh="真机验证" data-en="Hardware-verified"></dd>
-          <dd data-zh="将新品牌、新类型、新架构或新型号的机器人本体接入 Robonix，封装标准原语与控制能力并在真机上完成验证。" data-en="Bring a new robot brand, type, architecture or model to Robonix with standard primitives, controls and hardware verification."></dd></div>
+        <div><dt data-zh="有效成果积分（标杆创新 / 新场景 / 新技能）" data-en="Verified outcomes (Flagship / Scenario / Skill)"></dt>
+          <dd data-zh="最高 8,000 分/项" data-en="Up to 8,000 pts"></dd>
+          <dd data-zh="标杆创新成果最高 8,000 分；新场景应用最高 3,000 分；新技能或有效拓展最高 1,000 分。" data-en="Flagship innovation up to 8,000 pts; new scenario application up to 3,000 pts; new skill or meaningful extension up to 1,000 pts."></dd></div>
+        <div><dt data-zh="新增本体贡献积分" data-en="New robot platform support"></dt>
+          <dd data-zh="最高 3,000 分/款" data-en="Up to 3,000 pts"></dd>
+          <dd data-zh="全新品牌 / 新类型 / 新技术架构最高 3,000 分；同品牌同类型新型号最高 1,500 分；仅参数变化原则上不单独计分。" data-en="New brand/type/architecture up to 3,000 pts; new model of existing brand/type up to 1,500 pts; parameter-only changes are not scored separately."></dd></div>
+        <div><dt data-zh="社区月度精选积分" data-en="Monthly community picks"></dt>
+          <dd data-zh="每月 5 项" data-en="Top 5 monthly"></dd>
+          <dd data-zh="每月从 Hub 公开成果评选前 5 名，分别奖励 +1,000 / +500 / +300 / +200 / +100 分（优先考虑有独立复现与持续维护记录的成果）。" data-en="Top 5 public Hub outcomes each month earn +1,000 / +500 / +300 / +200 / +100 pts (prioritizing independently reproduced and actively maintained work)."></dd></div>
       </dl>
-      <h3 data-zh="报名材料提前准备清单" data-en="What to prepare before Dec 30"></h3>
+
+      <h3 data-zh="现金激励与年度特别奖励" data-en="Cash &amp; Annual Excellence Award"></h3>
       <dl>
-        <div><dt data-zh="项目名称与硬件平台" data-en="Project title &amp; hardware platform"></dt>
-          <dd data-zh="必填" data-en="Required"></dd>
-          <dd data-zh="写清计划使用的底盘、机械臂、灵巧手/夹爪、相机、雷达或仿真与真机型号。" data-en="List the chassis, arm, hand/gripper, cameras, LiDAR or other hardware models you will use."></dd></div>
-        <div><dt data-zh="真实场景与任务目标" data-en="Scenario &amp; task goal"></dt>
-          <dd data-zh="必填" data-en="Required"></dd>
-          <dd data-zh="说明要解决的具体物理场景问题、任务边界与成功标准。" data-en="Describe the concrete physical task, environment and what success looks like."></dd></div>
-        <div><dt data-zh="项目方案与预期成果" data-en="Technical approach &amp; expected outcome"></dt>
-          <dd data-zh="必填" data-en="Required"></dd>
-          <dd data-zh="说明拟调用的 Robonix 能力、需新开发的原语/服务/技能包、关键难点、预期交付物与时间计划。" data-en="Outline which Robonix capabilities you reuse, what new packages you will build, key challenges and expected deliverables."></dd></div>
-        <div><dt data-zh="联系人与可选方案附件" data-en="Contact info &amp; optional attachments"></dt>
-          <dd data-zh="附件 ≤ 20 MB" data-en="Files ≤ 20 MB"></dd>
-          <dd data-zh="需提供联系人姓名、手机、微信号（所属机构选填）；可附带 PDF / Markdown / PPT / 图片 / ZIP 补充方案材料。" data-en="Contact name, phone and WeChat ID (organization optional); optional PDF, Markdown, slides, images or ZIP up to 20 MB each."></dd></div>
+        <div><dt data-zh="积分现金激励" data-en="Cash redemption"></dt>
+          <dd data-zh="1,000 分 = 1,000 元" data-en="1,000 pts = 1,000 RMB"></dd>
+          <dd data-zh="首期总预算上限 100 万元，同一自然人首期现金累计上限 50,000 元（税前），满 1,000 可兑现积分按月全额申领，依法代扣代缴个税后发放。" data-en="Up to 1,000,000 RMB phase budget; 50,000 RMB pre-tax personal cap. Redeemable monthly once balance reaches 1,000 points, paid after statutory tax withholding."></dd></div>
+        <div><dt data-zh="年度具身创新卓越奖" data-en="Annual Embodied Innovation Excellence Award"></dt>
+          <dd data-zh="本体 3 年免费使用" data-en="3-year robot loan"></dd>
+          <dd data-zh="首期累计有效贡献积分第 1 名、达到 15,000 分且至少完成 1 项有效开源成果（含独立计分的新增本体适配），可免费使用价值不低于 50,000 元的机器人本体 3 年。" data-en="Rank #1 in phase-1 verified points (at least 15,000 pts and 1 verified open-source outcome) receives 3-year free R&amp;D use of a robot valued at ≥ 50,000 RMB."></dd></div>
       </dl>
+
       <div class="incentive-notice">
-        <p data-zh="正式活动章程、参赛协议、评审标准及具体激励细则将于 2026 年 12 月 30 日随报名入口同步正式公布，一切以届时正式发布的规则文件为准。" data-en="The official charter, participant agreement, judging criteria and reward rules will be published alongside registration opening on Dec 30, 2026."></p>
-        <a class="btn" href="https://hub.robonix.ai/events/incentive"><i data-lucide="arrow-right" aria-hidden="true"></i><span data-zh="前往 Robonix Hub 查看活动倒计时" data-en="Go to Robonix Hub countdown"></span></a>
+        <p data-zh="报名及成果提交须遵守《开发者参与协议》与 Hub 公布的活动细则、当期额度及公示安排。公示涉及个人信息须取得本人单独同意，未获同意则按项目编号匿名公示。" data-en="Participation is governed by the Developer Participation Agreement and rules published on Hub. Public display of personal identity requires separate consent; otherwise projects are listed anonymously by ID."></p>
+        <a class="btn" id="hub-cta-btn" href="https://hub.robonix.cn/events/incentive"><i data-lucide="arrow-right" aria-hidden="true"></i><span data-zh="前往 Robonix Hub 查看完整规则与倒计时" data-en="View full rules &amp; countdown on Hub"></span></a>
       </div>
     </section>
   </div>
@@ -82,6 +91,15 @@
 <script>
 mountChrome("incentive");
 (() => {
+  const isAi = location.hostname.endsWith("robonix.ai");
+  const hubBase = isAi ? "https://hub.robonix.ai" : "https://hub.robonix.cn";
+  const evBtn = document.getElementById("hub-event-btn");
+  const agBtn = document.getElementById("hub-agreement-btn");
+  const ctaBtn = document.getElementById("hub-cta-btn");
+  if (evBtn) evBtn.href = `${hubBase}/events/incentive`;
+  if (agBtn) agBtn.href = `${hubBase}/events/incentive/agreement`;
+  if (ctaBtn) ctaBtn.href = `${hubBase}/events/incentive`;
+
   const target = Date.parse("2026-12-30T00:00:00+08:00");
   const el = document.getElementById("incentive-cd-text");
   if (!el) return;
