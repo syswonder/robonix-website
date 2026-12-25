@@ -22,9 +22,9 @@ for (const name of readdirSync(source)) {
   if (!/\.(html|js|css)$/.test(name)) continue;
   const path = join(site,name);
   let text = readFileSync(path,'utf8');
-  // The announcement is public. Keep registration closed until the Hub launch.
-  if (name === 'incentive.html' && /<form\b|<a\s[^>]*href=["'](?!\/incentive\/#)/i.test(text)) {
-    throw Error('The incentive preview may link only to its own sections');
+  // The announcement is public. Keep registration forms closed here; allow section links and the Hub event page.
+  if (name === 'incentive.html' && /<form\b|<a\s[^>]*href=["'](?!\/incentive\/#|https:\/\/hub\.robonix\.(?:ai|cn)\/events\/incentive\b)/i.test(text)) {
+    throw Error('The incentive page may link only to its own sections or the Hub event page');
   }
   if (name.endsWith('.html')) {
     text = text.replace('<div id="top"></div>', () => skeleton(name));

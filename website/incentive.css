@@ -109,3 +109,12 @@ html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
 @media(max-width:375px){
   .incentive-hero .btn{padding-inline:10px;font-size:13px}
 }
+
+.incentive-countdown{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--headline) 18%,transparent);background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--headline);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.incentive-countdown svg.lucide{width:16px;height:16px;flex-shrink:0;color:var(--date)}
+.incentive-notice{margin-top:24px;padding:16px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
+.incentive-notice p{margin:0;font-size:14px;line-height:1.65;color:var(--ink2)}
+.incentive-notice .btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#1648b9;color:#fff;font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
+.incentive-notice .btn:hover{background:#0d327e}
+html[data-theme=dark] .incentive-notice .btn{background:#ffd073;color:#241808}
+html[data-theme=dark] .incentive-notice .btn:hover{background:#ffe1a3}
