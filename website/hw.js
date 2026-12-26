@@ -328,7 +328,7 @@ const HWD={
     {
       "id": "robonix.robot.syswonder.gta_bot",
       "mf": {
-        "zh": "矽望社区",
+        "zh": "矽望泛在操作系统开源社区",
         "en": "Syswonder"
       },
       "name": {
@@ -346,7 +346,7 @@ const HWD={
     {
       "id": "robonix.robot.syswonder.minecraft_bot",
       "mf": {
-        "zh": "矽望社区",
+        "zh": "矽望泛在操作系统开源社区",
         "en": "Syswonder"
       },
       "name": {
