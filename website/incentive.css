@@ -63,7 +63,12 @@ html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
 }
 #apply li:not(:last-child):after{content:"";width:1px;background:var(--line);position:absolute;left:17px;top:38px;bottom:-21px}
 :is(#rewards,#materials) dl{margin:12px 0 0}
-:is(#rewards,#materials) dl div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.incentive-guide,.incentive-guide section,.incentive-guide dl,.incentive-guide dl div{min-width:0;max-width:100%}
+#apply dl{margin:12px 0 0}
+#apply dl div{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+#apply dt{font-weight:600;font-size:14px;color:var(--ink)}
+#apply dd{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+:is(#rewards,#materials) dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
 :is(#rewards,#materials) dt{font-weight:600}
 :is(#rewards,#materials) dd{margin:0;font-variant-numeric:tabular-nums}
 :is(#rewards,#materials) dd:first-of-type,#rewards li b{color:var(--accent);font-weight:650}
@@ -100,10 +105,11 @@ html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
   .incentive-hero p{font-size:15px;max-width:none;margin-bottom:18px}
   .incentive-date{font-size:clamp(13px,3.6vw,16px);gap:6px}
   .incentive-hero .btn{font-size:14px;padding:10px 14px;gap:6px}
-  .incentive-links{gap:8px}
+  .incentive-links{gap:8px;flex-wrap:wrap}
   #apply li{padding-left:43px}
   .incentive-guide h3{font-size:18px;margin-top:26px}
-  :is(#rewards,#materials) dl div{font-size:15px;gap:6px}
+  :is(#rewards,#materials) dl div{grid-template-columns:minmax(0,1fr);font-size:15px;gap:4px}
+  :is(#rewards,#materials) dd:first-of-type{font-size:14px}
   #rewards li,#rewards li b{font-size:clamp(11px,3.3vw,15px)}
 }
 @media(max-width:375px){

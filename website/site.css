@@ -951,7 +951,7 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
 
 .story-media{display:flex;align-items:center;justify-content:center;gap:3%;min-width:0}
 .story-media img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 20px 56px #01092366}
-.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);padding-block:28px;border-bottom:1px solid var(--line)}
+.shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:28px;border-bottom:1px solid var(--line)}
 .shortcuts a{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);font-weight:500}
 .shortcuts a+a{border-left:1px solid var(--line)}
 .shortcuts svg{width:20px;color:#6285ef}
@@ -960,8 +960,9 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
 @media(max-width:760px){
   .story-media img{max-width:100%;box-shadow:none}
   .feature:not(.journal) .story-media img{height:min(49vw,190px);object-fit:cover;object-position:50% 65%}
-  .shortcuts{padding:16px 8px}
-  .shortcuts a{flex-direction:column;font-size:12px;gap:6px}
+  .shortcuts{grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 4px}
+  .shortcuts a{flex-direction:column;font-size:11px;gap:5px;text-align:center;padding:0 2px;white-space:nowrap}
+  .shortcuts svg{width:18px;height:18px}
   #why{padding-top:32px}
 }
 
