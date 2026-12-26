@@ -7,7 +7,7 @@
 <script src="theme.js?v=20261219-24"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261226-1">
 <link rel="stylesheet" href="incentive.css?v=20261226-4">
-<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-5"></head>
+<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-6"></head>
 <body class="home">
 <div id="top"></div>
 
@@ -272,33 +272,63 @@
     </a>
   </div>
 
-  <div class="dsh-stage">
+  <div class="dsh-stage" data-view="sim">
     <div class="dsh-head">
       <div class="dsh-head-copy">
         <div class="dsh-kicker">
           <img src="logos/agents/dsh.png" alt="DeepSeek Harness" width="22" height="22">
           <span data-zh="DeepSeek Harness · Robonix 插件" data-en="DeepSeek Harness · Robonix Plugin"></span>
         </div>
-        <h3 data-zh="开发、真机排障、仿真验证，尽在一个侧栏。" data-en="Build, inspect live robots, and simulate — in one sidebar."></h3>
+        <h3 data-zh="内置 EmbodiedOSWorld GPU 仿真，可视化开发直通真机。" data-en="Built-in EmbodiedOSWorld GPU simulation — visual dev to real hardware."></h3>
       </div>
-      <p class="dsh-head-desc" data-zh="告别在终端、日志和文档间反复切换。选中技能或服务即可一键校验、编译、单测并热接入运行中的真机，实时查看 Atlas 在线节点与 Scribe 结构化日志。" data-en="Stay in your flow without jumping across terminals and hosts. Validate, build, test, and hot-attach skills to a running robot while inspecting live Atlas providers and Scribe logs."></p>
+      <p class="dsh-head-desc" data-zh="基于 Google Filament 的 GPU 实时物理渲染，默认提供 EmbodiedOSWorld 仿真场景与基础仿真原语服务；在同一侧栏内完成 Skill 可视化调试、整机启动与真机 Atlas 在线排障。" data-en="Real-time GPU rendering powered by Google Filament with ready-to-use EmbodiedOSWorld scenes and default simulation primitives &amp; services — debug skills visually, boot stacks, and inspect live hardware via Atlas in one sidebar."></p>
     </div>
+
+    <div class="dsh-tabs" role="tablist" aria-label="DeepSeek Harness Views">
+      <button type="button" class="dsh-tab" role="tab" aria-selected="true" data-dsh-tab="sim">
+        <i data-lucide="box" aria-hidden="true"></i>
+        <span data-zh="EmbodiedOSWorld 仿真与可视化开发" data-en="EmbodiedOSWorld Sim &amp; Visual Dev"></span>
+      </button>
+      <button type="button" class="dsh-tab" role="tab" aria-selected="false" data-dsh-tab="robot">
+        <i data-lucide="activity" aria-hidden="true"></i>
+        <span data-zh="真机在线诊断与热接入" data-en="Live Robot &amp; Atlas Diagnostics"></span>
+      </button>
+    </div>
+
     <figure class="dsh-figure">
       <div class="dsh-frame">
-        <img class="dsh-shot" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-zh-light.webp" alt="DeepSeek Harness Robonix 插件浅色界面" width="1800" height="1252">
-        <img class="dsh-shot" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-zh-dark.webp" alt="DeepSeek Harness Robonix 插件深色界面" width="1800" height="1252">
-        <img class="dsh-shot" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-en-light.webp" alt="DeepSeek Harness Robonix Plugin Light UI" width="1800" height="1252">
-        <img class="dsh-shot" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-en-dark.webp" alt="DeepSeek Harness Robonix Plugin Dark UI" width="1800" height="1252">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-sim-zh-light.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU 仿真与开发浅色界面" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-sim-zh-dark.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU 仿真与开发深色界面" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-sim-en-light.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU Simulation Light UI" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-sim-en-dark.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU Simulation Dark UI" width="2040" height="1312">
+
+        <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-zh-light.webp" alt="DeepSeek Harness 真机 Atlas 调试浅色界面" width="1800" height="1256">
+        <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-zh-dark.webp" alt="DeepSeek Harness 真机 Atlas 调试深色界面" width="1800" height="1256">
+        <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-en-light.webp" alt="DeepSeek Harness Live Robot Atlas Light UI" width="1800" height="1256">
+        <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-en-dark.webp" alt="DeepSeek Harness Live Robot Atlas Dark UI" width="1800" height="1256">
       </div>
-      <figcaption class="dsh-caption" data-zh="左：功能包工作台与整机部署（rbnx boot） · 右：直连真机 Atlas 在线节点与 MCP 工具诊断" data-en="Left: Package workbench &amp; stack deployment (rbnx boot) · Right: Live robot Atlas providers &amp; MCP tool diagnostics"></figcaption>
+      <figcaption class="dsh-caption" data-dsh-cap="sim" data-zh="左：EmbodiedOSWorld（Google Filament GPU 实时渲染）+ 2D 导航地图与位姿控制 · 右：功能包与 Skill 可视化开发工作台" data-en="Left: EmbodiedOSWorld (Google Filament GPU rendering) + 2D nav map &amp; pose controls · Right: Visual skill &amp; package workbench"></figcaption>
+      <figcaption class="dsh-caption" data-dsh-cap="robot" data-zh="左：功能包校验 / 构建 / 单测与整机部署（rbnx boot） · 右：直连真机 Atlas 在线节点与 MCP 工具诊断" data-en="Left: Package validate / build / test &amp; stack deployment (rbnx boot) · Right: Live robot Atlas providers &amp; MCP tool diagnostics"></figcaption>
     </figure>
   </div>
+  <script>
+  (() => {
+    const stage = document.querySelector(".dsh-stage");
+    if (!stage) return;
+    stage.querySelectorAll(".dsh-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stage.dataset.view = btn.dataset.dshTab;
+        stage.querySelectorAll(".dsh-tab").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      });
+    });
+  })();
+  </script>
 
   <div class="dev-highlights">
     <div class="dev-hl">
-      <span class="dev-hl-ico"><i data-lucide="layout-dashboard" aria-hidden="true"></i></span>
-      <h3 data-zh="可视化真机工作台" data-en="Visual Robot Workbench"></h3>
-      <p data-zh="为 DeepSeek Harness 打造的 Robonix 插件内置开发、真机与仿真视图，零繁琐配置，多台机器人一键切换。" data-en="The Robonix plugin for DeepSeek Harness unifies package builds, live robot inspection, and simulation in one sidebar."></p>
+      <span class="dev-hl-ico"><i data-lucide="box" aria-hidden="true"></i></span>
+      <h3 data-zh="EmbodiedOSWorld · Filament GPU 仿真" data-en="EmbodiedOSWorld · Filament GPU Sim"></h3>
+      <p data-zh="内置 Google Filament GPU 实时渲染环境、2D 导航地图与基础仿真原语服务，开箱即用可视化 Skill 开发。" data-en="Built-in Google Filament GPU rendering, 2D nav map, and default simulation primitives &amp; services for visual skill development."></p>
     </div>
     <div class="dev-hl">
       <span class="dev-hl-ico"><i data-lucide="plug" aria-hidden="true"></i></span>
@@ -308,7 +338,7 @@
     <div class="dev-hl">
       <span class="dev-hl-ico"><i data-lucide="cpu" aria-hidden="true"></i></span>
       <h3 data-zh="从仿真直达真实硬件" data-en="From Simulation to Hardware"></h3>
-      <p data-zh="同一套开发与排障体验覆盖仿真与真机，本地新写的技能可直接热接入运行中的机器人验证。" data-en="Develop and debug with one consistent workflow across simulators and physical robots, hot-attaching new skills live."></p>
+      <p data-zh="同一套工作台覆盖仿真与真机，本地新写的技能可直接通过 Atlas 热接入运行中的机器人验证。" data-en="One consistent workflow across simulation and physical robots — hot-attach newly written skills directly to live hardware via Atlas."></p>
     </div>
   </div>
 
