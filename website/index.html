@@ -7,7 +7,7 @@
 <script src="theme.js?v=20261219-24"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261221-2">
 <link rel="stylesheet" href="incentive.css?v=20261221-2">
-<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"></head>
+<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-1"></head>
 <body class="home">
 <div id="top"></div>
 
@@ -60,6 +60,7 @@
 <div class="wrap shortcuts">
 <a href="#demo"><i data-lucide="circle-play"></i><span data-zh="演示视频" data-en="Demos"></span></a>
 <a href="#hardware"><i data-lucide="cpu"></i><span data-zh="支持的硬件" data-en="Hardware"></span></a>
+<a href="#devtools"><i data-lucide="terminal"></i><span data-zh="开发者生态" data-en="Dev Ecosystem"></span></a>
 <a href="https://book.robonix.ai/"><i data-lucide="book-open"></i><span data-zh="开发文档" data-en="Docs"></span></a>
 <a href="https://hub.robonix.ai/"><i data-lucide="cloud"></i><span data-zh="Robonix Hub" data-en="Robonix Hub"></span></a>
 </div>
@@ -227,15 +228,124 @@
   <div id="hwx"></div>
 </div></section>
 
-<section class="s alt" id="vendors"><div class="wrap">
+<section class="s alt" id="devtools"><div class="wrap">
+  <div class="sh"><div>
+    <h2 data-zh="开发者生态：把真机调试接入你每天用的 AI 工具" data-en="Developer Ecosystem: Build &amp; debug real robots from your daily AI agents"></h2>
+    <p data-zh="无需在多台终端与零散脚本间反复切换。通过官方 DeepSeek Harness IDE 插件、通用 MCP 工具链与统一 CLI，将技能开发、Atlas 在线排障、Scribe 日志与真机热接入直接融入主流 AI 编程工作流。" data-en="Stop juggling terminals and ad-hoc SSH scripts. Bring skill authoring, live Atlas diagnostics, Scribe logs, and real-robot hot-attach straight into DeepSeek Harness and the AI coding agents you already use every day."></p>
+  </div></div>
+
+  <div class="dev-grid">
+    <article class="dev-card">
+      <span class="dev-tag"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span data-zh="官方首个 IDE 级开发环境 · DSH" data-en="Official IDE Workbench · DSH"></span></span>
+      <h3 data-zh="DeepSeek Harness (DSH) 官方插件" data-en="DeepSeek Harness Official Plugin"></h3>
+      <p class="dev-lead" data-zh="为 Robonix 1.2 与开源创新激励计划打造的侧栏可视化工作台，同时覆盖真机机器人与仿真环境，一键自动探测环境并切换多套目标配置集。" data-en="A visual sidebar workbench built for Robonix 1.2 and real-robot development — auto-probe your host, switch saved target profiles, and debug without juggling terminals."></p>
+      <ul class="dev-list">
+        <li><i data-lucide="check" aria-hidden="true"></i><span><b data-zh="功能包工作台" data-en="Package Workbench"></b><span data-zh="：按 skills / services / primitives 分组一键完成校验、代码生成、构建与 pytest / unittest 自动化测试。" data-en=": grouped skills / services / primitives lifecycle with one-click validate, codegen, build, and pytest / unittest runs."></span></span></li>
+        <li><i data-lucide="check" aria-hidden="true"></i><span><b data-zh="真机 / 仿真 Atlas 实时调试" data-en="Live Atlas &amp; Scribe Inspector"></b><span data-zh="：直连任意机器人 IP（:50051），查看在线节点状态、CAPABILITY.md、Pilot 可见 MCP 工具、活跃通道与 Scribe 结构化日志。" data-en=": point at any physical robot or simulator (:50051) to inspect live providers, CAPABILITY.md, Pilot MCP tools, channels, and filtered Scribe logs."></span></span></li>
+        <li><i data-lucide="check" aria-hidden="true"></i><span><b data-zh="单包热接入真机" data-en="Hot-Attach to Live Robots"></b><span data-zh="：通过 ROBONIX_ATLAS 将本地新写的技能直接挂载到运行中的真机验证，无需重启整机。" data-en=": start a newly written skill directly against a running robot's Atlas (ROBONIX_ATLAS) without rebooting the hardware."></span></span></li>
+        <li><i data-lucide="check" aria-hidden="true"></i><span><b data-zh="多目标配置集 + 写权限门控" data-en="Multi-Profile + Read-Only Default"></b><span data-zh="：实验室真机、Jetson Orin 与仿真主机一键切换；只读诊断默认放行，构建与下发任务须显式授权。" data-en=": switch between lab hardware, Jetson Orin, and local sim in one click; diagnostics stay safely read-only until writes are enabled."></span></span></li>
+      </ul>
+      <div class="dev-actions">
+        <a class="btn dark" href="https://github.com/syswonder/dsh-robonix-plugin"><span data-zh="获取 DSH 插件" data-en="Get DSH Plugin"></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn line" href="https://book.robonix.ai/getting-started/ai-agent-ide"><span data-zh="查看使用文档" data-en="Read IDE Guide"></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+
+    <article class="dev-card">
+      <span class="dev-tag"><i data-lucide="plug" aria-hidden="true"></i><span data-zh="MCP + Agent Skills · 通用工具链" data-en="Universal MCP + Agent Skills"></span></span>
+      <h3 data-zh="一行命令对接你每天在用的 AI Agent" data-en="Connect your daily AI coding agent in one command"></h3>
+      <p class="dev-lead" data-zh="独立开源的 robonix-agent-kit 提供零依赖 stdio MCP Server 与标准 robonix-dev Skill，让主流 AI 编程助手原生具备真机排查、契约核验与技能构建能力。" data-en="The standalone robonix-agent-kit ships a zero-dependency stdio MCP server and standard robonix-dev skill so your everyday coding agent can natively inspect robots, verify contracts, and build skills."></p>
+      <div class="agent-tabs" role="tablist" aria-label="AI Coding Agents" id="agent-tabs">
+        <button type="button" role="tab" class="on" data-agent="codex" aria-selected="true">Codex</button>
+        <button type="button" role="tab" data-agent="claude" aria-selected="false">Claude Code</button>
+        <button type="button" role="tab" data-agent="antigravity" aria-selected="false">Antigravity</button>
+        <button type="button" role="tab" data-agent="qoder" aria-selected="false">Qoder</button>
+        <button type="button" role="tab" data-agent="trae" aria-selected="false">Trae</button>
+        <button type="button" role="tab" data-agent="cursor" aria-selected="false">Cursor</button>
+      </div>
+      <div class="dev-term">
+        <div class="dev-term-bar">
+          <span class="dev-term-path" id="agent-path">~/.codex/config.toml · ~/.agents/skills/robonix-dev/SKILL.md</span>
+          <button type="button" class="dev-copy" id="agent-copy"><i data-lucide="copy" aria-hidden="true"></i><span data-zh="复制" data-en="Copy"></span></button>
+        </div>
+        <pre id="agent-cmd">git clone https://github.com/syswonder/robonix-agent-kit.git
+cd robonix-agent-kit
+node bin/robonix-agent.js setup codex \
+  --mode ssh --host &lt;robot-host&gt; \
+  --project ~/robonix --atlas &lt;robot-ip&gt;:50051</pre>
+        <div class="dev-term-foot" data-zh="支持 Local / SSH / WSL2 · 零 Shell 拼接 · 与 DSH 插件共享目标配置" data-en="Local / SSH / WSL2 · Zero shell interpolation · Shares target config with DSH"></div>
+      </div>
+      <div class="dev-actions">
+        <a class="btn dark" href="https://github.com/syswonder/robonix-agent-kit"><span data-zh="查看 robonix-agent-kit" data-en="Explore robonix-agent-kit"></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn line" href="https://github.com/syswonder/robonix/blob/dev/.agents/skills/robonix-dev/SKILL.md"><span data-zh="查看内置 SKILL.md" data-en="View Built-in SKILL.md"></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="dev-pillars">
+    <a class="dev-pillar" href="https://book.robonix.ai/components/rbnx">
+      <div class="dev-pillar-top"><span class="dev-pillar-ico"><i data-lucide="terminal" aria-hidden="true"></i></span><i class="dev-pillar-go" data-lucide="arrow-up-right" aria-hidden="true"></i></div>
+      <h4 data-zh="rbnx 统一命令行与自检" data-en="rbnx CLI &amp; Host Doctor"></h4>
+      <p data-zh="内置 rbnx doctor、rbnx pull-images 与 rbnx inspect，支持国内与 GHCR 多镜像源自动回退，覆盖 x86 与 Jetson ARM64。" data-en="Built-in rbnx doctor, pull-images, and inspect with multi-mirror fallback across x86_64 and Jetson ARM64."></p>
+    </a>
+    <a class="dev-pillar" href="https://hub.robonix.ai/">
+      <div class="dev-pillar-top"><span class="dev-pillar-ico"><i data-lucide="boxes" aria-hidden="true"></i></span><i class="dev-pillar-go" data-lucide="arrow-up-right" aria-hidden="true"></i></div>
+      <h4 data-zh="Robonix Hub 资产与包广场" data-en="Robonix Hub &amp; Asset Store"></h4>
+      <p data-zh="一站浏览 35+ 本体部署、原语/服务/技能包与模型权重，提供兼容矩阵、SHA-256 校验与一键下载。" data-en="Browse 35+ robot deployments, primitives, services, skills, and model weights with compatibility checks and direct downloads."></p>
+    </a>
+    <a class="dev-pillar" href="https://book.robonix.ai/getting-started/client">
+      <div class="dev-pillar-top"><span class="dev-pillar-ico"><i data-lucide="monitor-smartphone" aria-hidden="true"></i></span><i class="dev-pillar-go" data-lucide="arrow-up-right" aria-hidden="true"></i></div>
+      <h4 data-zh="Robonix Client 多端控制台" data-en="Robonix Client Console"></h4>
+      <p data-zh="Web 与 Android 客户端实时联动感知画面、RTDL 执行树、系统健康监控、语音交互与 Markdown 富文本输出。" data-en="Web &amp; Android console for live perception feeds, RTDL execution forest, vitals, voice, and rich Markdown streaming."></p>
+    </a>
+    <a class="dev-pillar" href="/incentive/">
+      <div class="dev-pillar-top"><span class="dev-pillar-ico"><i data-lucide="trophy" aria-hidden="true"></i></span><i class="dev-pillar-go" data-lucide="arrow-up-right" aria-hidden="true"></i></div>
+      <h4 data-zh="开源创新激励计划" data-en="Open Innovation Incentive"></h4>
+      <p data-zh="用 Robonix 开发新技能、探索新场景或接入新本体，在真机验证并开源分享成果，与社区共建具身生态。" data-en="Build a new skill, scenario, or robot integration with Robonix, validate it on real hardware, and share with the community."></p>
+    </a>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  const tabs=document.getElementById("agent-tabs"),cmd=document.getElementById("agent-cmd"),path=document.getElementById("agent-path"),copyBtn=document.getElementById("agent-copy");
+  if(!tabs||!cmd||!path)return;
+  const meta={
+    codex:"~/.codex/config.toml · ~/.agents/skills/robonix-dev/SKILL.md",
+    claude:".mcp.json · ~/.claude/skills/robonix-dev/SKILL.md",
+    antigravity:"~/.gemini/antigravity/mcp_config.json · ~/.agents/skills/robonix-dev/SKILL.md",
+    qoder:".qoder/mcp.json · .qoder/rules/robonix.md",
+    trae:".trae/mcp.json · .trae/rules/robonix.md",
+    cursor:".cursor/mcp.json · .cursor/rules/robonix.mdc"
+  };
+  function select(agent){
+    tabs.querySelectorAll("button").forEach(b=>{
+      const on=b.dataset.agent===agent;
+      b.classList.toggle("on",on);
+      b.setAttribute("aria-selected",String(on));
+    });
+    path.textContent=meta[agent]||"";
+    cmd.textContent="git clone https://github.com/syswonder/robonix-agent-kit.git\ncd robonix-agent-kit\nnode bin/robonix-agent.js setup "+agent+" \\\n  --mode ssh --host <robot-host> \\\n  --project ~/robonix --atlas <robot-ip>:50051";
+  }
+  tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-agent]");if(b)select(b.dataset.agent);});
+  if(copyBtn)copyBtn.addEventListener("click",async()=>{
+    try{
+      await navigator.clipboard.writeText(cmd.textContent);
+      const sp=copyBtn.querySelector("span");
+      if(sp){const prev=sp.textContent;sp.textContent=document.documentElement.lang.startsWith("zh")?"已复制":"Copied";setTimeout(()=>{sp.textContent=prev;},1400);}
+    }catch{}
+  });
+})();
+</script>
+<section class="s" id="vendors"><div class="wrap">
   <div class="sh"><div><h2 data-zh="生态" data-en="Ecosystem"></h2>
     <p data-zh="Robonix 生态中的机器人厂商、模型提供商、应用开发者等。" data-en="Robot vendors, model providers, and application developers in the Robonix ecosystem."></p></div></div>
   <div class="logos" id="vendors-l"></div>
 </div></section>
 
-<section class="s" id="team"><div class="wrap">
+<section class="s alt" id="team"><div class="wrap">
   <div class="sh"><div><h2 data-zh="团队与社区" data-en="Team &amp; Community"></h2>
-    <p data-zh="依托CCF泛在操作系统开放社区和红山开源社区，矽望开源社区组织研发，汇聚来自顶尖机构的研究者。" data-en="Backed by the CCF Ubiquitous Operating System Open Community and OSRedM, developed by the Syswonder open-source community, and powered by researchers and engineers from leading institutions."></p></div></div>
+    <p data-zh="依托CCF泛在操作系统开放社区和红山开源社区，矽望泛在操作系统开源社区组织研发，汇聚来自顶尖机构的研究者。" data-en="Backed by the CCF Ubiquitous Operating System Open Community and OSRedM, developed by the Syswonder open-source community, and powered by researchers and engineers from leading institutions."></p></div></div>
   <div class="logos" id="team-l"></div>
 </div></section>
 
@@ -376,7 +486,7 @@ if (!navigator.connection?.saveData) {
   new IntersectionObserver(([x])=>c.classList.toggle('live',x.isIntersecting)).observe(c);})();
 (function(){
   // 淡入：只动 opacity/transform；同一组内错开，组间不累计延迟；已在视口上方的直接显示
-  const els=[...document.querySelectorAll('section.s .sh, .badiag .ba, .why li, .scen>div, #arch, .demo>*, #hwx, .logos')];
+  const els=[...document.querySelectorAll('section.s .sh, .badiag .ba, .why li, .scen>div, #arch, .demo>*, #hwx, .dev-card, .dev-pillar, .logos')];
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting||e.boundingClientRect.top<0){const el=e.target;
       const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
@@ -438,5 +548,6 @@ if (!navigator.connection?.saveData) {
   new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;if(heroOn&&!running){running=true;requestAnimationFrame(f);}}).observe(document.getElementById('hero'));
   f();
 })();
+
 </script>
 </body></html>
