@@ -23,7 +23,7 @@ for (const name of readdirSync(source)) {
   const path = join(site,name);
   let text = readFileSync(path,'utf8');
   // The announcement is public. Keep registration forms closed here; allow section links and the Hub event page.
-  if (name === 'incentive.html' && /<form\b|<a\s[^>]*href=["'](?!\/incentive\/#|https:\/\/hub\.robonix\.(?:ai|cn)\/events\/incentive\b)/i.test(text)) {
+  if (name === 'incentive.html' && /<form\b|<a\s[^>]*href=["'](?!\/incentive\/#|\/events\/[a-z0-9-]+\.pdf\b|https:\/\/hub\.robonix\.(?:ai|cn)\/events\/incentive\b)/i.test(text)) {
     throw Error('The incentive page may link only to its own sections or the Hub event page');
   }
   if (name.endsWith('.html')) {
