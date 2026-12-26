@@ -279,36 +279,36 @@
           <img src="logos/agents/dsh.png" alt="DeepSeek Harness" width="22" height="22">
           <span data-zh="DeepSeek Harness · Robonix 插件" data-en="DeepSeek Harness · Robonix Plugin"></span>
         </div>
-        <h3 data-zh="内置 EmbodiedOSWorld GPU 仿真，可视化开发直通真机。" data-en="Built-in EmbodiedOSWorld GPU simulation — visual dev to real hardware."></h3>
+        <h3 data-zh="基于 MuJoCo 物理引擎与 Filament GPU 渲染，启动即写技能，写完直通真机。" data-en="MuJoCo physics + Filament GPU rendering — write skills right away, run on real robots."></h3>
       </div>
-      <p class="dsh-head-desc" data-zh="基于 Google Filament 的 GPU 实时物理渲染，默认提供 EmbodiedOSWorld 仿真场景与基础仿真原语服务；在同一侧栏内完成 Skill 可视化调试、整机启动与真机 Atlas 在线排障。" data-en="Real-time GPU rendering powered by Google Filament with ready-to-use EmbodiedOSWorld scenes and default simulation primitives &amp; services — debug skills visually, boot stacks, and inspect live hardware via Atlas in one sidebar."></p>
+      <p class="dsh-head-desc" data-zh="配套开放资产规范、社区环境与组件库，以及开箱即用的仿真原语与导航、建图、分割等基础服务。在 DeepSeek Harness 中直接让 AI 编写控制程序并封装为标准技能包；切至真机时，直接复用主仓库的建图、决策与运动解算服务。" data-en="Backed by open asset specs, community environment &amp; component libraries, and ready-to-use sim primitives plus navigation, mapping, and segmentation services. Let AI write robot control code in DeepSeek Harness and package it into reusable skills — then run on physical hardware with the same monorepo mapping, planning, and solver services."></p>
     </div>
 
     <div class="dsh-tabs" role="tablist" aria-label="DeepSeek Harness Views">
       <button type="button" class="dsh-tab" role="tab" aria-selected="true" data-dsh-tab="sim">
         <i data-lucide="box" aria-hidden="true"></i>
-        <span data-zh="EmbodiedOSWorld 仿真与可视化开发" data-en="EmbodiedOSWorld Sim &amp; Visual Dev"></span>
+        <span data-zh="仿真环境与技能开发" data-en="Simulation &amp; Skill Dev"></span>
       </button>
       <button type="button" class="dsh-tab" role="tab" aria-selected="false" data-dsh-tab="robot">
         <i data-lucide="activity" aria-hidden="true"></i>
-        <span data-zh="真机在线诊断与热接入" data-en="Live Robot &amp; Atlas Diagnostics"></span>
+        <span data-zh="真机服务与在线诊断" data-en="Hardware Services &amp; Diagnostics"></span>
       </button>
     </div>
 
     <figure class="dsh-figure">
       <div class="dsh-frame">
-        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-sim-zh-light.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU 仿真与开发浅色界面" width="2040" height="1312">
-        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-sim-zh-dark.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU 仿真与开发深色界面" width="2040" height="1312">
-        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-sim-en-light.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU Simulation Light UI" width="2040" height="1312">
-        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-sim-en-dark.webp" alt="DeepSeek Harness EmbodiedOSWorld Filament GPU Simulation Dark UI" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-sim-zh-light.webp?v=2" alt="DeepSeek Harness MuJoCo Filament GPU 仿真与技能开发浅色界面" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-sim-zh-dark.webp?v=2" alt="DeepSeek Harness MuJoCo Filament GPU 仿真与技能开发深色界面" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-sim-en-light.webp?v=2" alt="DeepSeek Harness MuJoCo Filament GPU Simulation Light UI" width="2040" height="1312">
+        <img class="dsh-shot" data-dsh-view="sim" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-sim-en-dark.webp?v=2" alt="DeepSeek Harness MuJoCo Filament GPU Simulation Dark UI" width="2040" height="1312">
 
         <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-zh-light.webp" alt="DeepSeek Harness 真机 Atlas 调试浅色界面" width="1800" height="1256">
         <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-zh-dark.webp" alt="DeepSeek Harness 真机 Atlas 调试深色界面" width="1800" height="1256">
         <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-en-light.webp" alt="DeepSeek Harness Live Robot Atlas Light UI" width="1800" height="1256">
         <img class="dsh-shot" data-dsh-view="robot" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-en-dark.webp" alt="DeepSeek Harness Live Robot Atlas Dark UI" width="1800" height="1256">
       </div>
-      <figcaption class="dsh-caption" data-dsh-cap="sim" data-zh="左：EmbodiedOSWorld（Google Filament GPU 实时渲染）+ 2D 导航地图与位姿控制 · 右：功能包与 Skill 可视化开发工作台" data-en="Left: EmbodiedOSWorld (Google Filament GPU rendering) + 2D nav map &amp; pose controls · Right: Visual skill &amp; package workbench"></figcaption>
-      <figcaption class="dsh-caption" data-dsh-cap="robot" data-zh="左：功能包校验 / 构建 / 单测与整机部署（rbnx boot） · 右：直连真机 Atlas 在线节点与 MCP 工具诊断" data-en="Left: Package validate / build / test &amp; stack deployment (rbnx boot) · Right: Live robot Atlas providers &amp; MCP tool diagnostics"></figcaption>
+      <figcaption class="dsh-caption" data-dsh-cap="sim" data-zh="左：MuJoCo 物理引擎 + Google Filament GPU 实时渲染与 2D 导航地图 · 右：基于仿真原语与导航/建图/分割服务，直接编写并封装 Skill 包" data-en="Left: MuJoCo physics + Google Filament GPU real-time rendering &amp; 2D nav map · Right: Build and package skills on top of ready-to-use sim primitives and navigation/mapping/segmentation services"></figcaption>
+      <figcaption class="dsh-caption" data-dsh-cap="robot" data-zh="左：功能包校验 / 构建 / 单测与整机部署（rbnx boot） · 右：直连真机主仓库建图 / 决策 / 解算服务与 Atlas 在线诊断" data-en="Left: Package validate / build / test &amp; stack deployment (rbnx boot) · Right: Live monorepo mapping / planning / solver services &amp; Atlas diagnostics"></figcaption>
     </figure>
   </div>
   <script>
@@ -327,18 +327,18 @@
   <div class="dev-highlights">
     <div class="dev-hl">
       <span class="dev-hl-ico"><i data-lucide="box" aria-hidden="true"></i></span>
-      <h3 data-zh="EmbodiedOSWorld · Filament GPU 仿真" data-en="EmbodiedOSWorld · Filament GPU Sim"></h3>
-      <p data-zh="内置 Google Filament GPU 实时渲染环境、2D 导航地图与基础仿真原语服务，开箱即用可视化 Skill 开发。" data-en="Built-in Google Filament GPU rendering, 2D nav map, and default simulation primitives &amp; services for visual skill development."></p>
+      <h3 data-zh="MuJoCo + Filament 仿真与开放资产" data-en="MuJoCo + Filament Sim &amp; Open Assets"></h3>
+      <p data-zh="基于 MuJoCo 物理引擎与 Google Filament GPU 实时渲染，提供统一资产规范、社区环境与组件库，以及开箱即用的仿真原语服务。" data-en="Built on MuJoCo physics and Google Filament real-time GPU rendering, with open asset specs, community environments &amp; components, and ready-to-use sim primitives."></p>
     </div>
     <div class="dev-hl">
-      <span class="dev-hl-ico"><i data-lucide="plug" aria-hidden="true"></i></span>
-      <h3 data-zh="开放协议，不绑定工具" data-en="Open Protocol, Any Agent"></h3>
-      <p data-zh="通过标准 MCP 服务与内置 Skill，让日常 AI 编程助手原生具备契约核验、日志排查与构建测试能力。" data-en="Standard MCP tooling and built-in skills bring contract checks, log triage, and package testing to your daily agent."></p>
+      <span class="dev-hl-ico"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+      <h3 data-zh="启动即写，AI 直接编排为技能" data-en="Boot and Compose AI-Written Skills"></h3>
+      <p data-zh="预置导航、建图、视觉分割等基础能力；在 DeepSeek Harness 或任意 MCP 助手中直接编写控制函数，一键封装成可复用的标准 Skill 包。" data-en="Pre-wired navigation, mapping, and visual segmentation let AI write robot control functions in DeepSeek Harness or any MCP agent and package them into reusable skills."></p>
     </div>
     <div class="dev-hl">
       <span class="dev-hl-ico"><i data-lucide="cpu" aria-hidden="true"></i></span>
-      <h3 data-zh="从仿真直达真实硬件" data-en="From Simulation to Hardware"></h3>
-      <p data-zh="同一套工作台覆盖仿真与真机，本地新写的技能可直接通过 Atlas 热接入运行中的机器人验证。" data-en="One consistent workflow across simulation and physical robots — hot-attach newly written skills directly to live hardware via Atlas."></p>
+      <h3 data-zh="同一套契约，无缝切至真机服务" data-en="Same Contracts, Real Hardware Services"></h3>
+      <p data-zh="仿真验证过的技能无需重写；在真实机器人上启动主仓库的建图、决策规划与运动解算服务，通过 Atlas 热接入即可实机运行。" data-en="Skills verified in simulation transfer without rewriting — boot the monorepo mapping, planning, and solver services on physical hardware and hot-attach via Atlas."></p>
     </div>
   </div>
 
