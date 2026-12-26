@@ -7,7 +7,7 @@
 <script src="theme.js?v=20261219-24"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261226-1">
 <link rel="stylesheet" href="incentive.css?v=20261226-4">
-<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-8"></head>
+<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-9"></head>
 <body class="home">
 <div id="top"></div>
 
@@ -39,7 +39,7 @@
     <div class="incentive-date"><i data-lucide="calendar-days" aria-hidden="true"></i>
       <time datetime="2026-12-30" data-zh="2026 年 12 月 30 日开放报名（北京时间）" data-en="Opens Dec 30, 2026 (Beijing time)"></time>
     </div>
-    <h2 data-zh="Robonix 具身智能<br>开源创新激励计划" data-en="Robonix Open<br>Innovation Incentive"></h2>
+    <h2><span class="dev-h2-part" data-zh="用你顺手的 AI 工具，" data-en="Build and debug robot apps "></span><span class="dev-h2-part" data-zh="开发与调试机器人应用。" data-en="with the AI tools you already love."></span></h2>
     <p data-zh="开发新技能、落地新场景，或接入新本体。用 Robonix 在真实机器人上验证你的创意并开源分享成果。报名将于 12 月 30 日开放，现可前往 Hub 了解活动与材料清单。" data-en="Build a skill, solve a real task or add support for a new robot. Test it on hardware and share your work with the community. Registration opens Dec 30 on Robonix Hub."></p>
     <div class="incentive-links">
       <a class="btn" href="https://hub.robonix.ai/events/incentive"><i data-lucide="trophy" aria-hidden="true"></i><span data-zh="前往 Robonix Hub 活动页" data-en="Open on Robonix Hub"></span></a>
@@ -268,24 +268,26 @@
 
   <div class="dsh-stage" data-view="sim">
     <div class="dsh-head">
-      <div class="dsh-head-copy">
-        <div class="dsh-kicker">
-          <img src="logos/agents/dsh.png" alt="DeepSeek Harness" width="22" height="22">
-          <span data-zh="DeepSeek Harness (CLI &amp; 桌面端) · Robonix 插件" data-en="DeepSeek Harness (CLI &amp; Desktop) · Robonix Plugin"></span>
+      <div class="dsh-head-row">
+        <div class="dsh-head-copy">
+          <div class="dsh-kicker">
+            <img src="logos/agents/dsh.png" alt="DeepSeek Harness" width="22" height="22">
+            <span data-zh="DeepSeek Harness (CLI &amp; 桌面端) · Robonix 插件" data-en="DeepSeek Harness (CLI &amp; Desktop) · Robonix Plugin"></span>
+          </div>
+          <h3 data-zh="从自然语言到技能开发" data-en="From natural language to robot skills"></h3>
         </div>
-        <h3 data-zh="从自然语言到技能开发" data-en="From natural language to robot skills"></h3>
+        <div class="dsh-tabs" role="tablist" aria-label="DeepSeek Harness Views">
+          <button type="button" class="dsh-tab" role="tab" aria-selected="true" data-dsh-tab="sim">
+            <i data-lucide="box" aria-hidden="true"></i>
+            <span data-zh="仿真与技能开发" data-en="Simulation &amp; Skill Dev"></span>
+          </button>
+          <button type="button" class="dsh-tab" role="tab" aria-selected="false" data-dsh-tab="robot">
+            <i data-lucide="activity" aria-hidden="true"></i>
+            <span data-zh="真机在线调试" data-en="Live Hardware Debugging"></span>
+          </button>
+        </div>
       </div>
       <p class="dsh-head-desc" data-zh="仿真环境基于 MuJoCo 物理引擎与 Google Filament GPU 实时渲染（开源项目 EmbodiedOSWorld），已预置常用传感器、运动控制原语，以及导航、建图、目标分割等基础能力。打开 DeepSeek Harness 即可让 AI 编写机器人控制代码并打包为可复用技能；迁移到真实硬件时，按统一契约对接主仓库的建图、规划与运动解算服务进行实机联调。" data-en="Built on MuJoCo physics and Google Filament real-time GPU rendering (via the open-source EmbodiedOSWorld simulator), with ready-to-use sensor &amp; motion primitives plus navigation, mapping, and segmentation capabilities. Ask AI in DeepSeek Harness to write robot control code and package it as a reusable skill — then connect to the monorepo&#39;s mapping, planning, and motion-solver services via the same contracts for live hardware debugging."></p>
-      <div class="dsh-tabs" role="tablist" aria-label="DeepSeek Harness Views">
-        <button type="button" class="dsh-tab" role="tab" aria-selected="true" data-dsh-tab="sim">
-          <i data-lucide="box" aria-hidden="true"></i>
-          <span data-zh="仿真与技能开发" data-en="Simulation &amp; Skill Dev"></span>
-        </button>
-        <button type="button" class="dsh-tab" role="tab" aria-selected="false" data-dsh-tab="robot">
-          <i data-lucide="activity" aria-hidden="true"></i>
-          <span data-zh="真机在线调试" data-en="Live Hardware Debugging"></span>
-        </button>
-      </div>
     </div>
 
     <figure class="dsh-figure">
@@ -311,19 +313,19 @@
       </div>
       <div class="dsh-api-grid">
         <div class="dsh-api-item">
-          <code>robonix_sim · robonix_scene</code>
+          <div class="dsh-api-tags"><code>robonix_sim</code><code>robonix_scene</code></div>
           <p data-zh="启停 MuJoCo + Filament 仿真、下发导航目标与机器人位姿、读写自定义场景。" data-en="Start/stop MuJoCo + Filament simulation, send nav goals and robot poses, and manage custom scenes."></p>
         </div>
         <div class="dsh-api-item">
-          <code>robonix_project</code>
+          <div class="dsh-api-tags"><code>robonix_project</code></div>
           <p data-zh="新建、校验、代码生成、构建、单测技能/服务/原语包，并热接入运行中的 Atlas。" data-en="Scaffold, validate, generate bindings, build, test, and hot-attach packages to a running Atlas."></p>
         </div>
         <div class="dsh-api-item">
-          <code>robonix_robot</code>
+          <div class="dsh-api-tags"><code>robonix_robot</code></div>
           <p data-zh="直连真机或仿真 Atlas 检查在线节点、MCP 工具、契约定义，按标签过滤 Scribe 日志。" data-en="Inspect live Atlas providers, MCP tools, and contracts on hardware or sim, and filter Scribe logs."></p>
         </div>
         <div class="dsh-api-item">
-          <code>robonix_runtime · robonix_docs</code>
+          <div class="dsh-api-tags"><code>robonix_runtime</code><code>robonix_docs</code></div>
           <p data-zh="Local / SSH / WSL2 自动探测环境、整机 rbnx boot 启停，以及离线查阅开发规范。" data-en="Auto-probe Local / SSH / WSL2 hosts, manage rbnx boot stacks, and query bundled Robonix docs."></p>
         </div>
       </div>
