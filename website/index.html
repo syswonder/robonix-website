@@ -231,7 +231,7 @@
 <section class="s alt" id="devtools"><div class="wrap">
   <div class="dev-hero">
     <div class="dev-eyebrow" data-zh="开发者生态" data-en="Developer Ecosystem"></div>
-    <h2 data-zh="用你顺手的 AI 工具，开发与调试机器人应用。" data-en="Build and debug robot apps with the AI tools you already love."></h2>
+    <h2 data-zh="用你顺手的 AI 工具，<br>开发与调试机器人应用。" data-en="Build and debug robot apps<br>with the AI tools you already love."></h2>
     <p data-zh="提供 DeepSeek Harness 插件与标准 MCP 工具链，覆盖仿真开发、技能封装与真机调试。" data-en="Robonix plugin for DeepSeek Harness and standard MCP tooling — spanning simulation, skill packaging, and live hardware debugging."></p>
   </div>
 
@@ -242,33 +242,27 @@
     </a>
     <a class="agent-tile" href="https://book.robonix.ai/getting-started/ai-agent-ide#codex">
       <span class="agent-icon"><img class="mono-mark" src="logos/agents/openai.svg" alt="OpenAI Codex" width="30" height="30"></span>
-      <span class="agent-name">Codex</span>
-      <span class="agent-role">MCP · Skill</span>
+      <span class="agent-meta"><span class="agent-name">Codex</span><span class="agent-role">MCP · Skill</span></span>
     </a>
     <a class="agent-tile" href="https://book.robonix.ai/getting-started/ai-agent-ide#claude-code">
       <span class="agent-icon"><img src="logos/agents/claude.svg" alt="Claude Code" width="30" height="30"></span>
-      <span class="agent-name">Claude Code</span>
-      <span class="agent-role">MCP · Skill</span>
+      <span class="agent-meta"><span class="agent-name">Claude Code</span><span class="agent-role">MCP · Skill</span></span>
     </a>
     <a class="agent-tile" href="https://book.robonix.ai/getting-started/ai-agent-ide#antigravity">
       <span class="agent-icon"><img src="logos/agents/antigravity.svg" alt="Antigravity" width="30" height="30"></span>
-      <span class="agent-name">Antigravity</span>
-      <span class="agent-role">MCP · Skill</span>
+      <span class="agent-meta"><span class="agent-name">Antigravity</span><span class="agent-role">MCP · Skill</span></span>
     </a>
     <a class="agent-tile" href="https://book.robonix.ai/getting-started/ai-agent-ide#qoder">
       <span class="agent-icon light-bg"><img src="logos/agents/qoder.svg" alt="Qoder" width="30" height="30"></span>
-      <span class="agent-name">Qoder</span>
-      <span class="agent-role">MCP · Skill</span>
+      <span class="agent-meta"><span class="agent-name">Qoder</span><span class="agent-role">MCP · Skill</span></span>
     </a>
     <a class="agent-tile" href="https://book.robonix.ai/getting-started/ai-agent-ide#trae">
       <span class="agent-icon"><img src="logos/agents/trae.svg" alt="Trae" width="30" height="30"></span>
-      <span class="agent-name">Trae</span>
-      <span class="agent-role">MCP · Skill</span>
+      <span class="agent-meta"><span class="agent-name">Trae</span><span class="agent-role">MCP · Skill</span></span>
     </a>
     <a class="agent-tile" href="https://book.robonix.ai/getting-started/ai-agent-ide#cursor">
       <span class="agent-icon"><img class="mono-mark" src="logos/agents/cursor.svg" alt="Cursor" width="30" height="30"></span>
-      <span class="agent-name">Cursor</span>
-      <span class="agent-role">MCP · Skill</span>
+      <span class="agent-meta"><span class="agent-name">Cursor</span><span class="agent-role">MCP · Skill</span></span>
     </a>
   </div>
 
@@ -282,17 +276,16 @@
         <h3 data-zh="从自然语言到技能开发" data-en="From natural language to robot skills"></h3>
       </div>
       <p class="dsh-head-desc" data-zh="仿真环境基于 MuJoCo 物理引擎与 Google Filament GPU 实时渲染（开源项目 EmbodiedOSWorld），已预置常用传感器、运动控制原语，以及导航、建图、目标分割等基础能力。打开 DeepSeek Harness 即可让 AI 编写机器人控制代码并打包为可复用技能；迁移到真实硬件时，按统一契约对接主仓库的建图、规划与运动解算服务进行实机联调。" data-en="Built on MuJoCo physics and Google Filament real-time GPU rendering (via the open-source EmbodiedOSWorld simulator), with ready-to-use sensor &amp; motion primitives plus navigation, mapping, and segmentation capabilities. Ask AI in DeepSeek Harness to write robot control code and package it as a reusable skill — then connect to the monorepo&#39;s mapping, planning, and motion-solver services via the same contracts for live hardware debugging."></p>
-    </div>
-
-    <div class="dsh-tabs" role="tablist" aria-label="DeepSeek Harness Views">
-      <button type="button" class="dsh-tab" role="tab" aria-selected="true" data-dsh-tab="sim">
-        <i data-lucide="box" aria-hidden="true"></i>
-        <span data-zh="仿真与技能开发" data-en="Simulation &amp; Skill Dev"></span>
-      </button>
-      <button type="button" class="dsh-tab" role="tab" aria-selected="false" data-dsh-tab="robot">
-        <i data-lucide="activity" aria-hidden="true"></i>
-        <span data-zh="真机在线调试" data-en="Live Hardware Debugging"></span>
-      </button>
+      <div class="dsh-tabs" role="tablist" aria-label="DeepSeek Harness Views">
+        <button type="button" class="dsh-tab" role="tab" aria-selected="true" data-dsh-tab="sim">
+          <i data-lucide="box" aria-hidden="true"></i>
+          <span data-zh="仿真与技能开发" data-en="Simulation &amp; Skill Dev"></span>
+        </button>
+        <button type="button" class="dsh-tab" role="tab" aria-selected="false" data-dsh-tab="robot">
+          <i data-lucide="activity" aria-hidden="true"></i>
+          <span data-zh="真机在线调试" data-en="Live Hardware Debugging"></span>
+        </button>
+      </div>
     </div>
 
     <figure class="dsh-figure">

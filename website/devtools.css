@@ -1,7 +1,7 @@
 /* Developer Ecosystem — Apple-inspired icon-first showcase (zero terminal clutter, zero left bars) */
-.dev-hero{text-align:center;max-width:780px;margin:0 auto 56px}
+.dev-hero{text-align:center;max-width:860px;margin:0 auto 56px}
 .dev-eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-.dev-hero h2{font-size:44px;line-height:1.15;font-weight:600;letter-spacing:-.022em;margin:0 0 18px;color:var(--ink);text-wrap:balance}
+.dev-hero h2{font-size:clamp(28px,3.6vw,44px);line-height:1.22;font-weight:600;letter-spacing:-.022em;margin:0 0 18px;color:var(--ink);text-wrap:auto;word-break:keep-all}
 .dev-hero p{font-size:17.5px;line-height:1.65;color:var(--ink2);margin:0;text-wrap:pretty}
 
 /* 7-tool official brand logo dock */
@@ -47,7 +47,7 @@ html[data-theme=dark] .dev-hl-ico{background:rgba(143,166,255,.12)}
   .agent-dock{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  .dev-hero h2{font-size:30px}
+  .dev-hero h2{font-size:28px;line-height:1.26}
   .dev-hero p{font-size:15.5px}
   .agent-dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .agent-tile.featured{grid-column:1/-1;flex-direction:row;justify-content:center;text-align:left;gap:14px;padding:18px 20px}
@@ -56,15 +56,15 @@ html[data-theme=dark] .dev-hl-ico{background:rgba(143,166,255,.12)}
 
 /* Apple-style DeepSeek Harness × Robonix Plugin Showcase (auto-syncs with view, html[lang] & html[data-theme]) */
 .dsh-stage{padding:48px 0 52px;border-top:1px solid var(--line)}
-.dsh-head{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:36px;align-items:end;margin-bottom:28px}
-.dsh-head-copy{display:flex;flex-direction:column;gap:12px;min-width:0}
-.dsh-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.dsh-head{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"copy desc" "tabs desc";column-gap:44px;row-gap:18px;align-items:start;margin-bottom:28px}
+.dsh-head-copy{grid-area:copy;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dsh-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.01em;line-height:1.4}
 .dsh-kicker img{width:22px;height:22px;border-radius:6px;display:block;box-shadow:0 1px 4px rgba(15,23,42,.15)}
-.dsh-head h3{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.022em;font-weight:650;color:var(--ink);text-wrap:balance}
-.dsh-head-desc{margin:0;font-size:15.5px;line-height:1.7;color:var(--ink2);text-wrap:pretty}
+.dsh-head h3{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.25;letter-spacing:-.022em;font-weight:650;color:var(--ink);text-wrap:auto;word-break:keep-all}
+.dsh-head-desc{grid-area:desc;margin:0;font-size:15.5px;line-height:1.72;color:var(--ink2);text-wrap:pretty}
 
 /* Apple-style segmented view switcher */
-.dsh-tabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(15,23,42,.05);border:1px solid var(--line);margin-bottom:24px;max-width:100%;flex-wrap:wrap}
+.dsh-tabs{grid-area:tabs;justify-self:start;align-self:end;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(15,23,42,.05);border:1px solid var(--line);margin:0;max-width:100%;flex-wrap:wrap}
 html[data-theme=dark] .dsh-tabs{background:rgba(255,255,255,.04);border-color:rgba(160,180,255,.16)}
 .dsh-tab{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:600 13.5px/1.2 var(--sans);cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
 .dsh-tab svg.lucide{width:15px;height:15px;flex:none}
@@ -99,13 +99,14 @@ html:not([lang^="zh"])[data-theme=dark] .dsh-stage[data-view=robot] .dsh-shot[da
 .dsh-stage[data-view=robot] .dsh-caption[data-dsh-cap=robot]{display:block}
 
 @media (max-width:960px){
-  .dsh-head{grid-template-columns:1fr;gap:14px;margin-bottom:20px}
+  .dsh-head{grid-template-columns:1fr;grid-template-areas:"copy" "desc" "tabs";gap:16px;margin-bottom:22px}
+  .dsh-tabs{align-self:start}
 }
 @media (max-width:760px){
   .dsh-stage{padding:36px 0 40px}
   .dsh-head h3{font-size:23px}
   .dsh-head-desc{font-size:14.5px}
-  .dsh-tabs{display:grid;grid-template-columns:1fr;border-radius:14px;width:100%;margin-bottom:18px}
+  .dsh-tabs{display:grid;grid-template-columns:1fr;border-radius:14px;width:100%;margin:0}
   .dsh-tab{justify-content:center;border-radius:10px;padding:9px 12px;font-size:13px}
   .dsh-frame{border-radius:12px}
   .dsh-caption{font-size:12px;text-align:left}
