@@ -7,7 +7,7 @@
 <script src="theme.js?v=20261219-24"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261226-1">
 <link rel="stylesheet" href="incentive.css?v=20261226-4">
-<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-4"></head>
+<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-5"></head>
 <body class="home">
 <div id="top"></div>
 
@@ -111,19 +111,19 @@
     <div class="sc-case">
       <div class="sc-visual sc-robots">
         <figure>
-          <img loading="lazy" src="img/s/sim-pal_robotics.tiago_webots.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-pal_robotics.tiago_webots.webp" alt="">
           <figcaption>TIAGo · Webots</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/s/sim-unitree.go2_mujoco.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-unitree.go2_mujoco.webp" alt="">
           <figcaption>Go2 · MuJoCo</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/s/sim-agilex.ranger_with_piper_mujoco.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-agilex.ranger_with_piper_mujoco.webp" alt="">
           <figcaption>Ranger Mini v3 + Piper · MuJoCo</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/s/sim-agilex.piper_linkerhand_mujoco.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/sim-agilex.piper_linkerhand_mujoco.webp" alt="">
           <figcaption>Piper + LinkerHand O6 · MuJoCo</figcaption>
         </figure>
       </div>
@@ -169,19 +169,19 @@
     <div class="sc-case">
       <div class="sc-visual sc-robots">
         <figure>
-          <img loading="lazy" src="img/s/patrol.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/patrol.webp" alt="">
           <figcaption data-zh="四足机器人巡检" data-en="Quadruped patrol">四足机器人巡检</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/s/guide.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/guide.webp" alt="">
           <figcaption data-zh="导览接待" data-en="Guided reception">导览接待</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/s/research.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/research.webp" alt="">
           <figcaption data-zh="科研与 AI for Science" data-en="Research and AI for Science">科研与 AI for Science</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="img/s/teaching.webp" decoding="async" alt="">
+          <img loading="lazy" src="img/s/teaching.webp" alt="">
           <figcaption data-zh="具身智能教学实训" data-en="Embodied AI teaching">具身智能教学实训</figcaption>
         </figure>
       </div>
@@ -202,7 +202,7 @@
           <li><i data-lucide="arrow-down" class="sc-arrow"></i><i data-lucide="cpu"></i><b data-zh="OpenVLA-OFT 微调" data-en="Fine-tune OpenVLA-OFT"></b></li>
           <li><i data-lucide="arrow-down" class="sc-arrow"></i><i data-lucide="upload"></i><b data-zh="部署到机械臂" data-en="Deploy to arm"></b></li>
         </ol>
-        <img loading="lazy" src="img/s/piper.webp" decoding="async" alt="PiPER">
+        <img loading="lazy" src="img/s/piper.webp" alt="PiPER">
       </figure>
       <h3 data-zh="技能安装与迁移" data-en="Skill Installation"></h3>
       <p data-zh="技能封装可复用任务流或学习到的 VLA 策略。Robonix Skill Toolkit 支持数据采集、OpenVLA-OFT 微调和机械臂部署。" data-en="Skills wrap reusable task flows or learned VLA policies. The Robonix Skill Toolkit supports data collection, OpenVLA-OFT fine-tuning, and robot-arm deployment."></p>
@@ -270,6 +270,28 @@
       <span class="agent-name">Cursor</span>
       <span class="agent-role">MCP · Skill</span>
     </a>
+  </div>
+
+  <div class="dsh-stage">
+    <div class="dsh-head">
+      <div class="dsh-head-copy">
+        <div class="dsh-kicker">
+          <img src="logos/agents/dsh.png" alt="DeepSeek Harness" width="22" height="22">
+          <span data-zh="DeepSeek Harness · Robonix 插件" data-en="DeepSeek Harness · Robonix Plugin"></span>
+        </div>
+        <h3 data-zh="开发、真机排障、仿真验证，尽在一个侧栏。" data-en="Build, inspect live robots, and simulate — in one sidebar."></h3>
+      </div>
+      <p class="dsh-head-desc" data-zh="告别在终端、日志和文档间反复切换。选中技能或服务即可一键校验、编译、单测并热接入运行中的真机，实时查看 Atlas 在线节点与 Scribe 结构化日志。" data-en="Stay in your flow without jumping across terminals and hosts. Validate, build, test, and hot-attach skills to a running robot while inspecting live Atlas providers and Scribe logs."></p>
+    </div>
+    <figure class="dsh-figure">
+      <div class="dsh-frame">
+        <img class="dsh-shot" data-dsh-lang="zh" data-dsh-theme="light" src="img/devtools/dsh-zh-light.webp" alt="DeepSeek Harness Robonix 插件浅色界面" width="1800" height="1252">
+        <img class="dsh-shot" data-dsh-lang="zh" data-dsh-theme="dark" src="img/devtools/dsh-zh-dark.webp" alt="DeepSeek Harness Robonix 插件深色界面" width="1800" height="1252">
+        <img class="dsh-shot" data-dsh-lang="en" data-dsh-theme="light" src="img/devtools/dsh-en-light.webp" alt="DeepSeek Harness Robonix Plugin Light UI" width="1800" height="1252">
+        <img class="dsh-shot" data-dsh-lang="en" data-dsh-theme="dark" src="img/devtools/dsh-en-dark.webp" alt="DeepSeek Harness Robonix Plugin Dark UI" width="1800" height="1252">
+      </div>
+      <figcaption class="dsh-caption" data-zh="左：功能包工作台与整机部署（rbnx boot） · 右：直连真机 Atlas 在线节点与 MCP 工具诊断" data-en="Left: Package workbench &amp; stack deployment (rbnx boot) · Right: Live robot Atlas providers &amp; MCP tool diagnostics"></figcaption>
+    </figure>
   </div>
 
   <div class="dev-highlights">
@@ -394,7 +416,7 @@ const TEAM=[
 function renderLogos(id, items){
   document.getElementById(id).innerHTML=items.map(([src,name,url])=>{
     const mark=src
-      ? `<img loading="lazy" decoding="async" src="${src}" alt="${name}" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}">`
+      ? `<img loading="lazy" src="${src}" alt="${name}" onload="fitLogo(this)" onerror="if(!this.dataset.r){this.dataset.r=1;this.src+='?r'}">`
       : `<span>${name}</span>`;
     return `<a class="lg${src?'':' lg-name'}" href="${url}" target="_blank" rel="noopener noreferrer" title="${name}">${mark}</a>`;
   }).join('');
@@ -403,7 +425,7 @@ function renderLogos(id, items){
 let vi=0;
 function renderDemo(){
   const mm=d=>Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0');
-  document.getElementById('vlist').innerHTML=VIDEOS.map((v,i)=>`<li class="${i===vi?'on':''}" onclick="vi=${i};renderDemo()"><div class="th"><img loading="lazy" decoding="async" src="thumbs/video-${i}.webp" alt=""><em>${mm(v.d)}</em>${i===vi?'<i data-lucide="play"></i>':''}</div><div class="tx"><span>${String(i+1).padStart(2,'0')}</span>${L(v.t)}</div><div class="pg"><i></i></div></li>`).join('');
+  document.getElementById('vlist').innerHTML=VIDEOS.map((v,i)=>`<li class="${i===vi?'on':''}" onclick="vi=${i};renderDemo()"><div class="th"><img loading="lazy" src="thumbs/video-${i}.webp" alt=""><em>${mm(v.d)}</em>${i===vi?'<i data-lucide="play"></i>':''}</div><div class="tx"><span>${String(i+1).padStart(2,'0')}</span>${L(v.t)}</div><div class="pg"><i></i></div></li>`).join('');
   document.getElementById('vnum').textContent=String(vi+1).padStart(2,'0')+' / '+String(VIDEOS.length).padStart(2,'0');
   document.getElementById('vtitle').textContent=L(VIDEOS[vi].t);
   if (!videoReady) return;
