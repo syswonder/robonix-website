@@ -110,3 +110,22 @@ html:not([lang^="zh"])[data-theme=dark] .dsh-stage[data-view=robot] .dsh-shot[da
   .dsh-frame{border-radius:12px}
   .dsh-caption{font-size:12px;text-align:left}
 }
+
+/* Clean 4-column Agent Tool Interface reference strip (zero left accent bars) */
+.dsh-api-block{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.dsh-api-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:18px}
+.dsh-api-label{font-size:13px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.dsh-api-sub{font-size:13.5px;color:var(--ink3);line-height:1.5}
+.dsh-api-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dsh-api-item{padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+html[data-theme=dark] .dsh-api-item{background:rgba(255,255,255,.025);border-color:rgba(160,180,255,.14)}
+.dsh-api-item code{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);background:rgba(31,79,216,.07);padding:3px 8px;border-radius:6px;align-self:flex-start;max-width:100%;overflow-wrap:anywhere}
+html[data-theme=dark] .dsh-api-item code{color:#a8c0ff;background:rgba(143,166,255,.12)}
+.dsh-api-item p{margin:0;font-size:13px;line-height:1.6;color:var(--ink2)}
+@media (max-width:1020px){
+  .dsh-api-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .dsh-api-grid{grid-template-columns:1fr;gap:10px}
+  .dsh-api-block{margin-top:24px;padding-top:20px}
+}
