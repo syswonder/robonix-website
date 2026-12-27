@@ -19,6 +19,7 @@ function getInitialLocale(): Locale {
   // 1. user's previous choice
   const stored = localStorage.getItem('robonix-locale');
   if (stored === 'en' || stored === 'zh') return stored;
+  if (/(^|\.)robonix\.ai$/.test(window.location.hostname)) return 'en';
   // 2. browser/system language
   if (navigator.language.startsWith('zh')) return 'zh';
   // 3. fallback

@@ -182,3 +182,30 @@ html[data-theme=dark] .incentive-notice .btn:first-child:hover{background:#ffe1a
 @media(max-width:360px){
   .incentive-hero .incentive-links,.incentive-notice .incentive-links{grid-template-columns:1fr}
 }
+
+#event-feedback {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  background: white;
+  color: #17273e;
+  border: 1px solid #d4dbe5;
+  border-radius: 12px 0 0 12px;
+  box-shadow: 0 3px 12px #14223818;
+  font-size: 14px;
+}
+@media (max-width: 768px) {
+  #event-feedback span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

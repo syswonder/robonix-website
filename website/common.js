@@ -47,8 +47,11 @@ if (location.pathname.endsWith('.html')) {
 }
 const CATS={event:{zh:'活动',en:'Event'},coverage:{zh:'报道',en:'Coverage'},report:{zh:'报告',en:'Report'},conf:{zh:'大会',en:'Conference'},release:{zh:'发布',en:'Release'}};
 
-// 语言：用户手动切换过就用保存的，否则跟随系统语言
-let LANG = localStorage.getItem('lang') || (/^zh/i.test((navigator.languages||[])[0]||navigator.language) ? 'zh' : 'en');
+// 手动选择优先，国际站首次访问使用英文。
+const defaultLang = /(^|\.)robonix\.ai$/.test(location.hostname)
+  ? 'en'
+  : (/^zh/i.test((navigator.languages||[])[0]||navigator.language) ? 'zh' : 'en');
+let LANG = localStorage.getItem('lang') || defaultLang;
 const L = o => (o && typeof o==='object') ? (o[LANG] ?? o.zh) : o;
 
 function applyI18n(){

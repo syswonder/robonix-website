@@ -7,7 +7,7 @@
 <script src="theme.js?v=20261219-24"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title data-zh="Robonix 具身智能开源创新激励计划" data-en="Robonix Open Innovation Incentive">Robonix Open Innovation Incentive</title>
 <link rel="stylesheet" href="site.css?v=20261226-1">
-<link rel="stylesheet" href="incentive.css?v=20261226-4"></head>
+<link rel="stylesheet" href="incentive.css?v=20261227-1"></head>
 <body>
 <div id="top"></div>
 <main>
@@ -91,6 +91,9 @@
   </div>
 </main>
 <div id="bottom"></div>
+<a id="event-feedback" href="https://hub.robonix.cn/events/incentive?feedback=website">
+  <i data-lucide="message-square-warning" aria-hidden="true" style="width:18px;height:18px"></i><span data-zh="反馈问题" data-en="Report a problem">反馈问题</span>
+</a>
 <script src="vendor/lucide.min.js"></script>
 <script src="common.js?v=20261222-assets1"></script>
 <script>
@@ -101,6 +104,7 @@ mountChrome("incentive");
   const evBtn = document.getElementById("hub-event-btn");
   const agBtn = document.getElementById("hub-agreement-btn");
   const ctaBtn = document.getElementById("hub-cta-btn");
+  document.getElementById("event-feedback").href = hubBase + "/events/incentive?feedback=website";
   if (evBtn) evBtn.href = `${hubBase}/events/incentive`;
   if (agBtn) agBtn.href = `${hubBase}/events/incentive/agreement`;
   if (ctaBtn) ctaBtn.href = `${hubBase}/events/incentive`;
