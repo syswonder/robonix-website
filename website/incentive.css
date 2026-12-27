@@ -185,21 +185,24 @@ html[data-theme=dark] .incentive-notice .btn:first-child:hover{background:#ffe1a
 
 #event-feedback {
   position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 30;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 12px;
-  background: white;
-  color: #17273e;
-  border: 1px solid #d4dbe5;
-  border-radius: 12px 0 0 12px;
-  box-shadow: 0 3px 12px #14223818;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 3px 12px #14223820;
   font-size: 14px;
 }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @media (max-width: 768px) {
   #event-feedback span {
     position: absolute;
