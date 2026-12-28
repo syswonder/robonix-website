@@ -36,9 +36,6 @@ for (const name of readdirSync(source)) {
   }
   text = text.replace(/(?<!国际站 https:\/\/)(?<![\w.-])((?:(?:packages|hub|book|ci-reports)\.)?robonix)\.ai(?![\w.-])/g,'$1.cn');
   if (name === 'site.css') text = text.replace(/^@import url\('https:\/\/fonts.googleapis.com.*$/m,'');
-  if (name === 'common.js') {
-    text = text.replace(/^let LANG = .*$/m, "let LANG = localStorage.getItem('lang') || 'zh';");
-  }
   if (name.endsWith('.html')) {
     const code = police.match(/\d+/)[0];
     const filing = `<span class="filing">

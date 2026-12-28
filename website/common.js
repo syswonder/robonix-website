@@ -48,11 +48,15 @@ if (location.pathname.endsWith('.html')) {
 }
 const CATS={event:{zh:'活动',en:'Event'},coverage:{zh:'报道',en:'Coverage'},report:{zh:'报告',en:'Report'},conf:{zh:'大会',en:'Conference'},release:{zh:'发布',en:'Release'}};
 
-// 手动选择优先，国际站首次访问使用英文。
-const defaultLang = /(^|\.)robonix\.ai$/.test(location.hostname)
-  ? 'en'
-  : (/^zh/i.test((navigator.languages||[])[0]||navigator.language) ? 'zh' : 'en');
-let LANG = localStorage.getItem('lang') || defaultLang;
+// Both sites use the browser preference unless the visitor chose a language.
+function preferredLanguage(){
+  try {
+    const saved=localStorage.getItem('lang');
+    if(saved==='zh'||saved==='en')return saved;
+  } catch {}
+  return /^zh/i.test(navigator.languages?.[0]||navigator.language) ? 'zh' : 'en';
+}
+let LANG=preferredLanguage();
 const L = o => (o && typeof o==='object') ? (o[LANG] ?? o.zh) : o;
 
 function applyI18n(){
@@ -62,7 +66,49 @@ function applyI18n(){
   siteTheme.apply();
   document.dispatchEvent(new Event('langchange'));
 }
-function toggleLang(){ LANG = LANG==='zh'?'en':'zh'; localStorage.setItem('lang',LANG); applyI18n(); }
+function toggleLang(){
+  LANG=LANG==='zh'?'en':'zh';
+  try { localStorage.setItem('lang',LANG); } catch {}
+  applyI18n();
+}
+
+async function suggestMainlandSite(){
+  if(!/^(www\.)?robonix\.ai$/.test(location.hostname))return;
+  const key='robonix.mainlandDismissed';
+  try { if(sessionStorage.getItem(key))return; } catch {}
+  try {
+    const response=await fetch('https://robonix.cn/region.json',{
+      credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
+    });
+    if(!response.ok||(await response.json())?.cn!==true)return;
+  } catch { return; }
+
+  const notice=document.createElement('div');
+  notice.className='mainland-suggestion';
+  notice.setAttribute('role','status');
+  notice.innerHTML='<div><span></span> <a rel="noreferrer"></a></div><button type="button">×</button>';
+  const link=notice.querySelector('a'),close=notice.querySelector('button');
+  function updateLink(){
+    link.href='https://robonix.cn'+location.pathname+location.search+location.hash;
+  }
+  function translate(){
+    notice.querySelector('span').textContent=L({zh:'在中国大陆访问时，国内站可能更快。',en:'In mainland China, our local site may load faster.'});
+    link.textContent=L({zh:'前往 robonix.cn',en:'Visit robonix.cn'});
+    close.setAttribute('aria-label',L({zh:'关闭提示',en:'Dismiss suggestion'}));
+  }
+  translate();
+  updateLink();
+  document.addEventListener('langchange',translate);
+  window.addEventListener('hashchange',updateLink);
+  link.addEventListener('click',updateLink);
+  close.addEventListener('click',()=>{
+    try { sessionStorage.setItem(key,'1'); } catch {}
+    document.removeEventListener('langchange',translate);
+    window.removeEventListener('hashchange',updateLink);
+    notice.remove();
+  });
+  document.body.append(notice);
+}
 
 const HEADER = active => `
 ${active==='incentive'?'':`<a class="topbar" href="/incentive/"><div class="wrap">
@@ -131,6 +177,7 @@ function mountChrome(active){
   bottom.querySelector('.back-top').href = location.pathname + location.search + '#';
   if (filing) bottom.querySelector('.back-top').before(filing);
   applyI18n();
+  suggestMainlandSite();
   // 导航栏：滚动后磨砂；首页滚过首屏按钮后才显示右上角“快速开始”
   const h=document.querySelector('header.nav'), hero=document.getElementById('hero');
   const menu=h.querySelector('.menu');

@@ -24,7 +24,7 @@ export function skeleton(name) {
   return `<div id="top"><div class="sk" aria-hidden="true">
     <div class="wrap"><div class="sk-row sk-nav">${bar('94px',24)}${bar('40%',16)}${bar('96px',32)}</div>
     ${body}</div></div></div>
-    <noscript><style>.sk{display:none}#top:has(> .sk) ~ #bottom{display:block}</style>请启用 JavaScript 查看页面。</noscript>
+    <noscript><style>.sk{display:none}#top:has(> .sk) ~ #bottom{display:block}</style>请启用 JavaScript 查看页面。 Please enable JavaScript to view this page.</noscript>
     <script>
     // A failed bundle must not leave visitors staring at a loading animation.
     document.addEventListener('DOMContentLoaded', () => {
@@ -33,7 +33,10 @@ export function skeleton(name) {
       sk.className = 'wrap';
       const retry = document.createElement('a');
       retry.href = location.href;
-      retry.textContent = navigator.language.startsWith('zh') ? '页面加载失败，点击重试' : 'Page failed to load. Retry';
+      let saved;
+      try { saved = localStorage.getItem('lang'); } catch {}
+      const zh = saved === 'zh' || (saved !== 'en' && /^zh/i.test(navigator.languages?.[0] || navigator.language));
+      retry.textContent = zh ? '页面加载失败，点击重试' : 'Page failed to load. Retry';
       sk.removeAttribute('aria-hidden');
       sk.replaceChildren(retry);
     }, {once:true});
