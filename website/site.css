@@ -1018,3 +1018,14 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
   .sk .wrap{animation:sk-pulse 1.4s ease-in-out infinite alternate}
   @keyframes sk-pulse{from{opacity:.5}to{opacity:1}}
 }
+
+@media (min-width:961px){
+  .demo #vlist{
+    contain:size;align-self:stretch;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;
+    scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding-right:6px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,var(--top-alpha,1)),#000 24px,#000 calc(100% - 24px),rgba(0,0,0,var(--bottom-alpha,1)));
+  }
+  .demo #vlist li{flex:none}
+  #vlist.more-above{--top-alpha:0}
+  #vlist.more-below{--bottom-alpha:0}
+}

@@ -66,7 +66,7 @@ html[data-theme=dark] .dev-hl-ico{background:rgba(143,166,255,.12)}
 .dsh-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.01em}
 .dsh-kicker img{width:22px;height:22px;border-radius:6px;display:block;box-shadow:0 1px 4px rgba(15,23,42,.15);flex:none}
 .dsh-head h3{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.022em;font-weight:650;color:var(--ink)}
-.dsh-head-desc{margin:0;font-size:15px;line-height:1.72;color:var(--ink2);max-width:860px;text-wrap:pretty}
+.dsh-head-desc{margin:0;font-size:15px;line-height:1.72;color:var(--ink2);width:100%;text-wrap:pretty}
 
 /* Apple-style segmented view switcher aligned flush-right with title row */
 .dsh-tabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(15,23,42,.05);border:1px solid var(--line);flex:none}

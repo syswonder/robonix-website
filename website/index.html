@@ -5,9 +5,9 @@
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261226-1">
+<link rel="icon" href="img/robonix-mark.svg"><title>Robonix — The Embodied AI Operating System</title><link rel="stylesheet" href="site.css?v=20261228-4">
 <link rel="stylesheet" href="incentive.css?v=20261226-4">
-<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261226-9"></head>
+<link rel="stylesheet" href="arch.css?v=20261219-6"><link rel="stylesheet" href="scen.css?v=20261219-4"><link rel="stylesheet" href="devtools.css?v=20261228-4"></head>
 <body class="home">
 <div id="top"></div>
 
@@ -287,7 +287,7 @@
           </button>
         </div>
       </div>
-      <p class="dsh-head-desc" data-zh="仿真环境基于 MuJoCo 物理引擎与 Google Filament GPU 实时渲染（开源项目 EmbodiedOSWorld），已预置常用传感器、运动控制原语，以及导航、建图、目标分割等基础能力。打开 DeepSeek Harness 即可让 AI 编写机器人控制代码并打包为可复用技能；迁移到真实硬件时，按统一契约对接主仓库的建图、规划与运动解算服务进行实机联调。" data-en="Built on MuJoCo physics and Google Filament real-time GPU rendering (via the open-source EmbodiedOSWorld simulator), with ready-to-use sensor &amp; motion primitives plus navigation, mapping, and segmentation capabilities. Ask AI in DeepSeek Harness to write robot control code and package it as a reusable skill — then connect to the monorepo&#39;s mapping, planning, and motion-solver services via the same contracts for live hardware debugging."></p>
+      <p class="dsh-head-desc" data-zh="开源仿真平台 EmbodiedOSWorld 使用 MuJoCo 模拟机器人的运动与碰撞，使用 Google Filament 实时渲染场景。平台预置了常用传感器和运动控制原语，支持建图、导航和目标分割。你可以在 DeepSeek Harness 中让 AI 编写机器人控制代码，先在仿真中验证，再打包成可复用的技能，接入真机调试。" data-en="Built on MuJoCo physics and Google Filament real-time GPU rendering (via the open-source EmbodiedOSWorld simulator), with ready-to-use sensor &amp; motion primitives plus navigation, mapping, and segmentation capabilities. Ask AI in DeepSeek Harness to write robot control code and package it as a reusable skill — then connect to the monorepo&#39;s mapping, planning, and motion-solver services via the same contracts for live hardware debugging."></p>
     </div>
 
     <figure class="dsh-figure">
@@ -474,9 +474,23 @@ function renderLogos(id, items){
 }
 
 let vi=0;
+const playlist=document.getElementById('vlist');
+function fadePlaylist(){
+  playlist.classList.toggle('more-above',playlist.scrollTop>1);
+  playlist.classList.toggle('more-below',playlist.scrollHeight-playlist.clientHeight-playlist.scrollTop>1);
+}
+playlist.addEventListener('scroll',fadePlaylist,{passive:true});
+new ResizeObserver(fadePlaylist).observe(playlist);
 function renderDemo(){
   const mm=d=>Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0');
   document.getElementById('vlist').innerHTML=VIDEOS.map((v,i)=>`<li class="${i===vi?'on':''}" onclick="vi=${i};renderDemo()"><div class="th"><img loading="lazy" src="thumbs/video-${i}.webp" alt=""><em>${mm(v.d)}</em>${i===vi?'<i data-lucide="play"></i>':''}</div><div class="tx"><span>${String(i+1).padStart(2,'0')}</span>${L(v.t)}</div><div class="pg"><i></i></div></li>`).join('');
+  const active=playlist.querySelector('.on');
+  if(active && playlist.scrollHeight>playlist.clientHeight){
+    const box=playlist.getBoundingClientRect(), row=active.getBoundingClientRect();
+    if(row.top<box.top+22) playlist.scrollTop+=row.top-box.top-22;
+    else if(row.bottom>box.bottom-22) playlist.scrollTop+=row.bottom-box.bottom+22;
+  }
+  fadePlaylist();
   document.getElementById('vnum').textContent=String(vi+1).padStart(2,'0')+' / '+String(VIDEOS.length).padStart(2,'0');
   document.getElementById('vtitle').textContent=L(VIDEOS[vi].t);
   if (!videoReady) return;
@@ -493,7 +507,7 @@ document.getElementById('vid').addEventListener('timeupdate',e=>{const v=e.targe
     prepareVideo.disconnect();
   },{rootMargin:'600px 0px'});
   prepareVideo.observe(v);
-  new IntersectionObserver(([e])=>{vidVisible=e.isIntersecting&&e.intersectionRatio>=.4; vidVisible?(v.muted=v.muted,v.play().catch(()=>{})):v.pause();},{threshold:[0,.4]}).observe(v);
+  new IntersectionObserver(([e])=>{vidVisible=e.isIntersecting&&e.intersectionRatio>=.4; vidVisible?(v.play().catch(()=>{})):v.pause();},{threshold:[0,.4]}).observe(v);
   v.addEventListener('ended',()=>{vi=(vi+1)%VIDEOS.length;renderDemo();});})();
 renderLogos('vendors-l',VEND);
 renderLogos('team-l',TEAM);
