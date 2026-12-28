@@ -3,8 +3,12 @@
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261221-2">
+<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261229-2">
 <style>
+.art .body figure{margin:24px 0}
+.art .body figure img{margin:0 auto 8px;object-fit:contain}
+.art .body figcaption{font-size:14px;line-height:1.55;color:var(--ink2)}
+.art .body a.get-link{word-break:normal;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
   .art h1{font-size:min(40px,calc((100vw - 42px) / 9));text-wrap:wrap}
   .art h1.long-title{font-size:min(40px,calc((100vw - 42px) / 11.5))}
@@ -16,13 +20,20 @@
 <div class="wrap"><div class="art" id="art"></div></div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261222-assets1"></script>
-<script src="articles.js?v=20261222-assets1"></script>
+<script src="common.js?v=20261229-2"></script>
+<script src="articles.js?v=20261229-2"></script>
 <script>
 const id=location.pathname.split('/')[2], n=NEWS.find(x=>x.id===id)||NEWS[0];
 if(id && n.id !== id) location.replace("/news/");
 // Consecutive images become rows: a wide image gets its own row, portrait
 // ones share a row at equal height, a lone portrait one stays narrow.
+function downloadLinks(block){
+  const [first,second]=block.resource.replace(/^国内站 /,'').split('，国际站 ');
+  const name=L(block.p);
+  const link=(url,label)=>`<a class="get-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  if(!second)return link(first,name);
+  return `${name} &nbsp; ${link(first,L({zh:'国内站',en:'Mainland China'}))} · ${link(second,L({zh:'国际站',en:'International'}))}`;
+}
 function blocksHTML(bs){
   const out=[]; let run=[];
   let imageIndex=0;
@@ -30,7 +41,7 @@ function blocksHTML(bs){
     const sizes=b.small?`srcset="${b.small} 768w, ${b.img} ${b.w}w" sizes="(max-width: 800px) calc(100vw - 40px), 800px"`:'';
     const priority=imageIndex<2?'high':imageIndex<8?'auto':'low';
     imageIndex++;
-    return `<img ${sizes} src="${b.img}" alt="" loading="eager" fetchpriority="${priority}" decoding="async" style="aspect-ratio:${b.w}/${b.h};max-width:min(100%,${b.w}px);${st}">`;
+    return `<img ${sizes} src="${b.img}" alt="${L(b.caption)||''}" loading="eager" fetchpriority="${priority}" decoding="async" style="aspect-ratio:${b.w}/${b.h};max-width:min(100%,${b.w}px);${st}">`;
   };
   const flush=()=>{
     let row=[], sum=0;
@@ -44,12 +55,23 @@ function blocksHTML(bs){
       row.push(b); sum+=r; if(row.length===3||sum>=2.2) close(); }
     close(); run=[];
   };
-  for(const b of bs){ if(b.img){ run.push(b); continue; } flush(); out.push(b.h?`<h2>${b.p}</h2>`:`<p>${b.p}</p>`); }
+  for(const b of bs){
+    if(b.img && !b.caption){ run.push(b); continue; }
+    flush();
+    if(b.img){
+      out.push(`<figure>${im(b,'width:100%')}<figcaption>${L(b.caption)}</figcaption></figure>`);
+      continue;
+    }
+    const text=b.resource ? downloadLinks(b) : L(b.p);
+    const content=n.id==='v1-2-0' ? text.replace('https://syswonder.org','<a href="https://syswonder.org/" target="_blank" rel="noopener noreferrer">https://syswonder.org</a>') : text;
+    out.push(b.h?`<h2>${content}</h2>`:`<p>${content}</p>`);
+  }
   flush(); return out.join('');
 }
 function body(){
-  const a=ARTICLES[n.id], src=a?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
+  const a=ARTICLES[n.id], src=a&&a.src?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
   const releaseNote=n.id==='v1-1-0' ? `<p>${L({zh:'GitHub 上的 v1.1.0 版本发布于 2026 年 11 月 5 日。下文为矽望开源社区的发布介绍，文中所述发布日期为 11 月 6 日。',en:'The GitHub release is dated November 5, 2026. The Syswonder announcement below gives November 6 as the release date.'})}</p>` : '';
+  if(n.id==='v1-2-0')return `<div class="body"><video aria-label="${L({zh:'Robonix 1.2 宣传视频',en:'Robonix 1.2 overview'})}" controls muted playsinline preload="none" style="width:100%;aspect-ratio:16/9" src="/Robonix-1.2.mp4" poster="covers/v1-2-0.webp"></video>${blocksHTML(a.blocks)}${src}</div>`;
   if(a&&a.blocks) return `<div class="body">${releaseNote}${blocksHTML(a.blocks)}${src}</div>`;
   const cover=n.img?`<img loading="eager" fetchpriority="high" class="cov" src="${n.img}" alt="">`:'';
   if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;

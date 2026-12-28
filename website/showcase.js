@@ -2,6 +2,7 @@
   const root=document.querySelector('.showcase'), slides=root.querySelector('.slides');
   const play=root.querySelector('#show-play'), steps=root.querySelector('#show-steps');
   const features=[
+    ["v1-2-0", "covers/v1-2-0.webp", "release"],
     ["v1-1-ccf-chinasoft", "img/feature/chinasoft.webp", "stage"],
     ["scis-2026", "img/feature/springer.webp", "journal"],
     ["v1-1-0", "img/s/guide.webp", "release"],
@@ -17,7 +18,7 @@
       .replace('详解任务','详解<br>任务').replace('系统技术白皮书','系统<br>技术白皮书');
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let current=0, paused=reduced.matches, visible=false, timer;
+  let current=2, paused=reduced.matches, visible=false, timer;
   const count=features.length+slides.children.length;
   const tr=pair=>pair[LANG==='zh'?0:1];
   function render(){
@@ -31,7 +32,9 @@
           <div class="copy">
             <div class="kicker">${L(CATS[n.cat])} &nbsp; / &nbsp; ${n.date}</div>
             <h2>${headline(n)}</h2><p>${L(n.s)}</p>
+            ${id==='v1-2-0'?`<div class="release-actions"><a href="#demo" class="btn" onclick="videoReady=true;vi=0;renderDemo();const v=document.getElementById('vid');v.muted=true;v.play().catch(()=>{});"><i data-lucide="play"></i>${tr(['观看视频','Watch video'])}</a>`:''}
             <a href="/news/${id}/" class="btn">${tr(['阅读全文','Read story'])}<i data-lucide="arrow-up-right"></i></a>
+            ${id==='v1-2-0'?'</div>':''}
           </div>
           <div class="story-media"><img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=3?'eager':'lazy'}">
         </div></div></article>`);

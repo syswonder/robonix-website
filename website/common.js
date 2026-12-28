@@ -1,5 +1,6 @@
 // 新闻数据。内容来自 syswonder.org 动态与论文报告页、GitHub Release；img 用原始来源的图，links 为参考链接。
 const NEWS = [
+  {id:'v1-2-0',"t": {"zh": "Robonix 1.2 发布", "en": "Robonix 1.2 Released"}, "s": {"zh": "Robonix 首次支持室外建图、定位与导航，并改进了室内导航。现在，机器人可以听懂一句指令，自己找到目标物品并把它抓起来。", "en": "Robonix now supports outdoor mapping, localization and navigation, and improves indoor navigation. With one instruction, a robot can find and grasp an object."}, "date": "2026-12-29", "img": "covers/v1-2-0.webp", "cat": "release", "links": [{"t": {"zh": "GitHub v1.2.0 发布页", "en": "GitHub Release v1.2.0"}, "u": "https://github.com/syswonder/robonix/releases/tag/v1.2.0"}]},
   {id:'scis-2026',fig:'articles/scis-fig1.webp',date:'2026-11-30',cat:'coverage',img:'img/feature/springer.webp',links:[{t:{zh:'Springer 报道原文',en:'Springer Nature Link'},u:'https://link.springer.com/article/10.1007/s11432-026-5252-4'},{t:{zh:'报道原文（SciEngine）',en:'Article (SciEngine)'},u:'https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-5252-4'}],
    t:{"zh": "Robonix 研究进展发表于 Science China Information Sciences", "en": "Science China Information Sciences reports on Robonix"},
    s:{"zh": "该刊在 News & Views 栏目刊发报道，介绍了 Robonix 具身智能操作系统的架构，以及系统如何将自然语言指令转化为机器人可执行的任务。", "en": "The News & Views article describes the architecture of Robonix and how a large language model, a task planner and an executor work together to carry out robot tasks."}},

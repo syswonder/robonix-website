@@ -34,7 +34,7 @@ for (const name of readdirSync(source)) {
     if (name.endsWith('.html')) writeFileSync(path,text);
     continue;
   }
-  text = text.replace(/(?<![\w.-])((?:(?:packages|hub|book|ci-reports)\.)?robonix)\.ai(?![\w.-])/g,'$1.cn');
+  text = text.replace(/(?<!国际站 https:\/\/)(?<![\w.-])((?:(?:packages|hub|book|ci-reports)\.)?robonix)\.ai(?![\w.-])/g,'$1.cn');
   if (name === 'site.css') text = text.replace(/^@import url\('https:\/\/fonts.googleapis.com.*$/m,'');
   if (name === 'common.js') {
     text = text.replace(/^let LANG = .*$/m, "let LANG = localStorage.getItem('lang') || 'zh';");
