@@ -1040,3 +1040,12 @@ html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.
 .mainland-suggestion a{display:inline-block;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .mainland-suggestion button{flex:none;width:44px;height:44px;margin-top:-8px;border:0;background:transparent;color:var(--ink2);font-size:22px;cursor:pointer}
 body:has(#event-feedback) .mainland-suggestion{bottom:calc(76px + env(safe-area-inset-bottom))}
+
+.release-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:9px}
+.release-cover img{transform:scale(1.14);filter:brightness(.72)}
+.release-brand{position:absolute;z-index:1;display:flex;align-items:baseline;gap:.18em;color:#69d4ff;font-size:min(9vw,54px);font-weight:800;line-height:1;letter-spacing:-.045em;filter:drop-shadow(0 2px 12px #001436aa)}
+.release-brand::before{content:"";width:3.55em;height:.98em;background:center/contain no-repeat url('/img/robonix-logo.svg');filter:brightness(0) invert(1)}
+@media(min-width:761px){
+  .feature .release-cover{border-radius:0}
+  .release-brand{left:72%;transform:translateX(-50%);font-size:min(6.6vw,106px)}
+}

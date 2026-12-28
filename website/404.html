@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title data-zh="404 · 页面未找到 — Robonix" data-en="404 · Page not found — Robonix">404 · Robonix</title>
+<script src="theme.js?v=20261219-24"></script>
+<link rel="icon" href="/img/robonix-mark.svg">
+<link rel="stylesheet" href="/site.css?v=20261229-4">
+<style>
+.missing{min-height:72svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:72px 20px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 65%)}
+.missing-code{display:flex;align-items:center;gap:.06em;font-size:clamp(88px,21vw,170px);line-height:1;font-weight:800;color:var(--accent)}
+.missing-code img{width:.84em;height:.8em}
+html[data-theme=dark] .missing-code img{filter:brightness(0) invert(1)}
+.missing h1{margin:26px 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.25}
+.missing p{margin:0;color:var(--ink2);text-wrap:balance}
+.missing-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.missing-links .primary{background:var(--accent);color:var(--bg)}
+</style>
+</head>
+<body>
+<div id="top" role="banner"></div>
+<main class="missing">
+  <div class="missing-code" aria-hidden="true">4<img src="/img/robonix-mark.svg" alt="">4</div>
+  <h1 data-zh="页面未找到" data-en="Page not found">页面未找到</h1>
+  <p data-zh="请检查网址，或从首页重新查找。" data-en="Check the address or start again from the homepage.">请检查网址，或从首页重新查找。</p>
+  <div class="missing-links">
+    <a class="btn primary" href="/"><i data-lucide="arrow-left"></i><span data-zh="返回首页" data-en="Go home">返回首页</span></a>
+    <a class="btn line" href="/news/"><span data-zh="查看新闻" data-en="Browse news">查看新闻</span></a>
+  </div>
+</main>
+<div id="bottom"></div>
+<script src="/vendor/lucide.min.js"></script>
+<script src="/common.js?v=20261229-4"></script>
+<script>mountChrome('');</script>
+</body>
+</html>

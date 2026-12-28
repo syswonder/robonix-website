@@ -3,12 +3,16 @@
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
-<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261229-3">
+<link rel="icon" href="img/robonix-mark.svg"><title>News — Robonix</title><link rel="stylesheet" href="site.css?v=20261229-4">
 <style>
 .art .body figure{margin:24px 0}
 .art .body figure img{margin:0 auto 8px;object-fit:contain}
 .art .body figcaption{font-size:14px;line-height:1.55;color:var(--ink2)}
-.art .body a.get-link{word-break:normal;text-decoration:underline;text-underline-offset:4px}
+.art .body p.resource:not(.src){display:grid;gap:4px;text-align:left;text-align-last:left;line-height:1.55;letter-spacing:normal;word-spacing:normal}
+.art .resource .address{display:flex;align-items:baseline;gap:.65em;min-width:0;font-size:.91em}
+.art .address span{flex:none}
+.art .address a{min-width:0}
+.art .body a.get-link{overflow-wrap:anywhere;word-break:normal;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
   .art h1{font-size:min(40px,calc((100vw - 42px) / 9));text-wrap:wrap}
   .art h1.long-title{font-size:min(40px,calc((100vw - 42px) / 11.5))}
@@ -20,8 +24,8 @@
 <div class="wrap"><div class="art" id="art"></div></div>
 <div id="bottom"></div>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261229-3"></script>
-<script src="articles.js?v=20261229-2"></script>
+<script src="common.js?v=20261229-4"></script>
+<script src="articles.js?v=20261229-4"></script>
 <script>
 const id=location.pathname.split('/')[2], n=NEWS.find(x=>x.id===id)||NEWS[0];
 if(id && n.id !== id) location.replace("/news/");
@@ -30,9 +34,11 @@ if(id && n.id !== id) location.replace("/news/");
 function downloadLinks(block){
   const [first,second]=block.resource.replace(/^国内站 /,'').split('，国际站 ');
   const name=L(block.p);
-  const link=(url,label)=>`<a class="get-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  if(!second)return link(first,name);
-  return `${name} &nbsp; ${link(first,L({zh:'国内站',en:'Mainland China'}))} · ${link(second,L({zh:'国际站',en:'International'}))}`;
+  const link=url=>`<a class="get-link" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+  const row=(url,label='')=>`<span class="address">${label?`<span>${label}</span>`:''}${link(url)}</span>`;
+  return `<strong>${name}</strong>`+(second
+    ? row(first,L({zh:'国内站',en:'Mainland China'}))+row(second,L({zh:'国际站',en:'International'}))
+    : row(first));
 }
 function blocksHTML(bs){
   const out=[]; let run=[];
@@ -64,14 +70,14 @@ function blocksHTML(bs){
     }
     const text=b.resource ? downloadLinks(b) : L(b.p);
     const content=n.id==='v1-2-0' ? text.replace('https://syswonder.org','<a href="https://syswonder.org/" target="_blank" rel="noopener noreferrer">https://syswonder.org</a>') : text;
-    out.push(b.h?`<h2>${content}</h2>`:`<p>${content}</p>`);
+    out.push(b.h?`<h2>${content}</h2>`:`<p${b.resource?' class="resource"':''}>${content}</p>`);
   }
   flush(); return out.join('');
 }
 function body(){
   const a=ARTICLES[n.id], src=a&&a.src?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
   const releaseNote=n.id==='v1-1-0' ? `<p>${L({zh:'GitHub 上的 v1.1.0 版本发布于 2026 年 11 月 5 日。下文为矽望开源社区的发布介绍，文中所述发布日期为 11 月 6 日。',en:'The GitHub release is dated November 5, 2026. The Syswonder announcement below gives November 6 as the release date.'})}</p>` : '';
-  if(n.id==='v1-2-0')return `<div class="body"><video aria-label="${L({zh:'Robonix 1.2 宣传视频',en:'Robonix 1.2 overview'})}" controls muted playsinline preload="none" style="width:100%;aspect-ratio:16/9" src="/Robonix-1.2.mp4" poster="covers/v1-2-0.webp"></video>${blocksHTML(a.blocks)}${src}</div>`;
+  if(n.id==='v1-2-0')return `<div class="body"><video aria-label="${L({zh:'Robonix 1.2 宣传视频',en:'Robonix 1.2 overview'})}" controls muted playsinline preload="metadata" style="width:100%;aspect-ratio:16/9" src="/Robonix-1.2-720p.mp4" poster="covers/v1-2-0.webp"></video><a class="get-link" href="/Robonix-1.2.mp4" target="_blank" rel="noopener">${L({zh:'查看 1080p 高清视频',en:'Watch in 1080p'})}</a>${blocksHTML(a.blocks)}${src}</div>`;
   if(a&&a.blocks) return `<div class="body">${releaseNote}${blocksHTML(a.blocks)}${src}</div>`;
   const cover=n.img?`<img loading="eager" fetchpriority="high" class="cov" src="${n.img}" alt="">`:'';
   if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;

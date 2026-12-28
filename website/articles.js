@@ -332,6 +332,11 @@ const ARTICLES={"v1-2-0":{
       "resource": "https://gitlink.org.cn/syswonder/robonix"
     },
     {
+      "p": {"zh": "红山开源", "en": "OSRedM"},
+      "h": false,
+      "resource": "https://www.osredm.com/syswonder/robonix"
+    },
+    {
       "p": {
         "zh": "Robonix Hub",
         "en": "Robonix Hub"

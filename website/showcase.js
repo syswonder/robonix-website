@@ -36,7 +36,9 @@
             <a href="/news/${id}/" class="btn">${tr(['阅读全文','Read story'])}<i data-lucide="arrow-up-right"></i></a>
             ${id==='v1-2-0'?'</div>':''}
           </div>
-          <div class="story-media"><img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=3?'eager':'lazy'}">
+          <div class="story-media${id==='v1-2-0'?' release-cover':''}">
+            ${id==='v1-2-0'?'<span class="release-brand" aria-hidden="true">1.2</span>':''}
+            <img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=3?'eager':'lazy'}">
         </div></div></article>`);
     }
     steps.innerHTML=labels.map(()=>'<button type="button"></button>').join('');
