@@ -1,4 +1,4 @@
-// Deployment summaries cover selected features in the 2026-12-18 packages.robonix.ai/api/robots.json manifests.
+// Deployment summaries cover selected features in the 2026-12-29 packages.robonix.ai/api/catalog.json manifests.
 const HWD={
   "robots": [
     {
@@ -14,6 +14,21 @@ const HWD={
       "summary": {
         "zh": "双臂控制、夹爪控制、物体交接",
         "en": "Dual-arm control, grippers, handover"
+      }
+    },
+    {
+      "id": "robonix.robot.agilex.piper_grasp",
+      "mf": "AgileX Robotics",
+      "name": {
+        "zh": "Piper 视觉抓取",
+        "en": "Piper vision-guided grasping"
+      },
+      "cat": "arm",
+      "img": "img/hw/agilex.piper_rk3588.webp",
+      "url": "https://packages.robonix.ai/robots/robonix.robot.agilex.piper_grasp/",
+      "summary": {
+        "zh": "目标检测、抓取位姿估计、机械臂垂直抓取",
+        "en": "Object detection, grasp pose estimation and vertical grasping"
       }
     },
     {
@@ -275,6 +290,21 @@ const HWD={
       }
     },
     {
+      "id": "robonix.robot.lbbbd.ltg1000_b6",
+      "mf": "LBBBD",
+      "name": {
+        "zh": "LTG1000-B-6 六轴工业机械臂",
+        "en": "LTG1000-B-6 industrial arm"
+      },
+      "cat": "arm",
+      "img": "img/hw/lbbbd.ltg1000_b6.jpg",
+      "url": "https://packages.robonix.ai/robots/robonix.robot.lbbbd.ltg1000_b6/",
+      "summary": {
+        "zh": "固定基座六轴机械臂控制，PLC 执行正逆运动学解算",
+        "en": "Fixed-base arm control with forward and inverse kinematics on the PLC"
+      }
+    },
+    {
       "id": "robonix.robot.linkerbot.linker_hand_o6",
       "mf": "LinkerBot",
       "name": "LinkerHand O6",
@@ -472,7 +502,7 @@ function renderHW(){
   const counts = [makers, rs.length];
   document.querySelectorAll('.hero .stats b').forEach((node,i)=>{node.textContent=counts[i]});
   el.innerHTML=`
-  <div class="hwstat"><div><b>${rs.length}</b><span>${L({zh:'款本体与设备',en:'robots & devices'})}</span></div><div><b>${makers}</b><span>${L({zh:'家厂商与机构',en:'vendors & institutions'})}</span></div></div>
+  <div class="hwstat"><div><b>${rs.length}</b><span>${L({zh:'种本体配置',en:'robot configurations'})}</span></div><div><b>${makers}</b><span>${L({zh:'家厂商与机构',en:'vendors & institutions'})}</span></div></div>
   <div class="hwf">${HWF.map(([v,l])=>`<button class="${v===hwf?'on':''}" onclick="hwf='${v}';renderHW()">${L(l)}<em>${rs.filter(r=>match(r,v)).length}</em></button>`).join('')}</div>
   <div class="hwg">${rs.filter(r=>match(r,hwf)).map(r=>`
     <a class="hwc" href="${r.url}" target="_blank" rel="noopener">
