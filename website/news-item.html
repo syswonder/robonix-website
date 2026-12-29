@@ -77,7 +77,7 @@ function blocksHTML(bs){
 function body(){
   const a=ARTICLES[n.id], src=a&&a.src?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
   const releaseNote=n.id==='v1-1-0' ? `<p>${L({zh:'GitHub 上的 v1.1.0 版本发布于 2026 年 11 月 5 日。下文为矽望开源社区的发布介绍，文中所述发布日期为 11 月 6 日。',en:'The GitHub release is dated November 5, 2026. The Syswonder announcement below gives November 6 as the release date.'})}</p>` : '';
-  if(n.id==='v1-2-0')return `<div class="body"><video aria-label="${L({zh:'Robonix 1.2 宣传视频',en:'Robonix 1.2 overview'})}" controls muted playsinline preload="metadata" style="width:100%;aspect-ratio:16/9" src="/Robonix-1.2-720p.mp4" poster="covers/v1-2-0.webp"></video><a class="get-link" href="/Robonix-1.2.mp4" target="_blank" rel="noopener">${L({zh:'查看 1080p 高清视频',en:'Watch in 1080p'})}</a>${blocksHTML(a.blocks)}${src}</div>`;
+  if(n.id==='v1-2-0')return `<div class="body"><video aria-label="${L({zh:'Robonix 1.2 宣传视频',en:'Robonix 1.2 overview'})}" controls muted playsinline preload="metadata" style="width:100%;aspect-ratio:16/9" src="/Robonix-1.2-720p.mp4?v=6b57e72657" poster="covers/v1-2-0.webp"></video><a class="get-link" href="/Robonix-1.2.mp4?v=88d7389431" target="_blank" rel="noopener">${L({zh:'查看 1080p 高清视频',en:'Watch in 1080p'})}</a>${blocksHTML(a.blocks)}${src}</div>`;
   if(a&&a.blocks) return `<div class="body">${releaseNote}${blocksHTML(a.blocks)}${src}</div>`;
   const cover=n.img?`<img loading="eager" fetchpriority="high" class="cov" src="${n.img}" alt="">`:'';
   if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;
