@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><base href="/">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Robonix 具身智能开源创新激励计划：首期 12 个月，总预算上限 100 万元，个人首期现金上限 5 万元（税前）。将于北京时间 2026 年 12 月 30 日 00:00 在 Robonix Hub 开放报名。">
+<meta name="description" content="Robonix 具身智能开源创新激励计划：首期 12 个月，总预算上限 100 万元，个人首期现金上限 5 万元（税前）。现可在 Robonix Hub 报名。">
 <link rel="preload" as="image" href="img/feature/incentive.webp">
 <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261219-24"></script>
 <link rel="icon" href="img/robonix-mark.svg"><title data-zh="Robonix 具身智能开源创新激励计划" data-en="Robonix Open Innovation Incentive">Robonix Open Innovation Incentive</title>
-<link rel="stylesheet" href="site.css?v=20261229-4">
+<link rel="stylesheet" href="site.css?v=20261230-1">
 <link rel="stylesheet" href="incentive.css?v=20261229-5"></head>
 <body>
 <div id="top"></div>
@@ -14,13 +14,12 @@
   <section class="incentive-hero">
     <div class="wrap">
       <div class="incentive-date"><i data-lucide="calendar-days" aria-hidden="true"></i>
-        <time datetime="2026-12-30T00:00:00+08:00" data-zh="2026 年 12 月 30 日 00:00 开放报名（北京时间）" data-en="Opens Dec 30, 2026 00:00 (Beijing time)"></time>
+        <span class="registration-status" data-zh="报名进行中" data-en="Registration open"></span>
       </div>
-      <div class="incentive-countdown" id="incentive-countdown" aria-live="polite"><i data-lucide="clock" aria-hidden="true"></i><span id="incentive-cd-text" data-zh="报名入口倒计时准备中…" data-en="Preparing countdown…"></span></div>
       <h1 data-zh="Robonix 具身智能<br>开源创新激励计划" data-en="Robonix Open<br>Innovation Incentive"></h1>
       <p data-zh="让机器人走进千行百业。首期 12 个月总预算上限 100 万元，个人首期现金上限 5 万元（税前）。围绕真实场景开发新技能、新应用或接入新本体，真机验证并开源归仓。" data-en="Bring robots to real industries. 12-month first phase with up to 1,000,000 RMB total budget and 50,000 RMB personal cash cap (pre-tax). Build skills, applications or new robot support, verify on hardware and publish open source."></p>
       <div class="incentive-links">
-        <a class="btn" id="hub-event-btn" href="https://hub.robonix.cn/events/incentive"><i data-lucide="trophy" aria-hidden="true"></i><span data-zh="前往 Robonix Hub 活动页" data-en="Open on Robonix Hub"></span></a>
+        <a class="btn" id="hub-event-btn" href="https://hub.robonix.cn/events/incentive"><i data-lucide="trophy" aria-hidden="true"></i><span data-zh="立即报名" data-en="Apply now"></span></a>
         <a class="btn" id="plan-pdf-btn" href="/events/implementation-plan.pdf" target="_blank" rel="noopener"><i data-lucide="file-text" aria-hidden="true"></i><span data-zh="实施方案 (PDF)" data-en="Implementation Plan (PDF)"></span></a>
       </div>
     </div>
@@ -29,10 +28,10 @@
   <div class="wrap incentive-guide">
     <section id="apply">
       <h2 data-zh="如何参加" data-en="How to enter"></h2>
-      <p data-zh="报名入口将于北京时间 2026 年 12 月 30 日 00:00 在 Robonix Hub 开放。注册、报名和提交成果阶段无需上传身份证件或填写银行账户。" data-en="Registration opens Dec 30, 2026 00:00 (Beijing time) on Robonix Hub. No ID upload or bank account is required during registration or submission."></p>
+      <p data-zh="注册、报名和提交成果阶段无需上传身份证件或填写银行账户。" data-en="No ID upload or bank account is required during registration or submission."></p>
       <ol>
         <li><h3 data-zh="登录 Hub，阅读协议并登记项目" data-en="Sign in, review the agreement and register"></h3>
-          <p data-zh="报名开放后，登录 Robonix Hub 填写项目名称、硬件平台、真实场景、项目方案、预期成果与联系方式，阅读并勾选同意《开发者参与协议》后提交报名，后续使用同一账号提交成果。" data-en="Sign in to Robonix Hub, submit your project details and contact info, read and accept the Developer Participation Agreement, and use the same account for delivery."></p></li>
+          <p data-zh="登录 Robonix Hub 填写项目名称、硬件平台、真实场景、项目方案、预期成果与联系方式，阅读并勾选同意《开发者参与协议》后提交报名，后续使用同一账号提交成果。" data-en="Sign in to Robonix Hub, submit your project details and contact info, read and accept the Developer Participation Agreement, and use the same account for delivery."></p></li>
         <li><h3 data-zh="项目对接与开发验证" data-en="Project alignment &amp; hardware verification"></h3>
           <p data-zh="可在仿真环境先调试原型；申报成果积分须在真实机器人上完成验证，整理完整源码、整机配置、环境依赖、运行日志、演示及复现说明（仅凭仿真或录像不能通过验收）。" data-en="You may prototype in simulation first; points verification requires real-robot demonstration, complete source code, robot config, dependencies, logs and reproduction instructions (simulation or video alone cannot pass)."></p></li>
         <li><h3 data-zh="开源归仓与提交验收" data-en="Open-source release &amp; verification"></h3>
@@ -95,41 +94,8 @@
   <i data-lucide="message-square-warning" aria-hidden="true" style="width:18px;height:18px"></i><span data-zh="反馈问题" data-en="Report a problem">反馈问题</span>
 </a>
 <script src="vendor/lucide.min.js"></script>
-<script src="common.js?v=20261229-4"></script>
+<script src="common.js?v=20261230-1"></script>
 <script>
 mountChrome("incentive");
-(() => {
-  const isAi = location.hostname.endsWith("robonix.ai");
-  const hubBase = isAi ? "https://hub.robonix.ai" : "https://hub.robonix.cn";
-  const evBtn = document.getElementById("hub-event-btn");
-  const agBtn = document.getElementById("hub-agreement-btn");
-  const ctaBtn = document.getElementById("hub-cta-btn");
-  document.getElementById("event-feedback").href = hubBase + "/events/incentive?feedback=website";
-  if (evBtn) evBtn.href = `${hubBase}/events/incentive`;
-  if (agBtn) agBtn.href = `${hubBase}/events/incentive/agreement`;
-  if (ctaBtn) ctaBtn.href = `${hubBase}/events/incentive`;
-
-  const target = Date.parse("2026-12-30T00:00:00+08:00");
-  const el = document.getElementById("incentive-cd-text");
-  if (!el) return;
-  const pad = (n) => String(n).padStart(2, "0");
-  function tick() {
-    const zh = (document.documentElement.lang || "").startsWith("zh");
-    const diff = target - Date.now();
-    if (diff <= 0) {
-      el.textContent = zh ? "报名入口已开放，前往 Robonix Hub 参与" : "Registration is now open on Robonix Hub";
-      return;
-    }
-    const sec = Math.floor(diff / 1000);
-    const d = Math.floor(sec / 86400);
-    const h = pad(Math.floor((sec % 86400) / 3600));
-    const m = pad(Math.floor((sec % 3600) / 60));
-    const s = pad(sec % 60);
-    el.textContent = zh ? `距离报名开放还有 ${d} 天 ${h}:${m}:${s}` : `Registration opens in ${d}d ${h}:${m}:${s}`;
-  }
-  tick();
-  setInterval(tick, 1000);
-  new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-})();
 </script>
 </body></html>

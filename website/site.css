@@ -381,7 +381,7 @@ html{scroll-behavior:auto}
 .topbar .tag{font-size:12px;font-weight:600;background:var(--amber-ink);color:var(--amber);border-radius:4px;padding:1px 7px}
 .topbar svg.lucide{width:16px;height:16px}
 .topbar .tx{display:flex;align-items:center;gap:16px;font-weight:600}
-.topbar time{font-weight:500}
+.topbar .registration-status{font-weight:500}
 .topbar:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 header.nav a.navinc{gap:6px}
 .navinc svg{color:#a36100}
@@ -396,7 +396,7 @@ html[data-theme=dark] .navinc svg{color:var(--amber)}
 }
 @media(max-width:380px){
   .topbar .wrap>svg{display:none}
-  .topbar time{font-size:11px}
+  .topbar .registration-status{font-size:11px}
 }
 .topbar .mo{display:inline-flex;align-items:center;gap:4px;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
 .topbar .mo svg.lucide{width:14px;height:14px;transition:transform .2s}

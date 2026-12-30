@@ -111,12 +111,12 @@ async function suggestMainlandSite(){
 }
 
 const HEADER = active => `
-${active==='incentive'?'':`<a class="topbar" href="/incentive/"><div class="wrap">
+${active==='incentive'?'':`<a class="topbar" href="https://hub.robonix.cn/events/incentive"><div class="wrap">
   <i data-lucide="trophy" aria-hidden="true"></i>
   <div class="tx"><span data-zh="Robonix 具身智能开源创新激励计划" data-en="Robonix Open Innovation Incentive"></span>
-    <time datetime="2026-12-30" data-zh="2026 年 12 月 30 日开放报名（北京时间）" data-en="Opens Dec 30, 2026 (Beijing time)"></time>
+    <span class="registration-status" data-zh="报名进行中" data-en="Registration open"></span>
   </div>
-  <span class="mo"><span data-zh="报名说明" data-en="Details"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span>
+  <span class="mo"><span data-zh="立即报名" data-en="Apply now"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span>
 </div></a>`}
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="img/robonix-logo.svg" alt="Robonix"></a>
