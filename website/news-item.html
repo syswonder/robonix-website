@@ -98,13 +98,19 @@ function articleTitle(){
   return title.replace(group,'<span>$&</span>');
 }
 function render(){
+  const source=ARTICLES[n.id]?.src;
+  const wechat=source?.startsWith('https://mp.weixin.qq.com/s/') ? source : null;
+  const links=[...(n.links||[])];
+  const label={zh:'微信公众号原文',en:'Original on WeChat'};
+  if(wechat && !links.some(link=>link.u===wechat)) links.unshift({t:label,u:wechat});
+  const original=wechat ? ` · <a href="${wechat}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">${L(label)}</a>` : '';
   const more=NEWS.filter(x=>x!==n).slice(0,4);
   document.title=L(n.t)+' — Robonix';
   document.getElementById('art').innerHTML=`<div>
     <div class="crumb"><a href="/news/">${L({zh:'新闻',en:'News'})}</a> / ${L(CATS[n.cat])}</div>
-    <h1 class="${LANG==='zh' && L(n.t).length>23?'long-title':''}">${articleTitle()}</h1><div class="meta">${n.date}</div>
+    <h1 class="${LANG==='zh' && L(n.t).length>23?'long-title':''}">${articleTitle()}</h1><div class="meta">${n.date}${original}</div>
     ${body()}</div>
-    <aside><div class="g"><h4>${L({zh:'参考链接',en:'References'})}</h4>${(n.links||[]).map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${L(l.t)}</a>`).join('')}</div>
+    <aside><div class="g"><h4>${L({zh:'参考链接',en:'References'})}</h4>${links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${L(l.t)}</a>`).join('')}</div>
     <div class="g"><h4>${L({zh:'更多新闻',en:'More news'})}</h4>${more.map(m=>`<a href="/news/${m.id}/">${L(m.t)}</a>`).join('')}</div></aside>`;
 }
 document.addEventListener('langchange',render);
