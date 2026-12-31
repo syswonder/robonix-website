@@ -33,9 +33,6 @@ html[data-theme=dark] .incentive-hero {
 }
 html[data-theme=dark] .incentive-hero::before {
   filter:brightness(.84) contrast(1.05);
-  mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.22) 45%,#000 62%),
-    linear-gradient(0deg,transparent,rgba(0,0,0,.2) 6%,#000 20%,#000 80%,rgba(0,0,0,.2) 94%,transparent);
-  mask-composite:intersect;
 }
 .incentive-hero .wrap{width:100%;padding-block:76px}
 .slides .incentive-hero .wrap{padding-block:120px 105px}
@@ -161,10 +158,18 @@ html[data-theme=dark] .incentive-notice .btn:first-child:hover{background:#ffe1a
   .incentive-hero::before{
     mask-image:linear-gradient(90deg,transparent 0%,transparent 22%,rgba(0,0,0,.32) 40%,#000 54%,#000 88%,transparent)
   }
+}
+@media(min-width:761px){
   html[data-theme=dark] .incentive-hero::before{
-    mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.22) 45%,#000 62%,#000 88%,transparent),
-      linear-gradient(0deg,transparent,rgba(0,0,0,.2) 6%,#000 20%,#000 80%,rgba(0,0,0,.2) 94%,transparent);
-    mask-composite:intersect
+    --edge:linear-gradient(transparent,#0002 6%,#0008 13%,#000e 21%,#000 29%,#000 78%,#000e 84%,#0007 92%,#0001 98%,transparent);
+    --light:radial-gradient(ellipse 64% 77% at 82% 56%,#000 18%,#000f 27%,#000d 40%,#0008 57%,#0003 76%,#0001 87%,transparent);
+    mask-image:var(--light),var(--edge);
+    mask-composite:intersect;
+  }
+}
+@media(min-width:1960px){
+  html[data-theme=dark] .incentive-hero::before{
+    mask-image:var(--light),var(--edge),linear-gradient(90deg,#000 86%,#000c 90%,#0004 96%,transparent);
   }
 }
 @media(max-width:960px){
@@ -181,6 +186,11 @@ html[data-theme=dark] .incentive-notice .btn:first-child:hover{background:#ffe1a
     mask-image:linear-gradient(transparent,#000 20%,#000 88%,transparent)
   }
   .slides .incentive-hero::before,html[data-theme=dark] .slides .incentive-hero::before{bottom:46px;height:min(64vw,285px)}
+  html[data-theme=dark] .incentive-hero::before{
+    mask-image:linear-gradient(transparent,#0001 5%,#0005 13%,#000c 23%,#000f 32%,#000 78%,#000d 87%,#0004 96%,transparent),
+      radial-gradient(ellipse 95% 88% at 68% 60%,#000 32%,#000b 65%,transparent);
+    mask-composite:intersect;
+  }
   .incentive-hero :is(h1,h2){font-size:clamp(30px,8.8vw,46px);margin:14px 0 12px}
   .incentive-hero :is(h1,h2):lang(en){font-size:clamp(26px,7.6vw,42px)}
   .incentive-hero p{font-size:14.5px;max-width:none;margin-bottom:20px}
