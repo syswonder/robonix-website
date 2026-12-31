@@ -18,12 +18,12 @@
       .replace('详解任务','详解<br>任务').replace('系统技术白皮书','系统<br>技术白皮书');
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let current=2, paused=reduced.matches, visible=false, timer;
+  let current=0, paused=reduced.matches, visible=false, timer;
   const count=features.length+slides.children.length;
   const tr=pair=>pair[LANG==='zh'?0:1];
   function render(){
     slides.querySelectorAll('article.feature').forEach(el=>el.remove());
-    const labels=['Robonix', slides.querySelector('.incentive-hero h2').innerText.replace(/\s+/g,' ')];
+    const labels=[slides.querySelector('.incentive-hero h2').innerText.replace(/\s+/g,' ')];
     for (const [id,img,style] of features){
       const n=NEWS.find(n=>n.id===id);
       labels.push(L(n.t));
@@ -38,9 +38,12 @@
           </div>
           <div class="story-media${id==='v1-2-0'?' release-cover':''}">
             ${id==='v1-2-0'?'<span class="release-brand" aria-hidden="true">1.2</span>':''}
-            <img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=3?'eager':'lazy'}">
+            <img draggable="false" src="${img}" alt="" decoding="async" loading="${labels.length<=2?'eager':'lazy'}">
         </div></div></article>`);
     }
+    // Keep the introduction after the incentive and the latest release.
+    slides.querySelector('article.feature').after(slides.querySelector('#hero'));
+    labels.splice(2,0,'Robonix');
     steps.innerHTML=labels.map(()=>'<button type="button"></button>').join('');
     labels.forEach((label,i)=>{
       steps.children[i].setAttribute('aria-label',label);

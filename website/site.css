@@ -893,7 +893,7 @@ body.home .slides .wrap.hgrid{width:100%;min-height:clamp(660px,85svh,840px);pad
 .story .btn:hover{background:#dbe5ff}
 .journal{background:radial-gradient(ellipse at 85% 60%,#163bb8,transparent 65%),#060f2a}
 .show-controls{position:absolute;bottom:30px;left:0;right:0;display:flex;align-items:center;gap:12px;z-index:3}
-.showcase:not([data-page="0"]) .show-controls{color:white}
+.showcase:not([data-page="2"]) .show-controls{color:white}
 .show-controls button{cursor:pointer;display:grid;place-items:center;color:inherit;background:none;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:50%;width:42px;height:42px;padding:0}
 .show-controls button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
 .show-controls svg{width:19px}
@@ -906,7 +906,7 @@ body.home .slides .wrap.hgrid{width:100%;min-height:clamp(660px,85svh,840px);pad
 #show-play:after{content:"";width:5px;height:13px;border-inline:3px solid}
 #show-play[data-paused=true]:after{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;margin-left:9px}
 
-html[data-theme=light] body:has(.showcase:not([data-page="0"])) header.nav:not(.scrolled){background:#fff}
+html[data-theme=light] body:has(.showcase:not([data-page="2"])) header.nav:not(.scrolled){background:#fff}
 @media(max-width:960px){
   body.home .slides .wrap.hgrid{grid-template-columns:1fr;min-height:0;padding-block:120px 100px}
   .story h2{font-size:36px}

@@ -55,7 +55,7 @@ html[data-theme=dark] .incentive-hero .btn:hover{background:#ffe1a3}
 .incentive-hero .incentive-links .btn+.btn:hover{background:color-mix(in srgb,var(--headline) 10%,transparent)}
 .incentive-hero .btn svg.lucide{width:16px;height:16px;flex:none}
 .incentive-hero a:focus-visible{outline:3px solid var(--date);outline-offset:4px}
-html[data-theme=light] .showcase[data-page="1"] .show-controls{color:#091e48}
+html[data-theme=light] .showcase[data-page="0"] .show-controls{color:#091e48}
 
 /* Main two-column guide */
 .incentive-guide{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,5.2fr);gap:64px;padding-block:68px 96px;align-items:start}
